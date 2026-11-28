@@ -87,6 +87,18 @@ pub struct FreshRun<'a> {
     pub bound: Option<f64>,
     pub low_priority: bool,
     pub check: Check<'a>,
+    /// Target mode (--target-holder): end the problem once the best is ahead of the leader by the margin,
+    /// after the minimum seconds.
+    pub early: Option<Early>,
+}
+
+/// Target mode's early end: after `min_seconds` (wall) of search, as soon as the best checked packing is at
+/// most `leader * (1 - margin)`.
+#[derive(Clone, Copy, Debug)]
+pub struct Early {
+    pub leader: f64,
+    pub min_seconds: f64,
+    pub margin: f64,
 }
 
 /// The best checked packing found.
@@ -116,8 +128,8 @@ pub struct FreshOutcome {
     /// Lanes run.
     pub jobs: usize,
     pub evaluations: u64,
-    /// "time", "bound", "stagnation" (no gain for a while: `stalled`), or "halted" (the halt flag was set by
-    /// the client: a stop or a pause).
+    /// "time", "bound", "early" (ahead of the leader in target mode: `Early`), "stagnation" (no gain for a
+    /// while: `stalled`), or "halted" (the halt flag was set by the client: a stop or a pause).
     pub stopped: &'static str,
     /// Lanes lost to a panic.
     pub crashed: usize,
@@ -179,17 +191,26 @@ pub fn search(engines: &[Engine], run: &FreshRun, on_event: &(dyn Fn(Event) + Sy
     let lane_stop = AtomicBool::new(run.halt.load(Ordering::Relaxed));
     let lanes_done = std::sync::atomic::AtomicUsize::new(0);
     let stalled_out = AtomicBool::new(false);
+    let early_out = AtomicBool::new(false);
     // seed, result of each lane
     let results: Vec<(u32, Result<Result<FreshResult, String>, ()>)> = std::thread::scope(|scope| {
         {
-            let (live, lane_stop, lanes_done, stalled_out) = (&live, &lane_stop, &lanes_done, &stalled_out);
+            let (live, lane_stop, lanes_done, stalled_out, early_out) = (&live, &lane_stop, &lanes_done, &stalled_out, &early_out);
             scope.spawn(move || {
                 while lanes_done.load(Ordering::Relaxed) < lanes {
                     if run.halt.load(Ordering::Relaxed) {
                         lane_stop.store(true, Ordering::Relaxed);
                     } else if !lane_stop.load(Ordering::Relaxed) {
                         let l = live.lock().unwrap();
+                        let elapsed = started.elapsed().as_secs_f64();
+                        let ahead = match (run.early, l.best.as_ref()) {
+                            (Some(e), Some(b)) => e.leader > 0.0 && elapsed >= e.min_seconds && b.score <= e.leader * (1.0 - e.margin),
+                            _ => false,
+                        };
                         if l.reached_bound {
+                            lane_stop.store(true, Ordering::Relaxed);
+                        } else if ahead {
+                            early_out.store(true, Ordering::Relaxed);
                             lane_stop.store(true, Ordering::Relaxed);
                         } else if stalled(started.elapsed().as_secs_f64(), l.last_gain, run.seconds) {
                             stalled_out.store(true, Ordering::Relaxed);
@@ -281,6 +302,8 @@ pub fn search(engines: &[Engine], run: &FreshRun, on_event: &(dyn Fn(Event) + Sy
         "bound"
     } else if halted || run.halt.load(Ordering::Relaxed) {
         "halted"
+    } else if early_out.load(Ordering::Relaxed) {
+        "early"
     } else if stalled_out.load(Ordering::Relaxed) {
         "stagnation"
     } else {
@@ -333,7 +356,7 @@ pub mod tests {
     }
 
     fn run_of<'a>(id: &'a str, halt: &'a AtomicBool, start: Option<&'a Value>) -> FreshRun<'a> {
-        FreshRun { id, lanes: 3, seed: 11, seconds: 1.0, halt, start, bound: None, low_priority: false, check: &check }
+        FreshRun { id, lanes: 3, seed: 11, seconds: 1.0, halt, start, bound: None, low_priority: false, check: &check, early: None }
     }
 
     #[test]
@@ -421,11 +444,32 @@ pub mod tests {
     }
 
     #[test]
+    fn target_mode_ends_once_ahead_of_the_leader_after_the_minimum_seconds() {
+        let engines = vec![Engine { name: "idle", method: "idle", claims: |id| id.starts_with("idle/"), search: idle_after_one }];
+        let halt = AtomicBool::new(false);
+        let check = |_: &Value, s: f64| -> Result<f64, String> { Ok(s) };
+        // ahead of a leader at 3.5: ends after the 0.5 s minimum
+        let early = Some(Early { leader: 3.5, min_seconds: 0.5, margin: 1e-6 });
+        let run = FreshRun { id: "idle/1", lanes: 2, seed: 1, seconds: 30.0, halt: &halt, start: None, bound: None, low_priority: false, check: &check, early };
+        let t = Instant::now();
+        let out = search(&engines, &run, &|_| {}).unwrap();
+        let took = t.elapsed().as_secs_f64();
+        assert_eq!(out.stopped, "early");
+        assert!((0.5..1.5).contains(&took), "{took}");
+        assert!(!halt.load(Ordering::Relaxed));
+        // behind a leader at 2.9: no early end (the stall rule ends it instead)
+        let early = Some(Early { leader: 2.9, min_seconds: 0.5, margin: 1e-6 });
+        let run = FreshRun { id: "idle/1", lanes: 1, seed: 1, seconds: 30.0, halt: &halt, start: None, bound: None, low_priority: false, check: &check, early };
+        let out = search(&engines, &run, &|_| {}).unwrap();
+        assert_eq!(out.stopped, "stagnation");
+    }
+
+    #[test]
     fn a_stalled_search_ends_long_before_its_budget_and_is_not_a_halt() {
         let engines = vec![Engine { name: "idle", method: "idle", claims: |id| id.starts_with("idle/"), search: idle_after_one }];
         let halt = AtomicBool::new(false);
         let check = |_: &Value, s: f64| -> Result<f64, String> { Ok(s) };
-        let run = FreshRun { id: "idle/1", lanes: 2, seed: 1, seconds: 30.0, halt: &halt, start: None, bound: None, low_priority: false, check: &check };
+        let run = FreshRun { id: "idle/1", lanes: 2, seed: 1, seconds: 30.0, halt: &halt, start: None, bound: None, low_priority: false, check: &check, early: None };
         let t = Instant::now();
         let out = search(&engines, &run, &|_| {}).unwrap();
         let took = t.elapsed().as_secs_f64();

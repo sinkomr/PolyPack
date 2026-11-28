@@ -95,7 +95,7 @@ fn space_fresh(
         return None;
     }
     let check = |c: &Value, claimed: f64| check_job_result(space_name, id, c, claimed, rule);
-    let run = FreshRun { id, lanes, seed, seconds, halt: &cur.halt, start: known.map(|k| &k.config), bound, low_priority: s.o.low_priority, check: &check };
+    let run = FreshRun { id, lanes, seed, seconds, halt: &cur.halt, start: known.map(|k| &k.config), bound, low_priority: s.o.low_priority, check: &check, early: None };
     log(&format!("{sub}searching with the fresh engine on {lanes} lane(s)"));
     let on_event = |e: Event| match e {
         Event::Best(f) => {

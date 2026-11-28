@@ -1096,16 +1096,17 @@ fn flat_check(problem: &Problem, v: &Value, claimed: f64) -> Result<f64, String>
 /// A flat problem searched by a fresh engine, one job per lane (fresh_engines.rs); None when no engine handles
 /// it: the port searches it.
 #[allow(clippy::too_many_arguments)]
-fn flat_fresh(s: &Arc<Shared>, problem: &Problem, cur: &Arc<Current>, known: Option<&(Known, &'static str)>, lanes: usize, seconds: f64, seed: u32, sub: &str) -> Option<crate::engine::SearchOutcome> {
+fn flat_fresh(s: &Arc<Shared>, problem: &Problem, cur: &Arc<Current>, known: Option<&(Known, &'static str)>, lanes: usize, seconds: f64, seed: u32, sub: &str, target_leader: Option<f64>, early_flag: &AtomicBool) -> Option<crate::engine::SearchOutcome> {
     use crate::fresh_engines::{search as fresh_search, Event, FreshRun};
     let id = fresh_engines::flat_id(problem.n, problem.m, problem.p);
-    // target mode ends a search early by the port's own early-stop check (--target-margin): it keeps the port
-    if s.target_mode() || !fresh_engines::claimed(&s.fresh, &id) {
+    if !fresh_engines::claimed(&s.fresh, &id) {
         return None;
     }
+    // target mode: the lanes end once the best is ahead of the leader by --target-margin, after --target-min-seconds
+    let early = target_leader.map(|leader| fresh_engines::Early { leader, min_seconds: s.o.target_min_seconds, margin: s.o.target_margin });
     let start = known.map(|k| flat_config_json(&k.0.config, problem));
     let check = |c: &Value, claimed: f64| flat_check(problem, c, claimed);
-    let run = FreshRun { id: &id, lanes, seed, seconds, halt: &cur.halt, start: start.as_ref(), bound: None, low_priority: s.o.low_priority, check: &check };
+    let run = FreshRun { id: &id, lanes, seed, seconds, halt: &cur.halt, start: start.as_ref(), bound: None, low_priority: s.o.low_priority, check: &check, early };
     log(&format!("{sub}searching with the fresh engine on {lanes} lane(s)"));
     let on_event = |e: Event| match e {
         Event::Best(f) => {
@@ -1123,6 +1124,18 @@ fn flat_fresh(s: &Arc<Shared>, problem: &Problem, cur: &Arc<Current>, known: Opt
         }
     };
     let out = fresh_search(&s.fresh, &run, &on_event)?;
+    if out.stopped == "early" {
+        early_flag.store(true, Ordering::Relaxed);
+        if let (Some(b), Some(e)) = (out.best.as_ref(), early) {
+            log(&format!(
+                "{sub}{} is {} against the leader: ending the search (--target-margin {}, --target-min-seconds {})",
+                format_score(b.score),
+                relative_percent(b.score, e.leader),
+                format_margin(e.margin),
+                e.min_seconds
+            ));
+        }
+    }
     let best = out.best.and_then(|f| {
         let config = flat_config_of(problem, &f.config)?;
         Some(Candidate {
@@ -1138,6 +1151,8 @@ fn flat_fresh(s: &Arc<Shared>, problem: &Problem, cur: &Arc<Current>, known: Opt
         "halted" if s.stopped() => crate::engine::Stop::Aborted,
         "halted" => crate::engine::Stop::Paused,
         "bound" => crate::engine::Stop::Bound,
+        // shown as "early" by the caller, as the port's early end is
+        "early" => crate::engine::Stop::Aborted,
         "stagnation" => crate::engine::Stop::Stagnation,
         _ => crate::engine::Stop::Time,
     };
@@ -1253,7 +1268,13 @@ fn search_one(s: &Arc<Shared>, problem: Problem, lanes: usize) -> Searched {
         format_duration(max_seconds)
     ));
     let sub = s.sub(&label);
-    let fresh_outcome = flat_fresh(s, &problem, &cur, known.as_ref(), lanes, max_seconds, engine_seed, &sub);
+    // target mode: the search ends early once it is ahead of the holder by --target-margin, after
+    // --target-min-seconds (the fresh engine's lanes check it themselves; the port's on a thread of its own,
+    // every EARLY_CHECK_MS)
+    let early = AtomicBool::new(false);
+    let target_leader = if s.target_mode() { leader.as_ref().map(|l| l.score) } else { None };
+    let started_at = s.clock.now();
+    let fresh_outcome = flat_fresh(s, &problem, &cur, known.as_ref(), lanes, max_seconds, engine_seed, &sub, target_leader, &early);
     let memory = s.memory.lock().unwrap().clone();
     let mut on_result = |_r: &crate::engine::JobResult, best: Option<&Candidate>| {
         cur.jobs.fetch_add(1, Ordering::Relaxed);
@@ -1270,12 +1291,7 @@ fn search_one(s: &Arc<Shared>, problem: Problem, lanes: usize) -> Searched {
     let now = || s.clock.now();
     let memory_now = || s.memory.lock().unwrap().clone();
     let mut runner = ThreadRunner::new(control.clone(), ClockKind::Wall, s.o.low_priority);
-    let started_at = s.clock.now();
-    // target mode: the search ends early once it is ahead of the holder by --target-margin, after
-    // --target-min-seconds (checked every EARLY_CHECK_MS on a thread of its own)
-    let early = AtomicBool::new(false);
     let finished = AtomicBool::new(false);
-    let target_leader = if s.target_mode() { leader.as_ref().map(|l| l.score) } else { None };
     let outcome = if let Some(done) = fresh_outcome { done } else { std::thread::scope(|scope| {
         if let Some(leader_score) = target_leader {
             let (cur, control, early, finished, sub) = (&cur, &control, &early, &finished, &sub);
