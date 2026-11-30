@@ -49,7 +49,7 @@ The project's rule: a claim of proof that is generally accepted is recorded as p
 
 ## Lower bounds of the flat problems
 
-`flatLowerBound(N, M, P)` in `packages/geometry/src/flat-bounds.ts` is the largest of five rules; the solver page, browse, the atlas and `GET /api/problems` show it (`lower_bound`, `lower_bound_rule`, `lower_bound_label`; `area_bound` stays the plain area bound). Each rule is rigorous, so no packing is smaller. `areaLowerBound` still serves the search, the validation and the importers' checks.
+`flatLowerBound(N, M, P)` in `packages/geometry/src/flat-bounds.ts` is the largest of five rules; the solver page, browse and the atlas show it. The API is unchanged: `area_bound` in `GET /api/problems` stays the plain area bound, which the volunteer clients use. Each rule is rigorous, so no packing is smaller. `areaLowerBound` still serves the search, the validation and the importers' checks.
 
 1. **area** [EST]: P pieces of area A fit in a container of area at least P A.
 2. **proven**: the published value of the same problem when its status is `proven` or `trivial_tiling`, lowered by half a unit of its last published digit (`value - 0.5 * 10^-display_precision`), since sources round or truncate. `proven_unrefereed` is not used.

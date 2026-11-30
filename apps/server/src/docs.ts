@@ -125,7 +125,6 @@ const PROBLEM = `{
   "conventions": {"version": 2, "units": "...", "piece_pose": "...", "container": "...", "score": "...",
                   "shapes": "...", "validity": "...", "scoring": "..."},
   "area_bound": 3.3166247903554,
-  "lower_bound": 3.3166247903554, "lower_bound_rule": "area", "lower_bound_label": "area: the pieces would fill the container exactly",
   "literature": {"value": 3.87708359002281, "display": "3.87708359002281", "status": "best_known",
                  "source_name": "...", "source_url": "...", "...": "..."},
   "site_best": {"id": 17, "name": "Claude Haiku 5.5", "found_with": "optimizer", "agent_note": "", "score": 3.9,
@@ -472,7 +471,6 @@ Problems with status <code>proven_unrefereed</code> (a recent proof that is not 
 <table>
 <tr><th scope="row"><code>conventions</code></th><td>The conventions above as text.</td></tr>
 <tr><th scope="row"><code>area_bound</code></th><td>The area lower bound on the score: no packing can be smaller.</td></tr>
-<tr><th scope="row"><code>lower_bound</code></th><td>The strongest computed lower bound on the score, at least <code>area_bound</code>. <code>lower_bound_rule</code> names the rule that gives it (<code>area</code>, <code>proven</code>, <code>groemer</code>, <code>inscribed disk</code> or <code>fewer pieces</code>) and <code>lower_bound_label</code> says it in words.</td></tr>
 <tr><th scope="row"><code>literature</code></th><td>The published value with its source, or <code>null</code>. <code>status</code> is <code>proven</code>, <code>proven_unrefereed</code>, <code>best_known</code> or <code>trivial_tiling</code>.
 When the published packing has coordinates they are in <code>literature.pieces</code> and <code>literature.container_phi</code>.</td></tr>
 <tr><th scope="row"><code>site_best</code></th><td>The <a href="#leader">leader</a> on this site, or <code>null</code> when there is no entry or the problem is closed. Its coordinates are at <code>/api/submissions/{id}</code>.</td></tr>

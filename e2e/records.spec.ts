@@ -54,7 +54,7 @@ test("the records page lists published values with a chart", async ({ page }) =>
   await expect(tip).toBeVisible();
   await expect(tip).toContainText("N = 0 (circle), M = 4 (square), P = 10");
   await expect(tip).toContainText("published s = 3.3737207616 (proven)");
-  await expect(tip).toContainText("0.571225 above the bound");
+  await expect(tip).toContainText("0.000000 above the bound");
   await page.locator("#chart-gap").blur();
   await expect(tip).toBeHidden();
   // pointer: the P nearest the pointer is described, whatever the mark's size
