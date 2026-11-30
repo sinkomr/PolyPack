@@ -47,6 +47,18 @@ The project's rule: a claim of proof that is generally accepted is recorded as p
 - `best_known`: the source says "Found by ..." or gives no attribution.
 - `trivial_tiling`: a zero-waste tiling exists [CALC]: one piece in a container of its own shape, k² squares in a square, k² triangles in a triangle.
 
+## Lower bounds of the flat problems
+
+`flatLowerBound(N, M, P)` in `packages/geometry/src/flat-bounds.ts` is the largest of five rules; the solver page, browse, the atlas and `GET /api/problems` show it (`lower_bound`, `lower_bound_rule`, `lower_bound_label`; `area_bound` stays the plain area bound). Each rule is rigorous, so no packing is smaller. `areaLowerBound` still serves the search, the validation and the importers' checks.
+
+1. **area** [EST]: P pieces of area A fit in a container of area at least P A.
+2. **proven**: the published value of the same problem when its status is `proven` or `trivial_tiling`, lowered by half a unit of its last published digit (`value - 0.5 * 10^-display_precision`), since sources round or truncate. `proven_unrefereed` is not used.
+3. **Groemer-Oler, disks only** [EST]: a compact convex set K that holds n points at pairwise distances of at least 1 has n <= 2 A(K)/sqrt(3) + L(K)/2 + 1, with area A and perimeter L (H. Groemer, "Uber die Einlagerung von Kreisen in einen konvexen Bereich", Math. Z. 73 (1960) 285-294; N. Oler, "An inequality in the geometry of numbers", Acta Math. 105 (1961) 19-48). [CALC] Disk centres lie in the container shrunk by 1/2, so the bound is the smallest side at which the shrunk container satisfies the inequality for n = P, the root of a quadratic in the inner size. The inequality is tight for k(k+1)/2 disks in a triangle (side k - 1 + sqrt(3)).
+4. **inscribed disk, polygons** [CALC]: a side-1 N-gon's inscribed disk has diameter cot(pi/N); the inscribed disks of the pieces are disjoint and lie in the container, so s >= cot(pi/N) D(M, P), with D the largest of the disk area bound, the Groemer-Oler bound and the lowered proven value of (0, M, P') for P' <= P.
+5. **fewer pieces** [CALC]: a container that holds P pieces holds P' < P of them, so the lowered proven value of (N, M, P') is a bound.
+
+The proven values come from `packages/geometry/src/proven-bounds.ts`, written by `npx tsx scripts/build-proven-bounds.ts` after `scripts/build-records.ts`; `packages/geometry/test/flat-bounds.test.ts` fails when it is out of date. [CALC] 15 published values lie below the bound by less than one unit of their last digit, because the source truncated a tight value (for example 0.577 for a disk in a hexagon, whose exact value is 0.57735); the test allows one unit of the published digit.
+
 ## Rebuilding
 
 The importers read local copies, so that a run is repeatable and the access date is explicit.

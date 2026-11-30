@@ -42,7 +42,7 @@ test("the records page lists published values with a chart", async ({ page }) =>
   // the charts are optional: closed, nothing is drawn
   await expect(page.locator("#chart")).toBeHidden();
   await expect(page.locator("#chart *")).toHaveCount(0);
-  await page.getByText("Charts: records against the area bound").click();
+  await page.getByText("Charts: records against the lower bound").click();
   await expect(page.locator("#chart .lit-mark").first()).toBeVisible();
   await expect(page.locator("#chart polyline.record")).toHaveCount(1);
   // the second chart subtracts the bound: ten disks of diameter 1, 3.373721 against sqrt(10 pi) / 2 = 2.802496
@@ -64,7 +64,7 @@ test("the records page lists published values with a chart", async ({ page }) =>
   const first = page.locator("#plot figure").first().locator(".chart-tip");
   await expect(first).toBeVisible();
   await expect(first).toContainText(/N = 0 \(circle\), M = 4 \(square\), P = \d+/);
-  await expect(first).toContainText("area bound s =");
+  await expect(first).toContainText("lower bound s =");
   await page.mouse.move(box.x - 40, box.y - 40);
   await expect(first).toBeHidden();
 

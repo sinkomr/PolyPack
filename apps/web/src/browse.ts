@@ -1,4 +1,4 @@
-import { MAX_SIDES, areaLowerBound, containerArea, pieceArea } from "@polypack/geometry";
+import { MAX_SIDES, containerArea, flatLowerBound, pieceArea } from "@polypack/geometry";
 import * as api from "./api";
 import { Atlas } from "./atlas";
 import { foundWithLabel } from "./found-with";
@@ -107,8 +107,8 @@ try {
 
 /**
  * Against P: the record of each P (the smaller of the published value and the best entry not
- * awaiting review) as a line, published values and site bests as marks, and the area bound.
- * "size" plots container sizes; "gap" plots each size minus the area bound of its P, so that the
+ * awaiting review) as a line, published values and site bests as marks, and the lower bound.
+ * "size" plots container sizes; "gap" plots each size minus the lower bound of its P, so that the
  * bound is the zero line and the height of a mark is how far it stands from the bound.
  */
 function drawChart(
@@ -168,7 +168,7 @@ function drawChart(
   chart.append(svg("line", { class: "axis", x1: L, x2: W - R, y1: H - B, y2: H - B }));
   chart.append(svg("line", { class: "axis", x1: L, x2: L, y1: T, y2: H - B }));
   chart.append(svg("text", { x: (L + W - R) / 2, y: H - 6, "text-anchor": "middle" }, "P (number of pieces)"));
-  const yName = mode === "size" ? sizeName : `${sizeName} minus area bound`;
+  const yName = mode === "size" ? sizeName : `${sizeName} minus lower bound`;
   chart.append(
     svg(
       "text",
@@ -224,7 +224,7 @@ function drawChart(
   chart.append(svg("rect", { class: "lit-mark", x: lx + 172, y: 12, width: 8, height: 8 }));
   chart.append(svg("text", { x: lx + 186, y: 20 }, "published"));
   chart.append(svg("line", { class: "bound", x1: lx + 264, x2: lx + 292, y1: 16, y2: 16 }));
-  chart.append(svg("text", { x: lx + 298, y: 20 }, mode === "size" ? "area bound" : "area bound (zero)"));
+  chart.append(svg("text", { x: lx + 298, y: 20 }, mode === "size" ? "lower bound" : "lower bound (zero)"));
   if (rows.some((r) => r.site?.verification === "pending")) {
     chart.append(svg("circle", { class: "site-mark pending", cx: lx + 430, cy: 16, r: 4 }));
     chart.append(svg("text", { x: lx + 440, y: 20 }, "pending verification"));
@@ -265,7 +265,7 @@ function drawChart(
       ]);
     }
     if (r.lit) lines.push(["published", `${letter} = ${r.lit.display} (${STATUS[r.lit.status]})`]);
-    lines.push(["area bound", `${letter} = ${fmt(r.bound)}`]);
+    lines.push(["lower bound", `${letter} = ${fmt(r.bound)}${r.boundLabel ? ` (${r.boundLabel})` : ""}`]);
     if (record(r) !== undefined) {
       const density = (r.P * pieceArea(N)) / containerArea(M, rec);
       lines.push(["gap", `${fmt(rec - r.bound)} above the bound, density ${(100 * density).toFixed(2)}%`]);
@@ -390,10 +390,10 @@ function drawCharts(keep?: number, focusOn?: HTMLElement): void {
   const { rows, N, M, sizeName } = charted;
   const shown = plot.open && rows.length > 0;
   $("chart-title").textContent = shown
-    ? `The record ${sizeName} for each number of pieces P against the area bound, the size at which the pieces would fill the container exactly. No packing can be smaller.`
+    ? `The record ${sizeName} for each number of pieces P against the lower bound, the largest of the area bound and the stronger bounds from the inscribed-disk, Groemer–Oler and proven-value rules. No packing can be smaller.`
     : "";
   $("chart-gap-title").textContent = shown
-    ? `How far each value stands above the area bound: the record ${sizeName} minus the bound, for each P.`
+    ? `How far each value stands above the lower bound: the record ${sizeName} minus the bound, for each P.`
     : "";
   // both charts show the same range of P; the vertical scale fits what is in it
   const inRange = zoom ? rows.filter((r) => r.P >= zoom!.from && r.P <= zoom!.to) : rows;
@@ -492,7 +492,9 @@ async function refresh(): Promise<void> {
     markShapes();
   }
   const byP = new Map<number, Row>();
-  const row = (P: number) => byP.get(P) ?? byP.set(P, { P, bound: areaLowerBound(N, M, P) }).get(P)!;
+  const row = (P: number) =>
+    byP.get(P) ??
+    byP.set(P, (({ value, label }) => ({ P, bound: value, boundLabel: label }))(flatLowerBound(N, M, P))).get(P)!;
   for (const l of data.literature) row(l.P).lit = l;
   for (const s of data.site) row(s.P).site = s;
   // where the best entry awaits review, the best reviewed one stands for the site in the atlas

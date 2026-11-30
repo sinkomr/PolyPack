@@ -16,6 +16,7 @@ import {
   SubmitResponse,
   TOL,
   areaLowerBound,
+  flatLowerBound,
   beatsLiterature,
   closedToSubmissions,
   dimensionRank,
@@ -380,10 +381,14 @@ export function createApp(opts: AppOptions): Hono {
     const p = problemOf(c);
     if (!p) return badProblem(c);
     const open = !closed(p.N, p.M, p.P);
+    const lb = flatLowerBound(p.N, p.M, p.P);
     const body: ProblemInfo = {
       ...p,
       conventions: CONVENTIONS,
       area_bound: areaLowerBound(p.N, p.M, p.P),
+      lower_bound: lb.value,
+      lower_bound_rule: lb.rule,
+      lower_bound_label: lb.label,
       literature: literature.get(`${p.N}/${p.M}/${p.P}`) ?? null,
       site_best: open ? await store.leader(p.N, p.M, p.P) : null,
       accepts_submissions: open,

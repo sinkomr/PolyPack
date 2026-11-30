@@ -81,6 +81,12 @@ export interface ProblemInfo {
   P: number;
   conventions: Record<string, string | number>;
   area_bound: number;
+  /** The strongest computed lower bound on the score (flatLowerBound); at least `area_bound`. The server always sends it; older clients and fixtures omit it. */
+  lower_bound?: number;
+  /** The rule that gives `lower_bound`: area, proven, groemer, inscribed disk or fewer pieces. */
+  lower_bound_rule?: string;
+  /** Short text on what `lower_bound` rests on. */
+  lower_bound_label?: string;
   literature: LiteratureRecord | null;
   /** The leader of the problem; null when there is none or the problem is closed. */
   site_best: LeaderboardEntry | null;

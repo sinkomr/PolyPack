@@ -1,4 +1,5 @@
 export * from "./shapes";
+export * from "./flat-bounds";
 export * from "./overlap";
 export * from "./enclose";
 export * from "./config";

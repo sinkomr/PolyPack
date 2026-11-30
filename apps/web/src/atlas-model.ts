@@ -28,8 +28,10 @@ export interface AtlasRow {
   /** Best entry that is not pending, where `site` is pending and such an entry exists. */
   verified?: LeaderboardEntry;
   lit?: ListedRecord;
-  /** Area lower bound on the container size. */
+  /** Lower bound on the container size: the best of the flat rules (flatLowerBound). */
   bound: number;
+  /** Short text on what the bound rests on. */
+  boundLabel?: string;
 }
 
 type Entries = Pick<AtlasRow, "site" | "verified" | "lit">;
