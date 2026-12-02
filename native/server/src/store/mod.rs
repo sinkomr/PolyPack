@@ -20,6 +20,7 @@ pub mod json;
 pub mod pieces;
 pub mod pieces_migration;
 pub mod sha256;
+pub mod space_config;
 pub mod sqlite_store;
 pub mod types;
 pub mod units_migration;
@@ -31,6 +32,7 @@ pub use db::{Db, JsVal, Param, TraceEvent, Tracer};
 pub use error::{Result, StoreError};
 pub use pieces::{blob_from_json, decode_pieces, encode_pieces, pack_pieces, read_pieces, unpack_pieces, PIECE_BYTES};
 pub use pieces_migration::{MigrationOptions, PiecesMigration};
+pub use space_config::{pack_config, read_config, unpack_config};
 pub use sqlite_store::{OpenOptions, SqliteStore};
 pub use types::*;
 pub use units_migration::{

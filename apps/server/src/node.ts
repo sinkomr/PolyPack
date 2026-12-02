@@ -49,9 +49,9 @@ function wholeNumber(name: string, fallback: number): number {
 }
 
 const store = new SqliteStore(databasePath, { log: (msg) => console.log(msg) });
-// Rewrites the pieces of older rows in small steps while the site runs (see docs/DEPLOY_FLY.md).
-// Each step is one short transaction, so requests wait at most for one step.
-// PIECES_MIGRATION_BATCH=0 switches it off.
+// Rewrites the pieces of older rows in small steps while the site runs, then the configurations of
+// older space entries (see docs/DEPLOY_FLY.md). Each step is one short transaction, so requests wait
+// at most for one step. PIECES_MIGRATION_BATCH=0 switches both off.
 store.startPiecesMigration({
   batch: wholeNumber("PIECES_MIGRATION_BATCH", 100),
   pauseMs: wholeNumber("PIECES_MIGRATION_PAUSE_MS", 1000),

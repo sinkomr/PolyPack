@@ -30,6 +30,7 @@ function report(db) {
   const free = one("PRAGMA freelist_count");
   const hasMeta = !!one("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'meta'");
   const meta = (key) => (hasMeta ? one(`SELECT value FROM meta WHERE key = '${key}'`) : null);
+  const hasSpaces = !!one("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'space_entries'");
   const disk = statfsSync(dirname(path));
   return {
     file_mb: mb(statSync(path).size),
@@ -47,6 +48,14 @@ function report(db) {
       cursor: meta("pieces_packed_cursor"),
       last_id: one("SELECT MAX(id) FROM submissions"),
     },
+    space_entries: hasSpaces ? one("SELECT COUNT(*) FROM space_entries") : 0,
+    configs_migration: {
+      // the migration to packed configurations of the space entries, after the pieces one (a database
+      // from before the spaces has none to pack)
+      done: !hasSpaces || meta("configs_packed") === 1,
+      cursor: meta("configs_packed_cursor"),
+      last_id: hasSpaces ? one("SELECT MAX(id) FROM space_entries") : null,
+    },
   };
 }
 
@@ -63,6 +72,10 @@ if (!vacuum) {
 }
 if (!before.migration.done) {
   console.error("the pieces migration has not finished yet (see the server log); VACUUM afterwards");
+  process.exit(1);
+}
+if (!before.configs_migration.done) {
+  console.error("the configurations' migration has not finished yet (see the server log); VACUUM afterwards");
   process.exit(1);
 }
 const needed = 2.1 * before.in_use_mb;

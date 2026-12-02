@@ -96,7 +96,7 @@ Each address may cause 2 s of verification a minute (`VERIFY_MS_PER_MINUTE` in `
 
 Fly takes a daily snapshot of the volume and keeps it for a few days; see <https://fly.io/docs/volumes/snapshots/>. The volume lives on one server, so the snapshots are the only copy on Fly.
 
-For a copy of your own on a Mac, `deploy/fly/backup-to-mac.sh` streams the database to the Mac and keeps it gzip-compressed, the newest two by default (four until 2026-11-15, when a backup reached 11 GB). On the server, `backup-dump.cjs` reads the database and sends it gzipped over `fly ssh`; nothing is written to the server's disk. It reads the entries a thousand rows at a time while the server goes on writing, then in one short read the rows added meanwhile, the list of rows that still exist and the small tables. No read lasts long, so the write-ahead log is emptied as usual during the backup (one read of the whole database took hours and let the log grow by everything written meanwhile). The copy is the database as it was when the dump ended, except that an entry changed in place during the dump (a moderator's edit or a verification decision, not a new leader) may be as it was before the change. On the Mac, `backup-rebuild.mjs` rebuilds the database from the stream, refuses a stream that was cut short or whose row counts differ from the dump's own, and checks the result before it is kept:
+For a copy of your own on a Mac, `deploy/fly/backup-to-mac.sh` streams the database to the Mac and keeps it gzip-compressed, only the newest by default (four until 2026-11-15, when a backup reached 11 GB, then two until 2026-12-02, when the database reached 35 GB and two copies no longer fitted on the Mac). On the server, `backup-dump.cjs` reads the database and sends it gzipped over `fly ssh`; nothing is written to the server's disk. It reads the entries a thousand rows at a time while the server goes on writing, then in one short read the rows added meanwhile, the list of rows that still exist and the small tables. No read lasts long, so the write-ahead log is emptied as usual during the backup (one read of the whole database took hours and let the log grow by everything written meanwhile). The copy is the database as it was when the dump ended, except that an entry changed in place during the dump (a moderator's edit or a verification decision, not a new leader) may be as it was before the change. On the Mac, `backup-rebuild.mjs` rebuilds the database from the stream, refuses a stream that was cut short or whose row counts differ from the dump's own, and checks the result before it is kept:
 
 ```sh
 ./deploy/fly/backup-to-mac.sh
@@ -195,7 +195,7 @@ To give the free pages back to the volume, optionally and once the migration is 
 fly ssh console -C "node --no-warnings /app/apps/server/scripts/db-space.mjs --vacuum"
 ```
 
-It refuses to start before the migration is complete, or with less free disk than about twice the pages in use (a temporary copy next to the database, and the write-ahead log). While it runs, the site keeps answering, but submissions fail with HTTP 500 (the database is busy). `scripts/batch-search.ts` tries a failed submission again for about two minutes, and running the same command again sends what is still missing. Run it at a quiet time, and not while a backup runs. On the synthetic copy it took a fraction of a second; on the live volume it will take longer, by an amount not yet measured. Its output gives the figures before and after. Take a new backup afterwards.
+It refuses to start before the migrations (of the pieces and, since 2026-12-02, of the configurations) are complete, or with less free disk than about twice the pages in use (a temporary copy next to the database, and the write-ahead log). While it runs, the site keeps answering, but submissions fail with HTTP 500 (the database is busy). `scripts/batch-search.ts` tries a failed submission again for about two minutes, and running the same command again sends what is still missing. Run it at a quiet time, and not while a backup runs. On the synthetic copy it took a fraction of a second; on the live volume it will take longer, by an amount not yet measured. Its output gives the figures before and after. Take a new backup afterwards.
 
 ## Packed pieces (2026-11-14)
 
@@ -229,6 +229,24 @@ fly ssh console -C "node --no-warnings /app/apps/server/scripts/pieces-unpack.mj
 It needs the room that packing saved, so check `disk_free_mb` of `db-space.mjs` first. Run it only while the older server is the one deployed, since the current server would pack the entries again.
 
 **Damage.** A packed value carries the length and the CRC-32 of the numbers it holds. One that is cut short or changed on disk is refused (the routes that read the entry answer 500) instead of being read as other pieces.
+
+## Packed configurations (2026-12-02)
+
+On 2026-12-02 the volume (then 40 GB) was full: a 35 GB database and a 4 GB write-ahead log. The polygon entries were packed already (above), but the configurations of the space entries were still stored as JSON text, about 33 kB per 3D-in-3D entry. The volume was extended to 60 GB (`fly volumes extend`, without a restart), and two changes followed.
+
+**Configurations packed.** The `config` of a space entry is now stored compressed when that is shorter: the UTF-8 bytes of the same JSON text in one zstd frame at level 3, behind a tag byte, their length and their CRC-32 (`apps/server/src/space-config.ts`; both servers write the same bytes). It reads back as the same text, character for character, so nothing that reads the site changes. On 191 entries sampled from every space on 2026-12-02 the packed form is 38.7% of the text [CALC]: 35.6% for 3D in 3D, which holds most of the bytes, 24% to 49% for the others. Turning the numbers into doubles before compressing gave 32.3%, not worth a second encoding of every space's configuration. A small configuration that packing would not shorten stays text.
+
+**The migration.** New entries are packed as they arrive. Existing ones are packed by the same background run as the pieces, right after them: `[configs]` lines in the log, the same pace and the same two settings (`PIECES_MIGRATION_BATCH`, 0 switching both off, and `PIECES_MIGRATION_PAUSE_MS`), its progress under `configs_packed_cursor` and `configs_packed` in the `meta` table, and `configs_migration` in the report of `db-space.mjs`. It runs inside the server because the server does not wait for another writer (its `busy_timeout` is 0): a separate script packing rows while the site runs would make submissions fail. Pages freed by the shorter rows are reused for new entries, so the file stops growing until they are used up; `--vacuum` gives them back to the disk once both migrations are complete (see [Checking and reclaiming the space](#checking-and-reclaiming-the-space)).
+
+**The write-ahead log capped.** SQLite empties the log at each checkpoint but keeps the file at its largest size; a long read had let it reach 4 GB. Both servers now set `PRAGMA journal_size_limit` to 64 MiB, so the file is cut back to that size once a checkpoint has emptied it.
+
+**Going back.** A server from before this version cannot read a packed configuration (its routes answer 500 for such an entry), so the configurations must be unpacked before or right after such a server is deployed again. `configs-unpack.mjs` does that; without `--write` it only counts:
+
+```sh
+fly ssh console -C "node --no-warnings /app/apps/server/scripts/configs-unpack.mjs --write"
+```
+
+It needs the room that packing saved, so check `disk_free_mb` of `db-space.mjs` first, and run it only while the older server is the one deployed. The units conversion of 2026-10-27 and its rollback tools read configurations as text only; unpack them first before running those tools again.
 
 ## The Rust server
 

@@ -87,7 +87,7 @@ export function normaliseLogLine(line: string, subst: [string, string][]): strin
   if (s.startsWith("[submit] ") || s.startsWith("[load] ")) s = s.replace(/\d+\.\d+ ms/g, "<ms>");
   else if (s.startsWith("units: converted to diameter units in "))
     s = s.replace(/in \d+ ms:/, "in <ms>:").replace(/"ms":[0-9.e+-]+/, '"ms":"<ms>"');
-  else if (s.startsWith("[pieces] ")) s = s.replace(/rows in \d+\.\d s of work/, "rows in <s> of work");
+  else if (s.startsWith("[pieces] ") || s.startsWith("[configs] ")) s = s.replace(/rows in \d+\.\d s of work/, "rows in <s> of work");
   return s;
 }
 

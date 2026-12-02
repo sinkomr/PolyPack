@@ -337,7 +337,7 @@ fn stored_poses_or_json(s: &StoredSubmission) -> Vec<Pose> {
 }
 
 /// The timer of the HTTP layer, without the waiting: ticks until the run ends or `max` ticks were made.
-fn run_ticks(store: &SqliteStore, run: &mut PiecesMigration, log: &mut Vec<String>, max: usize) -> Vec<f64> {
+pub(super) fn run_ticks(store: &SqliteStore, run: &mut PiecesMigration, log: &mut Vec<String>, max: usize) -> Vec<f64> {
     let mut delays = Vec::new();
     let mut next = run.first_delay_ms();
     while let Some(delay) = next {

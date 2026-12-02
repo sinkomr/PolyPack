@@ -67,7 +67,7 @@ contract.
 - The database is the SQLite file `DATABASE_PATH`. It may not exist (a new one is made), or be one
   an older server wrote: everything the constructor of `SqliteStore` does to it happens before the
   port answers (added columns, the indexes, the tallies and their prune, the units conversion), and
-  the pieces migration runs in the background from then on, as in node.ts.
+  the pieces migration, then the configurations' one, run in the background from then on, as in node.ts.
 - The server is ready when `GET /api/health` answers 200. The runner asks every 40 ms for up to
   60 s.
 - The runner stops the server with SIGTERM. The server exits with status 0 without waiting for open
