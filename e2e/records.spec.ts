@@ -42,7 +42,7 @@ test("the records page lists published values with a chart", async ({ page }) =>
   // the charts are optional: closed, nothing is drawn
   await expect(page.locator("#chart")).toBeHidden();
   await expect(page.locator("#chart *")).toHaveCount(0);
-  await page.getByText("Charts: records against the area bound").click();
+  await page.getByText("Charts: records against the lower bound").click();
   await expect(page.locator("#chart .lit-mark").first()).toBeVisible();
   await expect(page.locator("#chart polyline.record")).toHaveCount(1);
   // the second chart subtracts the bound: ten disks of diameter 1, 3.373721 against sqrt(10 pi) / 2 = 2.802496
@@ -54,7 +54,7 @@ test("the records page lists published values with a chart", async ({ page }) =>
   await expect(tip).toBeVisible();
   await expect(tip).toContainText("N = 0 (circle), M = 4 (square), P = 10");
   await expect(tip).toContainText("published s = 3.3737207616 (proven)");
-  await expect(tip).toContainText("0.571225 above the bound");
+  await expect(tip).toContainText("0.000000 above the bound");
   await page.locator("#chart-gap").blur();
   await expect(tip).toBeHidden();
   // pointer: the P nearest the pointer is described, whatever the mark's size
@@ -64,7 +64,7 @@ test("the records page lists published values with a chart", async ({ page }) =>
   const first = page.locator("#plot figure").first().locator(".chart-tip");
   await expect(first).toBeVisible();
   await expect(first).toContainText(/N = 0 \(circle\), M = 4 \(square\), P = \d+/);
-  await expect(first).toContainText("area bound s =");
+  await expect(first).toContainText("lower bound s =");
   await page.mouse.move(box.x - 40, box.y - 40);
   await expect(first).toBeHidden();
 

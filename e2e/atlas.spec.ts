@@ -328,9 +328,9 @@ test("a tile opens its record, Back closes it, and the board link opens the prob
   await expect(detail.locator("dd.big")).toHaveText("3.000000");
   await expect(detail.locator(".detail-badges")).toContainText("proven");
   await expect(detail).toContainText("Site best");
-  await expect(detail).toContainText("Area lower bound");
-  await expect(detail).toContainText("2.645751");
-  await expect(detail).toContainText("13.39 %");
+  await expect(detail).toContainText("Lower bound");
+  await expect(detail).toContainText("3.000000 (proven optimum for 7 disks)");
+  await expect(detail).toContainText("0.00 %");
   await expect(detail).toContainText("read 2026-10-07");
   // the link to the source itself; the reference marks beside it are named "Source 1: ..."
   await expect(detail.getByRole("link", { name: /^Erich Friedman/ })).toHaveAttribute(

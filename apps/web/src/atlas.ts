@@ -986,7 +986,7 @@ export class Atlas {
         dd.append(more);
       }
     } else fact("Published", "no published value on record");
-    fact("Area lower bound", row.bound.toFixed(6));
+    fact("Lower bound", row.bound.toFixed(6) + (row.boundLabel ? ` (${row.boundLabel})` : ""));
     if (status.best !== null)
       fact("Gap to the bound", `${(((status.best - row.bound) / row.bound) * 100).toFixed(2)} %`);
     if (N !== 0 && drawing) {

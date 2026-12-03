@@ -4,7 +4,7 @@ import {
   MAX_PIECES,
   MAX_SIDES,
   ProblemInfo,
-  areaLowerBound,
+  flatLowerBound,
   isProven,
   parseConfig,
 } from "@polypack/geometry";
@@ -305,7 +305,9 @@ function render(): void {
   $("count").textContent = `${k} / ${s.P}` + (k === s.P ? " ✓ ready to submit" : k > s.P ? " ✗ too many" : "");
   $("score-label").textContent = s.M === 0 ? "Container diameter d" : "Container side s";
   $("score").textContent = c ? c.size.toFixed(6) : "—";
-  $("bound").textContent = areaLowerBound(s.N, s.M, s.P).toFixed(6);
+  const lb = flatLowerBound(s.N, s.M, s.P);
+  $("bound").textContent = lb.value.toFixed(6);
+  $("bound").title = lb.label;
 
   const fresh = loadedKey === `${s.N}/${s.M}/${s.P}`;
   const rec = fresh ? currentRecord() : null;
