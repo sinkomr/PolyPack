@@ -26,6 +26,7 @@ import { DatabaseSync } from "node:sqlite";
 import { crc32, createGunzip, zstdCompressSync } from "node:zlib";
 import { SPACE_NAMES, isSpaceName, parseSpaceId } from "../../packages/spaces/src/index.ts";
 import { blobFromJson, decodePieces, encodePieces, packPieces, unpackPieces } from "../../apps/server/src/pieces.ts";
+import { packConfig, readConfig } from "../../apps/server/src/space-config.ts";
 import { SqliteStore } from "../../apps/server/src/sqlite-store.ts";
 import {
   migrateUnits,
@@ -834,6 +835,48 @@ function fixtures(dir: string) {
     handMade(frameOf([0, 24, body24.slice(0, 20), 1]), Uint8Array.from(body24))];
   const unpacked = values.map((value) => { try { return { value: hex(value), triples: hex(unpackPieces(value)), error: null }; } catch (e) { return { value: hex(value), triples: null, error: `${(e as Error).name}: ${(e as Error).message}` }; } });
   writeFileSync(`${dir}/pieces-packed.json`, JSON.stringify({ packed, unpacked }));
+  // packConfig: the stored value of configuration texts of several kinds, byte for byte (null where the text is kept
+  // as it is), and what readConfig reads or refuses among values made by hand
+  const configOf = (pieces: number, width: number) =>
+    JSON.stringify({ s: 1 + r() * 9, pieces: Array.from({ length: pieces }, () => Array.from({ length: width }, () => (r() - 0.5) * 8)) });
+  const configTexts = ["", "{}", '{"s":1}', '{"s":1.5,"pieces":[]}', configOf(1, 7), configOf(3, 3), configOf(40, 7), configOf(500, 7), configOf(200, 4),
+    JSON.stringify({ lattice: { b1: [17.763487609617762, 0], b2: [-0.492280101668438, 92.37518636936643] }, poses: Array.from({ length: 300 }, (_, i) => [i % 17, Math.floor(i / 17) / 3, 0]) }),
+    JSON.stringify({ note: "é😀 ü ".repeat(40), pieces: [[1, 2, 3]] })];
+  const configsPacked = configTexts.map((text) => {
+    const stored = packConfig(text);
+    if (readConfig(stored) !== text) throw new Error("a configuration does not round-trip");
+    return { text, stored: typeof stored === "string" ? null : hex(stored) };
+  });
+  const goodConfig = packConfig(configOf(60, 7)) as Uint8Array;
+  const ascii = (text: string) => new TextEncoder().encode(text);
+  const small = ascii('{"a":[1,2,3],"b":"cdefghijklmnopqrstuvwxyz"}');
+  const madeConfig = (claimed: number, content: Uint8Array, crc = crc32(content), after = new Uint8Array(0), tag = 1) => {
+    const head = Buffer.alloc(9, tag); head.writeUInt32LE(claimed, 1); head.writeUInt32LE(crc, 5);
+    return Buffer.concat([head, zstdCompressSync(content), after]);
+  };
+  const handMadeConfig = (frame: Uint8Array, content: Uint8Array) => { const head = Buffer.alloc(9, 1); head.writeUInt32LE(content.length, 1); head.writeUInt32LE(crc32(content), 5); return Buffer.concat([head, frame]); };
+  const body = Array.from(ascii("abcdefghijklmnopqrstuvwx"));
+  const notUtf8 = new Uint8Array([0x7b, 0xff, 0xfe, 0x7d]);
+  const configValues: Uint8Array[] = [new Uint8Array(0), new Uint8Array(5), new Uint8Array(9), new Uint8Array([2, 1, 2, 3, 4, 5, 6, 7, 8, 9]),
+    goodConfig.subarray(0, 9), goodConfig.subarray(0, 10), goodConfig.subarray(0, goodConfig.length - 1), goodConfig.subarray(0, goodConfig.length - 2),
+    goodConfig.subarray(0, goodConfig.length - 5), goodConfig.subarray(0, goodConfig.length - 40),
+    flip(goodConfig, 30, 0xff), flip(goodConfig, goodConfig.length - 2, 1), flip(goodConfig, 1, 1), flip(goodConfig, 6, 1), flip(goodConfig, 9, 1),
+    flip(goodConfig, 13, 0x20), flip(goodConfig, 13, 3), flip(goodConfig, 13, 8), flip(goodConfig, 0, 3),
+    madeConfig(small.length, small), madeConfig(small.length + 1, small), madeConfig(small.length - 1, small), madeConfig(0, new Uint8Array(0)),
+    madeConfig((1 << 24) + 1, small), madeConfig(small.length, small, (crc32(small) ^ 1) >>> 0), madeConfig(small.length, small, crc32(small), new Uint8Array([7, 7, 7])),
+    madeConfig(small.length, small, crc32(small), zstdCompressSync(new Uint8Array(0))), madeConfig(small.length, small, crc32(small), new Uint8Array(0), 2),
+    madeConfig(notUtf8.length, notUtf8), madeConfig(4, ascii("é😀").subarray(0, 4)),
+    handMadeConfig(frameOf([0, 24, body, 1]), Uint8Array.from(body)), handMadeConfig(frameOf([1, 24, [0x61], 1]), new Uint8Array(24).fill(0x61)),
+    handMadeConfig(frameOf([0, 24, body, 0], [0, 0, [], 1]), Uint8Array.from(body)), handMadeConfig(frameOf([0, 24, body, 0]), Uint8Array.from(body)),
+    handMadeConfig(frameOf([3, 24, body, 1]), Uint8Array.from(body)), handMadeConfig(frameOf([0, 24, body.slice(0, 20), 1]), Uint8Array.from(body))];
+  const configsRead = configValues.map((value) => {
+    try {
+      return { value: hex(value), text: readConfig(value), error: null };
+    } catch (e) {
+      return { value: hex(value), text: null, error: `${(e as Error).name}: ${(e as Error).message}` };
+    }
+  });
+  writeFileSync(`${dir}/configs-packed.json`, JSON.stringify({ packed: configsPacked, read: configsRead }));
   console.log(`fixtures written to ${dir}`);
 }
 

@@ -91,7 +91,7 @@ export function packPieces(triples: Uint8Array): Uint8Array {
  * blocks (RFC 8878, section 3.1.1), or -1 when they do not describe a frame that ends within
  * `bytes`. Skippable frames and dictionaries, which packPieces never writes, are not frames here.
  */
-function frameLength(bytes: Uint8Array): number {
+export function frameLength(bytes: Uint8Array): number {
   if (bytes.length < 6 || bytes[0] !== 0x28 || bytes[1] !== 0xb5 || bytes[2] !== 0x2f || bytes[3] !== 0xfd) return -1;
   const descriptor = bytes[4];
   const singleSegment = (descriptor >> 5) & 1;

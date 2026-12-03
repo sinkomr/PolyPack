@@ -1,7 +1,8 @@
 //! sqlite-store.ts: startPiecesMigration, without its timer.
 //!
 //! The source runs the pieces migration in the background with `setTimeout`: one step of `batch`
-//! rows every `pauseMs`, until it is complete. Each step blocks the process for its own few
+//! rows every `pauseMs`, until it is complete, and then the configurations' migration of the
+//! space entries at the same pace (each one skipped when complete already). Each step blocks the process for its own few
 //! milliseconds only. A step that fails (for example while an operator holds the database) is tried
 //! again after a minute; after five failures in a row the migration stops until the next start.
 //!
@@ -38,9 +39,36 @@ struct Total {
     ms: f64,
 }
 
+/// sqlite-store.ts: MIGRATIONS. The migrations a run takes, in this order.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Phase {
+    Pieces,
+    Configs,
+}
+
+impl Phase {
+    /// The source's `kind`: the word of its log lines.
+    fn kind(self) -> &'static str {
+        match self {
+            Phase::Pieces => "pieces",
+            Phase::Configs => "configs",
+        }
+    }
+
+    /// The source's `table`: the table it walks.
+    fn table(self) -> &'static str {
+        match self {
+            Phase::Pieces => "submissions",
+            Phase::Configs => "space_entries",
+        }
+    }
+}
+
 /// A run of the pieces migration: what the closure of the source's `startPiecesMigration` holds.
 #[derive(Debug)]
 pub struct PiecesMigration {
+    /// The migrations still to take, the current one first (the source's `phase` and `phases`).
+    phases: Vec<Phase>,
     batch: f64,
     pause_ms: f64,
     log_every_ms: f64,
@@ -90,6 +118,25 @@ impl PiecesMigration {
         )
     }
 
+    /// The source's `begin`: the totals start again, and the starting line of the current
+    /// migration is written. (The source reads the cursor and the last id unguarded, in a timer
+    /// after the first migration; here a failure is written in their place.)
+    fn begin(&mut self, store: &SqliteStore, log: &mut dyn FnMut(&str)) {
+        let phase = self.phases[0];
+        self.total = Total::default();
+        self.failures = 0;
+        self.last_log = store.clock.date_now();
+        let cursor = if phase == Phase::Pieces { store.pieces_cursor() } else { store.configs_cursor() };
+        log(&format!(
+            "[{}] migration starting after row {} of {}: {} rows every {} ms",
+            phase.kind(),
+            cursor.map_or_else(|e| e.message(), fmt::num),
+            store.last_id_in(phase.table()).map_or_else(|e| e.message(), fmt::num),
+            fmt::num(self.batch),
+            fmt::num(self.pause_ms)
+        ));
+    }
+
     /// The source's `tick`: one step of the migration. Returns the delay in milliseconds after
     /// which to call `tick` again, or None when the run has finished.
     pub fn tick(&mut self, store: &SqliteStore, log: &mut dyn FnMut(&str)) -> Option<f64> {
@@ -97,16 +144,18 @@ impl PiecesMigration {
             return None;
         }
         let started = store.clock.performance_now();
-        let step = match store.migrate_pieces(self.batch) {
+        let phase = self.phases[0];
+        let kind = phase.kind();
+        let step = match if phase == Phase::Pieces { store.migrate_pieces(self.batch) } else { store.migrate_configs(self.batch) } {
             Ok(step) => {
                 self.failures = 0;
                 step
             }
             Err(e) => {
                 self.failures += 1;
-                log(&format!("[pieces] migration step failed ({} in a row): {}", self.failures, e.message()));
+                log(&format!("[{kind}] migration step failed ({} in a row): {}", self.failures, e.message()));
                 if self.failures >= 5 {
-                    log("[pieces] migration stopped; it resumes at the next start");
+                    log(&format!("[{kind}] migration stopped; it resumes at the next start"));
                     self.stopped = true;
                     return None;
                 }
@@ -126,20 +175,25 @@ impl PiecesMigration {
             let free = store.pragma("freelist_count").and_then(|f| Ok(f * store.pragma("page_size")?));
             match free {
                 Ok(free) => log(&format!(
-                    "[pieces] migration complete: {}. {} of the file is free for reuse; docs/DEPLOY_FLY.md says how to give it back to the disk",
+                    "[{kind}] migration complete: {}. {} of the file is free for reuse; docs/DEPLOY_FLY.md says how to give it back to the disk",
                     self.summary(),
                     mb(free)
                 )),
-                Err(e) => log(&format!("[pieces] migration complete: {}. ({})", self.summary(), e.message())),
+                Err(e) => log(&format!("[{kind}] migration complete: {}. ({})", self.summary(), e.message())),
             }
-            self.stopped = true;
-            return None;
+            self.phases.remove(0);
+            if self.phases.is_empty() {
+                self.stopped = true;
+                return None;
+            }
+            self.begin(store, log);
+            return Some(self.pause_ms);
         }
         if store.clock.date_now() - self.last_log >= self.log_every_ms {
             self.last_log = store.clock.date_now();
             // as above: the source's MAX(id) read is unguarded
-            let last = store.last_id().map_or_else(|e| e.message(), fmt::num);
-            log(&format!("[pieces] migration at row {} of {}: {}", fmt::num(step.cursor), last, self.summary()));
+            let last = store.last_id_in(phase.table()).map_or_else(|e| e.message(), fmt::num);
+            log(&format!("[{kind}] migration at row {} of {}: {}", fmt::num(step.cursor), last, self.summary()));
         }
         Some(self.pause_ms)
     }
@@ -150,7 +204,15 @@ impl SqliteStore {
     /// nothing) when the migration is complete or `batch` is 0; otherwise writes the starting line.
     /// The caller then calls `tick` after `first_delay_ms()`, and again after each delay it returns.
     pub fn start_pieces_migration(&self, opts: MigrationOptions, log: &mut dyn FnMut(&str)) -> Result<PiecesMigration> {
+        let mut phases = Vec::new();
+        if !self.pieces_migrated()? {
+            phases.push(Phase::Pieces);
+        }
+        if !self.configs_migrated()? {
+            phases.push(Phase::Configs);
+        }
         let mut run = PiecesMigration {
+            phases,
             batch: opts.batch,
             pause_ms: opts.pause_ms,
             log_every_ms: opts.log_every_ms.unwrap_or(60_000.0),
@@ -159,15 +221,21 @@ impl SqliteStore {
             last_log: 0.0,
             stopped: false,
         };
-        if opts.batch <= 0.0 || self.pieces_migrated()? {
+        if opts.batch <= 0.0 || run.phases.is_empty() {
             run.stopped = true;
             return Ok(run);
         }
+        // the first starting line, which the source writes unguarded before it returns: a failure to
+        // read the cursor or the last id fails the start
+        let phase = run.phases[0];
+        let cursor = if phase == Phase::Pieces { self.pieces_cursor()? } else { self.configs_cursor()? };
+        let last = self.last_id_in(phase.table())?;
         run.last_log = self.clock.date_now();
         log(&format!(
-            "[pieces] migration starting after row {} of {}: {} rows every {} ms",
-            fmt::num(self.pieces_cursor()?),
-            fmt::num(self.last_id()?),
+            "[{}] migration starting after row {} of {}: {} rows every {} ms",
+            phase.kind(),
+            fmt::num(cursor),
+            fmt::num(last),
             fmt::num(opts.batch),
             fmt::num(opts.pause_ms)
         ));

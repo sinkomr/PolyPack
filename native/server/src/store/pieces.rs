@@ -71,7 +71,7 @@ fn regroup(from: &[u8], to_triples: bool) -> Vec<u8> {
 }
 
 /// `crc32` of node:zlib: the CRC-32 of zlib and gzip.
-fn crc32(bytes: &[u8]) -> u32 {
+pub(super) fn crc32(bytes: &[u8]) -> u32 {
     let mut crc = flate2::Crc::new();
     crc.update(bytes);
     crc.sum()
@@ -113,7 +113,7 @@ pub fn pack_pieces(triples: Vec<u8>) -> Result<Vec<u8>> {
 /// and the headers of its blocks (RFC 8878, section 3.1.1), or None when they do not describe a
 /// frame that ends within `bytes`. Skippable frames and dictionaries, which pack_pieces never
 /// writes, are not frames here.
-fn frame_length(bytes: &[u8]) -> Option<usize> {
+pub(super) fn frame_length(bytes: &[u8]) -> Option<usize> {
     if bytes.len() < 6 || bytes[0..4] != [0x28, 0xb5, 0x2f, 0xfd] {
         return None;
     }

@@ -217,8 +217,54 @@ fn refuses_a_write_at_once_while_another_connection_holds_the_lock() {
     assert_eq!((after.id, after.position, after.kept), (1.0, 1.0, true));
 }
 
+/// packConfig of configuration texts of several kinds gives the bytes the TypeScript stores (or keeps
+/// the text, where it does), and readConfig reads or refuses hand-made values as it does, with its message.
+#[test]
+fn packs_and_reads_configs_as_the_typescript() {
+    use crate::store::{pack_config, read_config};
+    let f = fixture(include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/store/configs-packed.json")));
+    let (mut packed, mut kept) = (0, 0);
+    for c in f["packed"].as_array().unwrap() {
+        let text = c["text"].as_str().unwrap();
+        let stored = pack_config(text).unwrap();
+        match (&stored, c["stored"].as_str()) {
+            (JsVal::Blob(b), Some(want)) => {
+                assert_eq!(hex(b), want, "a text of {} bytes", text.len());
+                packed += 1;
+            }
+            (JsVal::Text(t), None) => {
+                assert_eq!(t, text);
+                kept += 1;
+            }
+            (got, want) => panic!("a text of {} bytes: stored {got:?}, the TypeScript {want:?}", text.len()),
+        }
+        assert_eq!(read_config(&stored).unwrap(), text);
+    }
+    assert!(packed >= 6 && kept >= 4, "{packed} packed, {kept} kept as text");
+    let (mut read, mut refused) = (0, 0);
+    for c in f["read"].as_array().unwrap() {
+        let value = JsVal::Blob(unhex(c["value"].as_str().unwrap()));
+        match (read_config(&value), c["text"].as_str(), c["error"].as_str()) {
+            (Ok(text), Some(want), None) => {
+                assert_eq!(text, want);
+                read += 1;
+            }
+            (Err(e), None, Some(want)) => {
+                assert_eq!(format!("{}: {}", e.name(), e.message()), want);
+                refused += 1;
+            }
+            (got, text, error) => panic!("{}: got {got:?}, the TypeScript {text:?} {error:?}", c["value"]),
+        }
+    }
+    assert!(read >= 4 && refused >= 30, "{read} read, {refused} refused");
+    assert_eq!(read_config(&JsVal::Text("{\"s\":1}".into())).unwrap(), "{\"s\":1}");
+    let e = read_config(&JsVal::Num(1.0)).unwrap_err();
+    assert_eq!(format!("{}: {}", e.name(), e.message()), "TypeError: unexpected stored configuration of type number");
+}
+
 /// The settings of the connection, as node:sqlite's `new DatabaseSync(path)` has them after the
-/// store's `PRAGMA journal_mode = WAL` (read from the TypeScript store's connection, 2026-11-10).
+/// store's `PRAGMA journal_mode = WAL` (read from the TypeScript store's connection, 2026-11-10), and
+/// its `PRAGMA journal_size_limit` (2026-12-02).
 #[test]
 fn the_connection_has_the_settings_of_the_typescript_store() {
     let dir = TempDir::new("settings");
@@ -230,6 +276,7 @@ fn the_connection_has_the_settings_of_the_typescript_store() {
     assert_eq!(pragma("wal_autocheckpoint"), JsVal::Num(1000.0));
     assert_eq!(pragma("cache_size"), JsVal::Num(-2000.0));
     assert_eq!(pragma("journal_mode"), JsVal::Text("wal".into()));
+    assert_eq!(pragma("journal_size_limit"), JsVal::Num(67_108_864.0));
     assert_eq!(pragma("locking_mode"), JsVal::Text("normal".into()));
     assert_eq!(pragma("temp_store"), JsVal::Num(0.0));
     assert_eq!(pragma("secure_delete"), JsVal::Num(0.0));

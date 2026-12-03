@@ -14,6 +14,7 @@
 //! store's connection (see db.rs). Where it uses fast-check, the port draws the same kinds of cases
 //! from a seeded generator.
 
+mod configs;
 mod fixtures;
 mod leaders;
 mod pieces;

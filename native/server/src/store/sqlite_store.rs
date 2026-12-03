@@ -15,6 +15,7 @@ use super::db::{is_integer, Db, JsVal, Param, Row, Tracer};
 use super::error::{Result, StoreError};
 use super::json;
 use super::pieces::{blob_from_json, encode_pieces, pack_pieces, read_pieces, PIECE_BYTES};
+use super::space_config::{pack_config, read_config};
 use super::types::*;
 use super::units_migration::{
     json_source, migrate_units, set_units_epoch, units_epoch, SpaceIds, UnitsReport, EPOCH_DIAMETER,
@@ -90,7 +91,7 @@ const ADDED_COLUMNS: [(&str, &str); 6] = [
 
 /// Site entries of the spaces (see the `space_*` methods), in a table of their own that leaves the
 /// polygon tables alone; created when missing, so an older database simply gains it. `config` (the
-/// configuration as JSON text, up to tens of kilobytes) comes last and the index holds every column
+/// configuration as JSON text, up to tens of kilobytes, packed since 2026-12-02: see space_config.rs) comes last and the index holds every column
 /// that leaders and listings read, so those never walk the configurations.
 const SPACES_SCHEMA: &str = "
 CREATE TABLE IF NOT EXISTS space_entries (
@@ -115,7 +116,16 @@ const META: &str = "CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value
 /// packed form (see pieces.rs). The keys "pieces_cursor" and "pieces_migrated" that a database may
 /// hold are those of its first version, from JSON text to triples; this one starts again from the
 /// first row and does that conversion too.
+/// sqlite-store.ts: JOURNAL_SIZE_LIMIT. Bytes the write-ahead log may keep on disk once a
+/// checkpoint has emptied it: 64 MiB.
+pub const JOURNAL_SIZE_LIMIT: u64 = 64 * 1024 * 1024;
 const CURSOR: &str = "pieces_packed_cursor";
+/// sqlite-store.ts: CONFIGS_CURSOR and CONFIGS_MIGRATED. The id of the last space entry the
+/// configurations' migration has handled, and 1 once it has reached the last one: it packs the
+/// configurations stored as JSON text (see space_config.rs), after the pieces migration and in the
+/// same run.
+const CONFIGS_CURSOR: &str = "configs_packed_cursor";
+const CONFIGS_MIGRATED: &str = "configs_packed";
 /// 1 once the pieces migration has reached the last row.
 const MIGRATED: &str = "pieces_packed";
 
@@ -230,6 +240,8 @@ impl SqliteStore {
         let mut store = SqliteStore { db, units_report: None, clock: opts.clock };
         let db = &store.db;
         db.exec("PRAGMA journal_mode = WAL;")?;
+        // sqlite-store.ts: the write-ahead log is cut back to this size once a checkpoint has emptied it
+        db.exec(&format!("PRAGMA journal_size_limit = {JOURNAL_SIZE_LIMIT};"))?;
         let fresh =
             db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'submissions'")?.get(&[])?.is_none();
         db.exec(SCHEMA)?;
@@ -265,7 +277,15 @@ impl SqliteStore {
                 store.prune_sync(r.num("n")?, r.num("m")?, r.num("p")?)?;
             }
         }
+        let spaces_fresh = db
+            .prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'space_entries'")?
+            .get(&[])?
+            .is_none();
         db.exec(SPACES_SCHEMA)?;
+        // nor does a new table of space entries hold a configuration as text
+        if spaces_fresh {
+            store.set_meta(CONFIGS_MIGRATED, 1.0)?;
+        }
         // a new database holds nothing in the old units
         if fresh {
             set_units_epoch(db, EPOCH_DIAMETER)?;
@@ -839,6 +859,7 @@ impl SqliteStore {
         self.db.exec("BEGIN IMMEDIATE")?;
         let run = || -> Result<SpaceSubmitted> {
             let before = self.space_leader_sync(&e.space, &e.problem)?;
+            let config = pack_config(&e.config)?;
             let r = self
                 .db
                 .prepare(
@@ -855,7 +876,7 @@ impl SqliteStore {
                     (&e.method).into(),
                     e.seed.into(),
                     (&e.created_at).into(),
-                    (&e.config).into(),
+                    (&config).into(),
                 ])?;
             let id = r.last_insert_rowid;
             let leader = self.space_leader_sync(&e.space, &e.problem)?;
@@ -887,7 +908,7 @@ impl SqliteStore {
             software: r.text_or_null("software")?,
             method: r.text_or_null("method")?,
             seed: r.num_or_null("seed")?,
-            config: r.text("config")?,
+            config: read_config(r.get("config"))?,
             created_at: r.text("created_at")?,
         }))
     }
@@ -1234,10 +1255,92 @@ impl SqliteStore {
         }
     }
 
-    /// `(SELECT MAX(id) FROM submissions) ?? 0`, for the migration's log.
-    pub(crate) fn last_id(&self) -> Result<f64> {
-        let r = self.db.prepare("SELECT MAX(id) AS id FROM submissions")?.get(&[])?.expect("MAX gives one row");
+    /// `(SELECT MAX(id) FROM ${table}) ?? 0`, for the log of the migration that walks `table`.
+    pub(crate) fn last_id_in(&self, table: &str) -> Result<f64> {
+        let r = self.db.prepare(&format!("SELECT MAX(id) AS id FROM {table}"))?.get(&[])?.expect("MAX gives one row");
         Ok(r.num_or_null("id")?.unwrap_or(0.0))
+    }
+
+    /// The stored cursor of the configurations' migration (0 before its first step).
+    pub(crate) fn configs_cursor(&self) -> Result<f64> {
+        Ok(self.get_meta(CONFIGS_CURSOR)?.unwrap_or(0.0))
+    }
+
+    /// sqlite-store.ts: configsMigrated. Whether every space entry has been through the
+    /// configurations' migration (always true for a new database).
+    pub fn configs_migrated(&self) -> Result<bool> {
+        Ok(self.get_meta(CONFIGS_MIGRATED)? == Some(1.0))
+    }
+
+    /// sqlite-store.ts: migrateConfigs. One step of the configurations' migration, in one
+    /// transaction: the next `batch` space entries by id after the stored cursor. The configuration
+    /// of each that is still JSON text is rewritten in the packed form (see space_config.rs) when
+    /// that is shorter, and left as it is otherwise (counted as `unreadable`, left as text). The
+    /// cursor is saved with the changes, as in migrate_pieces.
+    pub fn migrate_configs(&self, batch: f64) -> Result<MigrationStep> {
+        // an empty step would look like the end of the table
+        if !is_integer(batch) || batch < 1.0 {
+            return Err(StoreError::Range(format!("a migration step needs at least one row, not {}", fmt::num(batch))));
+        }
+        let mut step = MigrationStep {
+            done: false,
+            cursor: self.configs_cursor()?,
+            rows: 0.0,
+            converted: 0.0,
+            deleted: 0.0,
+            unreadable: 0.0,
+            bytes_before: 0.0,
+            bytes_after: 0.0,
+        };
+        // typeof() and octet_length() are answered from the row's header, so this reads no configuration
+        let rows = self
+            .db
+            .prepare(
+                "SELECT id, typeof(config) AS kind, octet_length(config) AS bytes FROM space_entries
+         WHERE id > ? ORDER BY id LIMIT ?",
+            )?
+            .all(&[step.cursor.into(), batch.into()])?;
+        if rows.is_empty() {
+            self.set_meta(CONFIGS_MIGRATED, 1.0)?;
+            step.done = true;
+            return Ok(step);
+        }
+        let mut read = self.db.prepare("SELECT config FROM space_entries WHERE id = ?")?;
+        let mut write = self.db.prepare("UPDATE space_entries SET config = ? WHERE id = ?")?;
+        self.db.exec("BEGIN IMMEDIATE")?;
+        let mut run = || -> Result<()> {
+            for r in &rows {
+                let id = r.num("id")?;
+                step.rows += 1.0;
+                step.cursor = id;
+                // packed already
+                if *r.get("kind") != JsVal::Text("text".into()) {
+                    continue;
+                }
+                // a row another process deleted since the rows were listed: the source reads a property of
+                // undefined there, and the step fails as a whole
+                let stored = read.get(&[id.into()])?.ok_or_else(|| {
+                    StoreError::Type("Cannot read properties of undefined (reading 'config')".to_string())
+                })?;
+                let JsVal::Blob(packed) = pack_config(&stored.text("config")?)? else {
+                    step.unreadable += 1.0;
+                    continue;
+                };
+                write.run(&[(&packed).into(), id.into()])?;
+                step.converted += 1.0;
+                step.bytes_before += r.num("bytes")?;
+                step.bytes_after += packed.len() as f64;
+            }
+            self.set_meta(CONFIGS_CURSOR, step.cursor)?;
+            self.db.exec("COMMIT")
+        };
+        match run() {
+            Ok(()) => Ok(step),
+            Err(e) => {
+                self.db.exec("ROLLBACK")?;
+                Err(e)
+            }
+        }
     }
 
     /// `PRAGMA name`, its one value.

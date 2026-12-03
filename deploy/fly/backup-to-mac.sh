@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Copies the live PolyPack database from Fly.io to this Mac, compressed, keeping the newest few.
+# Copies the live PolyPack database from Fly.io to this Mac, compressed, keeping only the newest copy.
 # backup-dump.cjs runs on the server and streams the database straight over `fly ssh`, the entries
 # a chunk of rows per read while the server goes on writing, so nothing is written to the server's
 # disk and no read lasts long enough to let the write-ahead log grow there. backup-rebuild.mjs
@@ -13,14 +13,14 @@
 # which branch this checkout is on that Sunday. `install` also builds the server (cargo) and copies
 # it, with the data/ files it reads and the mirror script, into mirror/ there. Run `install` again
 # after a change here, to the server, or to data/.
-# Settings, all optional: POLYPACK_APP (polypack), POLYPACK_BACKUP_DIR, POLYPACK_BACKUP_KEEP (2),
+# Settings, all optional: POLYPACK_APP (polypack), POLYPACK_BACKUP_DIR, POLYPACK_BACKUP_KEEP (1),
 # POLYPACK_BACKUP_SCRIPTS (where `install` keeps the copy), POLYPACK_MIRROR (0: no release refresh).
 set -euo pipefail
 export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.fly/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
 APP="${POLYPACK_APP:-polypack}"
 DEST="${POLYPACK_BACKUP_DIR:-$HOME/GitHub/PolyPack-backups/database}"
-KEEP="${POLYPACK_BACKUP_KEEP:-2}"
+KEEP="${POLYPACK_BACKUP_KEEP:-1}"
 HERE="${0:A:h}"
 LABEL=com.polypack.backup
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
@@ -109,7 +109,7 @@ gzip -6 -c "$work/polypack.sqlite" > "$work/$name"
 mv "$work/$name" "$DEST/$name"
 print "kept $DEST/$name ($(du -h "$DEST/$name" | cut -f1), $entries entries)"
 
-# The newest $KEEP stay here; Time Machine keeps older ones as long as it keeps anything.
+# The newest $KEEP stay here (removed only after the new one is kept); Time Machine keeps older ones as long as it keeps anything.
 ls -1t "$DEST"/polypack-*.sqlite.gz | tail -n +$((KEEP + 1)) | while read -r old; do
   rm -f "$old"
   print "removed old $old"

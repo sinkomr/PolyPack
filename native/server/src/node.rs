@@ -635,9 +635,9 @@ pub async fn main() {
         let opened = SqliteStore::open(&database_path, OpenOptions { migrate_units: true, log: Some(&mut log), spaces: ids, clock: Box::new(clock.clone()), tracer: None });
         opened.unwrap_or_else(|e| fail(&format!("{}: {}", e.name(), e.message())))
     };
-    // Rewrites the pieces of older rows in small steps while the site runs (see
-    // docs/DEPLOY_FLY.md). Each step is one short transaction, so requests wait at most for one
-    // step. PIECES_MIGRATION_BATCH=0 switches it off.
+    // Rewrites the pieces of older rows in small steps while the site runs, then the
+    // configurations of older space entries (see docs/DEPLOY_FLY.md). Each step is one short
+    // transaction, so requests wait at most for one step. PIECES_MIGRATION_BATCH=0 switches both off.
     let migration = {
         let mut log = |msg: &str| println!("{msg}");
         let options = MigrationOptions { batch: whole_number("PIECES_MIGRATION_BATCH", 100.0), pause_ms: whole_number("PIECES_MIGRATION_PAUSE_MS", 1000.0), log_every_ms: None };

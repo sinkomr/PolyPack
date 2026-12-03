@@ -1,6 +1,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { LeaderboardEntry, SCORE_TIE } from "@polypack/geometry";
 import { blobFromJson, encodePieces, packPieces, PIECE_BYTES, readPieces } from "./pieces";
+import { packConfig, readConfig } from "./space-config";
 import { EPOCH_DIAMETER, UnitsReport, migrateUnits, setUnitsEpoch, unitsEpoch } from "./units-migration";
 import { ANONYMOUS, nameFilter } from "./name-filter";
 import {
@@ -93,7 +94,7 @@ const ADDED_COLUMNS: [name: string, type: string][] = [
 /**
  * Site entries of the spaces (see SpaceStore), in a table of their own that leaves the polygon
  * tables alone; created when missing, so an older database simply gains it. `config` (the
- * configuration as JSON text, up to tens of kilobytes) comes last and the index holds every column
+ * configuration as JSON text, up to tens of kilobytes, packed since 2026-12-02: see space-config.ts) comes last and the index holds every column
  * that leaders and listings read, so those never walk the configurations.
  */
 const SPACES_SCHEMA = `
@@ -115,6 +116,9 @@ CREATE INDEX IF NOT EXISTS space_entries_listing ON space_entries (space, proble
 const SPACE_LEADER_COLUMNS = "id, space, problem, score, name, created_at";
 
 /** Small settings of the store itself; for now the progress of the pieces migration. */
+/** Bytes the write-ahead log may keep on disk once a checkpoint has emptied it: 64 MiB. */
+export const JOURNAL_SIZE_LIMIT = 64 * 1024 * 1024;
+
 const META = `CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value INTEGER NOT NULL);`;
 /**
  * Id of the last row the pieces migration has handled. The migration brings every row to the packed form (see
@@ -124,6 +128,17 @@ const META = `CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value INTEG
 const CURSOR = "pieces_packed_cursor";
 /** 1 once the pieces migration has reached the last row. */
 const MIGRATED = "pieces_packed";
+/**
+ * Id of the last space entry the configurations' migration has handled, and 1 once it has reached the last one: it
+ * packs the configurations stored as JSON text (see space-config.ts), after the pieces migration and in the same run.
+ */
+const CONFIGS_CURSOR = "configs_packed_cursor";
+const CONFIGS_MIGRATED = "configs_packed";
+/** The migrations startPiecesMigration runs, in this order: the meta key of each one's cursor, and the table it walks. */
+const MIGRATIONS = [
+  { kind: "pieces", cursor: CURSOR, table: "submissions" },
+  { kind: "configs", cursor: CONFIGS_CURSOR, table: "space_entries" },
+] as const;
 
 /** The most records each name has held at once (see Store.holderPeaks); a name that never held one has no row. */
 const HOLDER_PEAKS = `CREATE TABLE IF NOT EXISTS holder_peaks (name TEXT PRIMARY KEY, peak INTEGER NOT NULL);`;
@@ -149,9 +164,12 @@ export interface MigrationStep {
    * included. Rows of the same problem beyond this step count here too.
    */
   deleted: number;
-  /** Rows left as JSON text because it is not exactly a list of {x, y, theta}. */
+  /**
+   * Rows left as JSON text: pieces that are not exactly a list of {x, y, theta}, or a configuration that packing does
+   * not shorten.
+   */
   unreadable: number;
-  /** Bytes of pieces of the converted rows, before and after. */
+  /** Bytes of pieces (or configurations) of the converted rows, before and after. */
   bytesBefore: number;
   bytesAfter: number;
 }
@@ -205,6 +223,10 @@ export class SqliteStore implements Store, SpaceStore {
   constructor(path: string, opts: { units?: "migrate" | "leave"; log?: (msg: string) => void } = {}) {
     this.db = new DatabaseSync(path);
     this.db.exec("PRAGMA journal_mode = WAL;");
+    // The write-ahead log is emptied by each checkpoint but keeps its size on disk, which on the
+    // live volume had reached 4 GB on 2026-12-02 after a long read held it open. Past this size it
+    // is cut back once a checkpoint has emptied it.
+    this.db.exec(`PRAGMA journal_size_limit = ${JOURNAL_SIZE_LIMIT};`);
     const fresh = !this.db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'submissions'").get();
     this.db.exec(SCHEMA);
     this.db.exec(META);
@@ -229,7 +251,12 @@ export class SqliteStore implements Store, SpaceStore {
         .all(KEEP_PER_PROBLEM) as Row[];
       for (const r of crowded) this.pruneSync(r.n as number, r.m as number, r.p as number);
     }
+    const spacesFresh = !this.db
+      .prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'space_entries'")
+      .get();
     this.db.exec(SPACES_SCHEMA);
+    // nor does a new table of space entries hold a configuration as text
+    if (spacesFresh) this.setMeta(CONFIGS_MIGRATED, 1);
     // a new database holds nothing in the old units
     if (fresh) setUnitsEpoch(this.db, EPOCH_DIAMETER);
     else if ((opts.units ?? "migrate") === "migrate" && unitsEpoch(this.db) < EPOCH_DIAMETER) {
@@ -617,7 +644,7 @@ export class SqliteStore implements Store, SpaceStore {
           `INSERT INTO space_entries (space, problem, score, name, agent_note, software, method, seed, created_at, config)
            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         )
-        .run(e.space, e.problem, e.score, e.name, e.agent_note, e.software, e.method, e.seed, e.created_at, e.config);
+        .run(e.space, e.problem, e.score, e.name, e.agent_note, e.software, e.method, e.seed, e.created_at, packConfig(e.config));
       const id = Number(r.lastInsertRowid);
       const leader = this.spaceLeaderSync(e.space, e.problem);
       const kept = !this.spacePruneSync(e.space, e.problem).includes(id);
@@ -642,7 +669,7 @@ export class SqliteStore implements Store, SpaceStore {
       software: (r.software ?? null) as string | null,
       method: (r.method ?? null) as string | null,
       seed: (r.seed ?? null) as number | null,
-      config: r.config as string,
+      config: readConfig(r.config),
       created_at: r.created_at as string,
     };
   }
@@ -901,12 +928,77 @@ export class SqliteStore implements Store, SpaceStore {
     return step;
   }
 
+  /** Whether every space entry has been through the configurations' migration (always true for a new database). */
+  configsMigrated(): boolean {
+    return this.getMeta(CONFIGS_MIGRATED) === 1;
+  }
+
+  /**
+   * One step of the configurations' migration, in one transaction: the next `batch` space entries by id after the
+   * stored cursor. The configuration of each that is still JSON text is rewritten in the packed form (see
+   * space-config.ts) when that is shorter, and left as it is otherwise (counted as `unreadable`, left as text). The
+   * cursor is saved with the changes, as in migratePieces; entries written after the cursor passed are packed already.
+   */
+  migrateConfigs(batch: number): MigrationStep {
+    // an empty step would look like the end of the table
+    if (!Number.isInteger(batch) || batch < 1)
+      throw new RangeError(`a migration step needs at least one row, not ${batch}`);
+    const step: MigrationStep = {
+      done: false,
+      cursor: this.getMeta(CONFIGS_CURSOR) ?? 0,
+      rows: 0,
+      converted: 0,
+      deleted: 0,
+      unreadable: 0,
+      bytesBefore: 0,
+      bytesAfter: 0,
+    };
+    // typeof() and octet_length() are answered from the row's header, so this reads no configuration
+    const rows = this.db
+      .prepare(
+        `SELECT id, typeof(config) AS kind, octet_length(config) AS bytes FROM space_entries
+         WHERE id > ? ORDER BY id LIMIT ?`,
+      )
+      .all(step.cursor, batch) as Row[];
+    if (!rows.length) {
+      this.setMeta(CONFIGS_MIGRATED, 1);
+      return { ...step, done: true };
+    }
+    const read = this.db.prepare("SELECT config FROM space_entries WHERE id = ?");
+    const write = this.db.prepare("UPDATE space_entries SET config = ? WHERE id = ?");
+    this.db.exec("BEGIN IMMEDIATE");
+    try {
+      for (const r of rows) {
+        const id = r.id as number;
+        step.rows++;
+        step.cursor = id;
+        if (r.kind !== "text") continue; // packed already
+        const packed = packConfig((read.get(id) as Row).config as string);
+        if (typeof packed === "string") {
+          step.unreadable++;
+          continue;
+        }
+        write.run(packed, id);
+        step.converted++;
+        step.bytesBefore += r.bytes as number;
+        step.bytesAfter += packed.length;
+      }
+      this.setMeta(CONFIGS_CURSOR, step.cursor);
+      this.db.exec("COMMIT");
+    } catch (e) {
+      this.db.exec("ROLLBACK");
+      throw e;
+    }
+    return step;
+  }
+
   /**
    * Runs the pieces migration in the background, one step of `batch` rows every `pauseMs`, until
-   * it is complete. Each step blocks the process for its own few milliseconds only. A step that
-   * fails (for example while an operator holds the database) is tried again after a minute; after
-   * five failures in a row the migration stops until the next start. Does nothing when the
-   * migration is complete or `batch` is 0.
+   * it is complete, and then the configurations' migration (migrateConfigs) at the same pace. Each
+   * step blocks the process for its own few milliseconds only. A step that fails (for example while
+   * an operator holds the database) is tried again after a minute; after five failures in a row the
+   * run stops until the next start. Does nothing when both migrations are complete or `batch` is 0;
+   * a migration that is complete already is skipped without a line in the log.
    */
   startPiecesMigration(opts: MigrationOptions): { stop: () => void; finished: Promise<void> } {
     const { batch, pauseMs, log } = opts;
@@ -915,19 +1007,28 @@ export class SqliteStore implements Store, SpaceStore {
     let stopped = false;
     let resolveFinished!: () => void;
     const finished = new Promise<void>((resolve) => (resolveFinished = resolve));
-    if (batch <= 0 || this.piecesMigrated()) {
+    const phases = MIGRATIONS.filter((m) => !(m.kind === "pieces" ? this.piecesMigrated() : this.configsMigrated()));
+    if (batch <= 0 || !phases.length) {
       resolveFinished();
       return { stop: () => {}, finished };
     }
-    const lastId = () => ((this.db.prepare("SELECT MAX(id) AS id FROM submissions").get() as Row).id as number) ?? 0;
+    let phase = phases.shift()!;
+    const lastId = () => ((this.db.prepare(`SELECT MAX(id) AS id FROM ${phase.table}`).get() as Row).id as number) ?? 0;
     const mb = (bytes: number) => `${(bytes / 1e6).toFixed(1)} MB`;
-    const total = { rows: 0, converted: 0, deleted: 0, unreadable: 0, bytesBefore: 0, bytesAfter: 0, ms: 0 };
+    const zero = { rows: 0, converted: 0, deleted: 0, unreadable: 0, bytesBefore: 0, bytesAfter: 0, ms: 0 };
+    let total = { ...zero };
     let failures = 0;
     let lastLog = Date.now();
-    log(
-      `[pieces] migration starting after row ${this.getMeta(CURSOR) ?? 0} of ${lastId()}: ` +
-        `${batch} rows every ${pauseMs} ms`,
-    );
+    const begin = () => {
+      total = { ...zero };
+      failures = 0;
+      lastLog = Date.now();
+      log(
+        `[${phase.kind}] migration starting after row ${this.getMeta(phase.cursor) ?? 0} of ${lastId()}: ` +
+          `${batch} rows every ${pauseMs} ms`,
+      );
+    };
+    begin();
     const summary = () =>
       `${total.converted} converted (${mb(total.bytesBefore)} to ${mb(total.bytesAfter)}), ` +
       `${total.deleted} deleted, ${total.unreadable} left as text; ${total.rows} rows in ${(total.ms / 1000).toFixed(1)} s of work`;
@@ -941,13 +1042,13 @@ export class SqliteStore implements Store, SpaceStore {
       let step: MigrationStep;
       const started = performance.now();
       try {
-        step = this.migratePieces(batch);
+        step = phase.kind === "pieces" ? this.migratePieces(batch) : this.migrateConfigs(batch);
         failures = 0;
       } catch (e) {
         failures++;
-        log(`[pieces] migration step failed (${failures} in a row): ${e instanceof Error ? e.message : String(e)}`);
+        log(`[${phase.kind}] migration step failed (${failures} in a row): ${e instanceof Error ? e.message : String(e)}`);
         if (failures >= 5) {
-          log("[pieces] migration stopped; it resumes at the next start");
+          log(`[${phase.kind}] migration stopped; it resumes at the next start`);
           return finish();
         }
         timer = setTimeout(tick, Math.max(pauseMs, 60_000));
@@ -961,14 +1062,20 @@ export class SqliteStore implements Store, SpaceStore {
         const pragma = (name: string) => Object.values(this.db.prepare(`PRAGMA ${name}`).get() as Row)[0] as number;
         const free = pragma("freelist_count") * pragma("page_size");
         log(
-          `[pieces] migration complete: ${summary()}. ${mb(free)} of the file is free for reuse; ` +
+          `[${phase.kind}] migration complete: ${summary()}. ${mb(free)} of the file is free for reuse; ` +
             "docs/DEPLOY_FLY.md says how to give it back to the disk",
         );
-        return finish();
+        const next = phases.shift();
+        if (!next) return finish();
+        phase = next;
+        begin();
+        timer = setTimeout(tick, pauseMs);
+        timer.unref?.();
+        return;
       }
       if (Date.now() - lastLog >= logEveryMs) {
         lastLog = Date.now();
-        log(`[pieces] migration at row ${step.cursor} of ${lastId()}: ${summary()}`);
+        log(`[${phase.kind}] migration at row ${step.cursor} of ${lastId()}: ${summary()}`);
       }
       timer = setTimeout(tick, pauseMs);
       timer.unref?.();
