@@ -106,6 +106,34 @@ install)
       print "The server could not be built here (cargo), so the records release will not be refreshed."
     fi
   fi
+  # launchd starts the job through a small app of its own, "PolyPack Backup.app", which runs
+  # launch.sh: macOS does not let a script that launchd starts write to a network volume, but it
+  # lets an app do so once allowed (it asks the first time; System Settings, Privacy & Security,
+  # Files & Folders, Network Volumes). The app is made once and then kept as it is, since a changed
+  # app would have to be allowed again; launch.sh, which it runs, is written anew each time.
+  launcher="$SCRIPTS/PolyPack Backup.app"
+  if [[ ! -d "$launcher" ]]; then
+    osacompile -o "$launcher" -e "do shell script \"exec /bin/zsh \" & quoted form of \"$SCRIPTS/launch.sh\""
+    /usr/libexec/PlistBuddy -c "Add :CFBundleIdentifier string org.polypack.backup" -c "Add :LSUIElement bool true" "$launcher/Contents/Info.plist"
+    codesign --force -s - "$launcher" 2> /dev/null
+  fi
+  # On a share, the app tries a write there now, so that macOS asks while someone is at the Mac
+  # rather than at 04:00.
+  if [[ "$DEST" == /Volumes/?* ]]; then
+    rm -f "$SCRIPTS/.write-check"
+    print -r -- "#!/bin/zsh
+print ok > ${(q)DEST}/.write-check && rm ${(q)DEST}/.write-check && print ok > ${(q)SCRIPTS}/.write-check" > "$SCRIPTS/launch.sh"
+    open -W "$launcher"
+    if [[ -f "$SCRIPTS/.write-check" ]]; then
+      rm -f "$SCRIPTS/.write-check"
+    else
+      print -u2 "PolyPack Backup could not write to $DEST. Allow it in System Settings, Privacy & Security, Files & Folders (Network Volumes), then run install again."
+      exit 1
+    fi
+  fi
+  print -r -- "#!/bin/zsh
+# Started by \"PolyPack Backup.app\" (backup-to-mac.sh install), which launchd starts every Sunday at 04:00.
+exec /bin/zsh ${(q)SCRIPTS}/backup-to-mac.sh >> ${(q)LOG} 2>&1" > "$SCRIPTS/launch.sh"
   # The settings given to `install`, for the scheduled runs
   envs=""
   for v in POLYPACK_APP POLYPACK_BACKUP_DIR POLYPACK_BACKUP_SHARE POLYPACK_BACKUP_KEEP POLYPACK_MIRROR POLYPACK_BACKUP_FLOOR_GB; do
@@ -120,7 +148,7 @@ install)
 <plist version="1.0">
 <dict>
   <key>Label</key><string>$LABEL</string>
-  <key>ProgramArguments</key><array><string>$SCRIPTS/backup-to-mac.sh</string></array>
+  <key>ProgramArguments</key><array><string>$launcher/Contents/MacOS/applet</string></array>
   <key>StartCalendarInterval</key><dict><key>Weekday</key><integer>0</integer><key>Hour</key><integer>4</integer><key>Minute</key><integer>0</integer></dict>
   <key>StandardOutPath</key><string>$LOG</string>
   <key>StandardErrorPath</key><string>$LOG</string>
@@ -135,8 +163,8 @@ EOF
   ;;
 uninstall)
   launchctl bootout "gui/$(id -u)/$LABEL" 2> /dev/null || true
-  rm -f "$PLIST" "$SCRIPTS/backup-to-mac.sh" "$SCRIPTS/backup-dump.cjs" "$SCRIPTS/backup-rebuild.mjs" "$SCRIPTS/mirror-from-backup.sh"
-  rm -rf "$SCRIPTS/mirror"
+  rm -f "$PLIST" "$SCRIPTS/backup-to-mac.sh" "$SCRIPTS/backup-dump.cjs" "$SCRIPTS/backup-rebuild.mjs" "$SCRIPTS/mirror-from-backup.sh" "$SCRIPTS/launch.sh"
+  rm -rf "$SCRIPTS/mirror" "$SCRIPTS/PolyPack Backup.app"
   print "Schedule removed. Backups already taken stay in $DEST."
   exit 0
   ;;
