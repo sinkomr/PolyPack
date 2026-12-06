@@ -1,21 +1,26 @@
-import { execFileSync, spawnSync } from "node:child_process";
-import { createWriteStream, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
-import { finished } from "node:stream/promises";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { gunzipSync, gzipSync } from "node:zlib";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-// deploy/fly/backup-dump.cjs streams a database; deploy/fly/backup-rebuild.mjs rebuilds it.
-const dump = resolve(__dirname, "../../deploy/fly/backup-dump.cjs");
+// `polypack-server backup-dump` (native/server/src/ops/backup_dump.rs) streams a database;
+// deploy/fly/backup-rebuild.mjs rebuilds it. The test needs the release binary, so it is not part of
+// `npm test`: `npm run test:server` runs it (vitest.server.config.ts), after the build of CI's `rust` job.
+const server = resolve(__dirname, "../../native/target/release/polypack-server");
 const rebuild = resolve(__dirname, "../../deploy/fly/backup-rebuild.mjs");
 
 let dir = "";
 let src = "";
 let stream: Buffer;
 afterAll(() => dir && rmSync(dir, { recursive: true, force: true }));
+
+/** The dump of `path`, as the server's binary writes it (gzipped NDJSON). */
+function dumpOf(path: string, env: Record<string, string> = {}) {
+  return execFileSync(server, ["backup-dump"], { env: { ...process.env, POLYPACK_DB: path, ...env }, maxBuffer: 1 << 28 });
+}
 
 function everything(path: string) {
   const db = new DatabaseSync(path, { readOnly: true });
@@ -65,10 +70,12 @@ function sample(path: string) {
 
 describe("streaming backup", () => {
   beforeAll(() => {
+    // a missing binary is a failure, not a skipped test: the dump is what the backups depend on
+    if (!existsSync(server)) throw new Error(`${server} is missing: run \`cargo build --release -p polypack-server\` in native/ first`);
     dir = mkdtempSync(join(tmpdir(), "polypack-backup-"));
     src = join(dir, "src.sqlite");
     sample(src);
-    stream = execFileSync(process.execPath, [dump], { env: { ...process.env, POLYPACK_DB: src }, maxBuffer: 1 << 28 });
+    stream = dumpOf(src);
     writeFileSync(join(dir, "dump.gz"), stream);
   });
 
@@ -102,32 +109,56 @@ describe("streaming backup", () => {
     expect(readFileSync(join(dir, "src.sqlite")).length).toBeGreaterThan(0);
   });
 
-  it("sent as backup-to-mac.sh sends it, piped into node without its comment lines, it dumps the same", () => {
-    const code = readFileSync(dump, "utf8")
-      .split("\n")
-      .filter((line) => !/^\s*\/\//.test(line))
-      .join("\n");
-    const piped = execFileSync(process.execPath, ["--no-warnings", "-"], {
-      input: code,
-      env: { ...process.env, POLYPACK_DB: src },
-      maxBuffer: 1 << 28,
-    });
+  it("dumps the same rows each time, as the settings of the dump leave them", () => {
+    // the first line and the last carry the dump's own times; the rows between are the database's
     const rows = (gz: Buffer) => gunzipSync(gz).toString().split("\n").slice(1, -2);
-    expect(rows(piped)).toEqual(rows(stream));
+    expect(rows(dumpOf(src))).toEqual(rows(stream));
+    // a chunk of one row and the slowest gzip level change how it is read and compressed, not what it holds
+    expect(rows(dumpOf(src, { POLYPACK_DUMP_CHUNK: "1", POLYPACK_DUMP_LEVEL: "9" }))).toEqual(rows(stream));
   });
 });
 
 // The entries are read a chunk at a time with the server writing in between; the copy must be the database as it
 // was at the end, and no read may stay open between two chunks (that is what let the write-ahead log grow).
 describe("streaming backup of a database that is written to meanwhile", () => {
-  const { dump: dumpTo } = createRequire(import.meta.url)(dump) as {
-    dump: (o: {
-      path: string;
-      out: NodeJS.WritableStream;
-      chunk?: number;
-      between?: (table: string) => void;
-    }) => Promise<{ rows: Record<string, number>; chunks: number; last_read_s: number }>;
-  };
+  /**
+   * Runs the binary's dump with POLYPACK_DUMP_HANDSHAKE, which makes it write "chunk <table>" to stderr after each
+   * chunk and wait for a line on stdin: `between` runs then, outside any read, as the server's own writes would.
+   */
+  function dumpWhileWriting(path: string, file: string, chunk: number, between: (table: string) => void) {
+    return new Promise<{ chunks: number }>((resolveRun, reject) => {
+      const child = spawn(server, ["backup-dump"], {
+        env: { ...process.env, POLYPACK_DB: path, POLYPACK_DUMP_CHUNK: String(chunk), POLYPACK_DUMP_HANDSHAKE: "1" },
+        stdio: ["pipe", "pipe", "pipe"],
+      });
+      const parts: Buffer[] = [];
+      child.stdout.on("data", (d: Buffer) => parts.push(d));
+      let err = "";
+      let answered = 0;
+      child.stderr.on("data", (d: Buffer) => {
+        err += d.toString();
+        // whole lines only: the last piece after the final newline may be half a line
+        const asked = err.split("\n").slice(0, -1).filter((line) => line.startsWith("chunk "));
+        while (answered < asked.length) {
+          try {
+            between(asked[answered]!.slice("chunk ".length));
+          } catch (e) {
+            child.kill();
+            reject(e);
+            return;
+          }
+          answered++;
+          child.stdin.write("\n");
+        }
+      });
+      child.on("error", reject);
+      child.on("close", (code) => {
+        if (code !== 0) return reject(new Error(`the dump ended with ${code}: ${err}`));
+        writeFileSync(file, Buffer.concat(parts));
+        resolveRun({ chunks: Number(/chunks read: (\d+);/.exec(err)![1]) });
+      });
+    });
+  }
 
   it("leaves no read open between chunks and rebuilds the database as it was at the end", async () => {
     const live = join(dir, "live.sqlite");
@@ -155,27 +186,22 @@ describe("streaming backup of a database that is written to meanwhile", () => {
     let chunks = 0;
     let step = 0;
     const blocked: number[] = [];
-    const out = createWriteStream(join(dir, "live.gz"));
-    const { rows, chunks: counted } = await dumpTo({
-      path: live,
-      out,
-      chunk: 16,
-      between: (table) => {
-        if (table !== "entries") return;
-        chunks++;
-        // leaders replaced behind the chunks already read and ahead of them, problems that are new, an entry
-        // removed outright on each side, and a table that is read whole
-        submit((step * 37) % 200, 1000 + step);
-        submit(199 - ((step * 53) % 200), 2000 + step);
-        submit(200 + step, 3000 + step);
-        if (step === 2) db.exec("DELETE FROM entries WHERE problem IN (1, 198)");
-        if (step === 3) db.exec("INSERT INTO notes (v) VALUES ('added during the dump')");
-        step++;
-        // a checkpoint that empties the log is refused while any read transaction is open
-        blocked.push(Number((db.prepare("PRAGMA wal_checkpoint(TRUNCATE)").get() as { busy: number | bigint }).busy));
-      },
+    const { chunks: counted } = await dumpWhileWriting(live, join(dir, "live.gz"), 16, (table) => {
+      if (table !== "entries") return;
+      chunks++;
+      // leaders replaced behind the chunks already read and ahead of them, problems that are new, an entry
+      // removed outright on each side, and a table that is read whole
+      submit((step * 37) % 200, 1000 + step);
+      submit(199 - ((step * 53) % 200), 2000 + step);
+      submit(200 + step, 3000 + step);
+      if (step === 2) db.exec("DELETE FROM entries WHERE problem IN (1, 198)");
+      if (step === 3) db.exec("INSERT INTO notes (v) VALUES ('added during the dump')");
+      step++;
+      // a checkpoint that empties the log is refused while any read transaction is open
+      blocked.push(Number((db.prepare("PRAGMA wal_checkpoint(TRUNCATE)").get() as { busy: number | bigint }).busy));
     });
-    await finished(out);
+    // the row counts the dump's end line gives
+    const rows = JSON.parse(gunzipSync(readFileSync(join(dir, "live.gz"))).toString().trimEnd().split("\n").at(-1)!).rows;
     expect(chunks).toBeGreaterThan(10);
     // the chunks of `entries`, and the one of `notes`
     expect(counted).toBe(chunks + 1);

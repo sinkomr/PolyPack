@@ -1,7 +1,6 @@
-import { execFileSync } from "node:child_process";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { describe, expect, it } from "vitest";
 import { packConfig, readConfig, unpackConfig } from "../src/space-config";
@@ -139,35 +138,5 @@ describe("the configurations' migration", () => {
     await new SqliteStore(path).startPiecesMigration({ batch: 5, pauseMs: 0, log: (m) => log.push(m) }).finished;
     expect(log.map((l) => l.slice(0, 30))).toEqual(["[configs] migration starting a", "[configs] migration complete: "]);
     expect(Object.values(forms(path))).toEqual(["blob"]);
-  });
-});
-
-// apps/server/scripts/configs-unpack.mjs, the way back to a server that reads only text; db-space.mjs reports the progress
-describe("unpacking the configurations for an older server", () => {
-  it("counts what is packed, then rewrites it as the same text and clears the migration's progress", async () => {
-    const path = tempDb();
-    const store = new SqliteStore(path);
-    const texts = [config(60), "{}", config(300), JSON.stringify({ note: "é😀".repeat(50) })];
-    for (const [i, text] of texts.entries()) await store.spaceSubmit(entry(`polyhedra/cubincub/${i + 1}`, 1, text));
-    expect(Object.values(forms(path))).toEqual(["blob", "text", "blob", "blob"]);
-    const node = (name: string, ...args: string[]) =>
-      JSON.parse(execFileSync(process.execPath, ["--no-warnings", resolve(__dirname, `../scripts/${name}`), path, ...args]).toString());
-    expect(node("db-space.mjs")).toMatchObject({ space_entries: 4, configs_migration: { done: true, last_id: 4 } });
-    expect(node("configs-unpack.mjs")).toMatchObject({ rows: 3, packed: 3, unpacked: 0 });
-    expect(Object.values(forms(path))).toEqual(["blob", "text", "blob", "blob"]);
-    const done = node("configs-unpack.mjs", "--write");
-    expect(done).toMatchObject({ rows: 3, packed: 3, unpacked: 3, unreadable: 0 });
-    expect(done.bytes_after).toBe(Buffer.byteLength(texts[0]!) + Buffer.byteLength(texts[2]!) + Buffer.byteLength(texts[3]!));
-    expect(Object.values(forms(path))).toEqual(["text", "text", "text", "text"]);
-    const db = new DatabaseSync(path, { readOnly: true });
-    expect((db.prepare("SELECT config FROM space_entries ORDER BY id").all() as { config: string }[]).map((r) => r.config)).toEqual(texts);
-    db.close();
-    expect(node("configs-unpack.mjs")).toMatchObject({ rows: 0, packed: 0 });
-    expect(node("db-space.mjs")).toMatchObject({ configs_migration: { done: false, cursor: null } });
-    // the current server packs them again from the first row
-    const again = new SqliteStore(path);
-    expect(again.configsMigrated()).toBe(false);
-    await again.startPiecesMigration({ batch: 10, pauseMs: 0, log: () => {} }).finished;
-    expect(Object.values(forms(path))).toEqual(["blob", "text", "blob", "blob"]);
   });
 });

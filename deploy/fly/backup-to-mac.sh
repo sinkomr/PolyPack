@@ -1,11 +1,11 @@
 #!/bin/zsh
 # Copies the live PolyPack database from Fly.io to this Mac or a network share, compressed, keeping
 # only the newest copy.
-# backup-dump.cjs runs on the server and streams the database straight over `fly ssh`, the entries
-# a chunk of rows per read while the server goes on writing, so nothing is written to the server's
-# disk and no read lasts long enough to let the write-ahead log grow there. backup-rebuild.mjs
-# turns the stream back into a database here, as it was when the dump ended, which is checked
-# before it is kept. Then the GitHub release "records" is refreshed from that copy
+# `polypack-server backup-dump` runs on the server and streams the database straight over
+# `fly ssh`, the entries a chunk of rows per read while the server goes on writing, so nothing is
+# written to the server's disk and no read lasts long enough to let the write-ahead log grow there.
+# backup-rebuild.mjs turns the stream back into a database here, as it was when the dump ended,
+# which is checked before it is kept. Then the GitHub release "records" is refreshed from that copy
 # (mirror-from-backup.sh), when `install` has put what it needs beside this script.
 #   backup-to-mac.sh            take a backup now
 #   backup-to-mac.sh install    run it every Sunday at 04:00 (launchd; a missed run happens on wake)
@@ -90,7 +90,7 @@ install)
   mkdir -p "${PLIST:h}" "${LOG:h}" "$SCRIPTS"
   reach_dest
   if [[ "$HERE" != "${SCRIPTS:A}" ]]; then
-    cp "$HERE/backup-to-mac.sh" "$HERE/backup-dump.cjs" "$HERE/backup-rebuild.mjs" "$HERE/mirror-from-backup.sh" "$SCRIPTS/"
+    cp "$HERE/backup-to-mac.sh" "$HERE/backup-rebuild.mjs" "$HERE/mirror-from-backup.sh" "$SCRIPTS/"
     # For the records release: the server built from this checkout, the data/ files the deployed
     # image holds (the Dockerfile's list), and the mirror script.
     repo="${HERE:h:h}"
@@ -135,7 +135,7 @@ EOF
   ;;
 uninstall)
   launchctl bootout "gui/$(id -u)/$LABEL" 2> /dev/null || true
-  rm -f "$PLIST" "$SCRIPTS/backup-to-mac.sh" "$SCRIPTS/backup-dump.cjs" "$SCRIPTS/backup-rebuild.mjs" "$SCRIPTS/mirror-from-backup.sh"
+  rm -f "$PLIST" "$SCRIPTS/backup-to-mac.sh" "$SCRIPTS/backup-rebuild.mjs" "$SCRIPTS/mirror-from-backup.sh"
   rm -rf "$SCRIPTS/mirror"
   print "Schedule removed. Backups already taken stay in $DEST."
   exit 0
@@ -173,13 +173,11 @@ if [[ -r "$DEST/.last-sizes" ]]; then
     { print -u2 "Not enough room for a copy as large as the last one: $((here / 1048576)) GB free here for $((need_here / 1048576)) GB, $((there / 1048576)) GB at $DEST for $((need_there / 1048576)) GB, each with ${POLYPACK_BACKUP_FLOOR_GB:-5} GB to spare."; exit 1; }
 fi
 
-# On the server, at low CPU priority: the dump script arrives base64-encoded on the command line
-# (so that no quoting survives the trip, and without its comment lines, to keep the command short)
-# and its gzipped stream comes back on stdout.
+# On the server, at low CPU priority: the deployed binary's `backup-dump` subcommand, whose gzipped
+# stream comes back on stdout.
 started=$SECONDS
-script=$(grep -v '^[[:space:]]*//' "$HERE/backup-dump.cjs" | base64 | tr -d '\n')
 dump="$incoming/dump.ndjson.gz"
-guarded fly ssh console -q -a "$APP" -C "sh -c 'echo $script | base64 -d | nice -n 10 node --no-warnings -'" \
+guarded fly ssh console -q -a "$APP" -C "nice -n 10 /app/polypack-server backup-dump" \
   > "$dump" 2> "$work/dump.err" ||
   { print -u2 "The dump failed: $(tail -3 "$work/dump.err")"; exit 1; }
 print "streamed $(du -h "$dump" | cut -f1) in $((SECONDS - started)) s: $(tail -1 "$work/dump.err")"

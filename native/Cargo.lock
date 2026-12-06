@@ -771,6 +771,7 @@ dependencies = [
  "hyper",
  "hyper-util",
  "indexmap",
+ "libc",
  "mimalloc",
  "polypack-boundary",
  "polypack-flat",

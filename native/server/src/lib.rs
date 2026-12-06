@@ -37,6 +37,7 @@ pub mod limits;
 pub mod load;
 pub mod name_filter;
 pub mod node;
+pub mod ops;
 pub mod pool;
 pub mod serve_static;
 pub mod snapshot;

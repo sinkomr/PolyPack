@@ -90,6 +90,8 @@ jobs:
           node --import tsx native/tools/app-docs.mts --check
       - run: cargo build --release -p polypack-server
         working-directory: native
+      # the backup stream of the binary's `backup-dump`, rebuilt by deploy/fly/backup-rebuild.mjs
+      - run: npm run test:server
       - run: node --import tsx native/tools/serverdiff/run.mts --out "$RUNNER_TEMP/serverdiff" --cand native/target/release/polypack-server
 
   # The browser tests again, against the Rust server.

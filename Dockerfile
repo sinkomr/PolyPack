@@ -4,7 +4,9 @@
 # server", says how to return to it. deploy/fly/image-smoke.sh builds and tries this image.
 #
 # Three stages: the server is compiled, the website is built, and the last stage holds only the
-# binary, the website and the record files the server reads.
+# binary, the website and the record files the server reads. No Node runs in the deployed image: the
+# operator's tools (db-space, pieces-unpack, configs-unpack, backup-dump) are subcommands of the
+# binary, `/app/polypack-server <subcommand>`; see docs/DEPLOY_FLY.md.
 
 FROM rust:1-slim-bookworm AS server
 WORKDIR /src/native
@@ -63,18 +65,16 @@ COPY data/ndim/records.json data/ndim/records.json
 COPY data/ndim/configs data/ndim/configs
 RUN npm run build
 
-# node:24-slim rather than a bare Debian: the server itself needs no Node, but the operator's tools
-# run on this machine with it (deploy/fly/backup-to-mac.sh pipes a script into `node` here, and
-# apps/server/scripts/db-space.mjs measures and reclaims the database's space; both use only
-# node:sqlite). Same Debian release as the build stage, so the same C library.
-FROM node:24-slim
+# Plain Debian: the binary holds SQLite and zlib itself and the server makes no outbound connection,
+# so the image needs no packages, not even certificates. The same Debian release as the build stage
+# (rust:1-slim-bookworm), so the same C library.
+FROM debian:bookworm-slim
 # The server finds its files below its working directory, laid out as in the repository:
 # data/records.json, data/<space>/records.json, the configurations read on demand
 # (data/polyhedra/configs, data/ndim/configs) and the built website in apps/web/dist.
 WORKDIR /app
 COPY --from=server /src/native/target/release/polypack-server /app/polypack-server
 COPY --from=web /app/apps/web/dist apps/web/dist
-COPY apps/server/scripts apps/server/scripts
 COPY data/records.json data/records.json
 COPY data/surface/records.json data/surface/records.json
 COPY data/curved/records.json data/curved/records.json

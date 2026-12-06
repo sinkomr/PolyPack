@@ -51,7 +51,7 @@ case "$answer" in
 esac
 
 # the operator's tool reads the database beside the running server (docs/DEPLOY_FLY.md)
-docker exec "$name" node --no-warnings /app/apps/server/scripts/db-space.mjs >/dev/null || fail "db-space.mjs does not run in the image"
+docker exec "$name" /app/polypack-server db-space >/dev/null || fail "db-space does not run in the image"
 
 # SIGTERM, as a deploy sends it: the server stops by itself, with status 0
 docker stop --time 10 "$name" >/dev/null

@@ -12,6 +12,12 @@ use polypack_server::pool::THREAD_STACK_BYTES;
 static ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;
 
 fn main() {
+    // The operator's tools are subcommands (`polypack-server db-space`, see ops): they run on this
+    // thread and end the process, and with no argument this is the server.
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    if let Some(status) = polypack_server::ops::run(&args) {
+        std::process::exit(status);
+    }
     // Every thread gets a stack of a set size (see THREAD_STACK_BYTES), the one that starts the
     // server included: the main thread's own is whatever the shell's limit says.
     let server = std::thread::Builder::new()
