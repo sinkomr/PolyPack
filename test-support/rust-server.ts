@@ -34,6 +34,8 @@ export interface AppOptions {
   clientIp?: () => string;
   limits?: Record<string, number>;
   log?: (line: string) => void;
+  /** The submit key (the server's SUBMIT_KEY: at least 32 characters). */
+  submitKey?: string;
   /** A directory whose data/<space>/ files are the spaces' records and configurations (default: the repository's). */
   spacesRoot?: string;
   /** Problems per step of the first count of /api/holders, and per step of an answer of /api/holder. */
@@ -96,7 +98,14 @@ async function start(options: AppOptions): Promise<{ url: string; child: ChildPr
   }
   if (options.limits) testOptions.limits = options.limits;
   if (options.spacesRoot) testOptions.spacesRoot = options.spacesRoot;
-  for (const key of ["holdersChunk", "holderChunk", "unitsGate", "clockOffsetMs", "loopDelayMs", "statsFlushMs"] as const)
+  for (const key of [
+    "holdersChunk",
+    "holderChunk",
+    "unitsGate",
+    "clockOffsetMs",
+    "loopDelayMs",
+    "statsFlushMs",
+  ] as const)
     if (options[key] !== undefined) testOptions[key] = options[key];
   Object.assign(testOptions, options.testOptions);
   const optionsFile = join(dir, "options.json");
@@ -114,6 +123,7 @@ async function start(options: AppOptions): Promise<{ url: string; child: ChildPr
     ...options.env,
   };
   if (options.adminToken) env.ADMIN_TOKEN = options.adminToken;
+  if (options.submitKey) env.SUBMIT_KEY = options.submitKey;
   const child = spawn(RUST_SERVER, [], { cwd: ROOT, env, stdio: ["ignore", "pipe", "pipe"] });
   running.add(child);
   let stderr = "";
@@ -127,7 +137,7 @@ async function start(options: AppOptions): Promise<{ url: string; child: ChildPr
   });
   const url = `http://127.0.0.1:${port}`;
   // ready when /api/health answers, as the e2e tests and the differential harness wait for it
-  for (const deadline = Date.now() + 60_000; Date.now() < deadline; ) {
+  for (const deadline = Date.now() + 60_000; Date.now() < deadline;) {
     if (exited) throw new Error(`the Rust server stopped while starting:\n${stderr}`);
     const ok = await fetch(`${url}/api/health`).then(
       (r) => r.ok,

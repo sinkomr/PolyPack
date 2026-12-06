@@ -1203,7 +1203,7 @@ its field `previous`.
   `packages/boundary/scripts/gen-ncube-crosscheck.ts` and `gen-ncube-bounds.ts` (the fixtures `ncube_crosscheck.json`, `ncube_bounds.json`).
 - The simplex, orthoplex and demicube (section 4D): `packages/boundary/src/nd/` (`names.ts`, `container.ts` the cell complexes, `chains.ts` half-chains, windows, joins and the hinge distance, `move.ts` the walks, `validate.ts`, `bounds.ts`, `model.ts`, `kernel.ts`, `seeds.ts`, `rule.ts`, `search.ts`),
   `python/boundary/ndpoly.py` (the exact certifier), `python/boundary/test_ndpoly.py` and `packages/boundary/test/nd.test.ts` (tests), `python/boundary/build_nd_packings.py` (certifies the test packings),
-  `packages/boundary/scripts/gen-nd-crosscheck.ts`, `gen-nd-bounds.ts` and `gen-nd-packings.ts` (the fixtures `nd_crosscheck.json`, `nd_bounds.json`, `nd_packings_raw.json`), `apps/web/src/space/render/ndpoly.ts` (the board's chart and table), `apps/server/test/spaces-boundary-nd.test.ts`.
+  `packages/boundary/scripts/gen-nd-crosscheck.ts`, `gen-nd-bounds.ts` and `gen-nd-packings.ts` (the fixtures `nd_crosscheck.json`, `nd_bounds.json`, `nd_packings_raw.json`), `apps/web/src/space/render/ndpoly.ts` (the board's chart and table), `native/server/http-tests/spaces-boundary-nd.test.ts`.
 
 ```
 python3 python/boundary/certify.py data/boundary/records.json

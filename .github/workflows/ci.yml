@@ -25,6 +25,8 @@ jobs:
       # record suites skip themselves when their data file is missing; fail here instead
       - run: node scripts/check-fixtures.mjs
       - run: npm run typecheck
+      # the TypeScript outside the workspaces: the differential harness and the server's tests over HTTP
+      - run: npx tsc -p native/tools/serverdiff && npx tsc -p native/server/http-tests
       - run: npm test
 
   python:
@@ -101,21 +103,8 @@ jobs:
           node --import tsx native/tools/spaces-docs.mts --check
       - run: cargo build --release -p polypack-server
         working-directory: native
-      # TEMPORARY (this commit only): the golden files recorded on this platform from the TypeScript
-      # server, which still exists in this commit; the next commit puts them in place of the ones
-      # recorded on a Mac, deletes the server and drops these steps
       - run: node --import tsx native/tools/serverdiff/run.mts --golden native/tools/serverdiff/golden --check-scenarios
-        continue-on-error: true
       - run: node --import tsx native/tools/serverdiff/run.mts --golden native/tools/serverdiff/golden --out "$RUNNER_TEMP/serverdiff" --cand native/target/release/polypack-server
-        continue-on-error: true
-      - run: |
-          cp -R native/tools/serverdiff/golden "$RUNNER_TEMP/golden-linux"
-          node --import tsx native/tools/serverdiff/run.mts --golden "$RUNNER_TEMP/golden-linux" --record --gzip --out "$RUNNER_TEMP/record" --ref "node --import tsx native/tools/serverdiff/ref-server.mts"
-          node --import tsx native/tools/serverdiff/run.mts --golden "$RUNNER_TEMP/golden-linux" --out "$RUNNER_TEMP/serverdiff-linux" --cand native/target/release/polypack-server
-      - uses: actions/upload-artifact@v4
-        with:
-          name: golden-linux
-          path: ${{ runner.temp }}/golden-linux
       - run: npm run test:server
 
   # Tighter is finished and frozen: its tests run only when a change touches one of its files (its

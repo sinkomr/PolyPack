@@ -7,6 +7,7 @@
 //! | units-migration.test.ts        | `units_migration`|
 //! | storage-diet.review.test.ts    | `storage_diet`   |
 //! | leaders.test.ts (store parts)  | `leaders`        |
+//! | api.test.ts (store cases)      | `api_store`      |
 //!
 //! and `fixtures`: answers of the TypeScript store, recorded before the TypeScript server was retired.
 //!
@@ -14,6 +15,7 @@
 //! store's connection (see db.rs). Where it uses fast-check, the port draws the same kinds of cases
 //! from a seeded generator.
 
+mod api_store;
 mod configs;
 mod fixtures;
 mod leaders;

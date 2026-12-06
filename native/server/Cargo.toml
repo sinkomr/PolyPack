@@ -3,7 +3,7 @@ name = "polypack-server"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "The PolyPack server in Rust: the HTTP API, the database and the validators, ported from apps/server"
+description = "The PolyPack server in Rust: the HTTP API, the database and the validators, ported from the TypeScript server it replaced"
 
 [lib]
 name = "polypack_server"

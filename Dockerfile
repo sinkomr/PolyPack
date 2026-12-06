@@ -32,7 +32,6 @@ RUN cargo build --release --locked -p polypack-server
 FROM node:24-slim AS web
 WORKDIR /app
 COPY package.json package-lock.json ./
-COPY apps/server/package.json apps/server/
 COPY apps/web/package.json apps/web/
 COPY apps/volunteer/package.json apps/volunteer/
 COPY packages/geometry/package.json packages/geometry/

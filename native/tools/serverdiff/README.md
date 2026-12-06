@@ -51,7 +51,7 @@ about six minutes with `--jobs 7` (four and a half with `--quick`): the longest 
 The TypeScript server was the reference this harness ran. Its answers are kept in `golden/`: the scenarios exactly as the generators write them (`golden/scenarios/`), the
 reference's transcripts (`golden/transcripts/`) and the area of each scenario for the inventory
 (`golden/areas.json`). Files may be stored gzipped (`NAME.gz`); the harness reads either form. The
-golden files were recorded from the TypeScript reference under Node 24, in CI's configuration: no
+golden files were recorded from the TypeScript reference under Node 24 on Linux x86-64, in CI's configuration: no
 `SERVERDIFF_SNAP` or `SERVERDIFF_SPACESNAP`, the default `--bulk`, every scenario including the one
 that waits two minutes. The comparison is the one above, with the same tolerances.
 
@@ -70,6 +70,10 @@ scenario generators still produce exactly the committed scenarios (CI runs this 
 ```
 node --import tsx native/tools/serverdiff/run.mts --golden native/tools/serverdiff/golden --check-scenarios
 ```
+
+The golden files were recorded on Linux x86-64 (CI's runner), as production runs. On a Mac, whose
+disk ignores the case of file names, `static-files` differs in one place: `GET /INDEX.HTML` finds
+`index.html` there and answers 200 where Linux answers 404. Every other scenario compares the same.
 
 Record the golden files again only after an intentional, reviewed change of behaviour, and say in the
 commit why each changed transcript changed. `--record` runs the server named by `--ref` alone, over

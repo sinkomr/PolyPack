@@ -1372,3 +1372,163 @@ async fn the_stop_waits_for_the_answers_under_way_and_takes_nothing_new() {
     listening.stop(Duration::from_millis(300)).await;
     assert!(began.elapsed() >= Duration::from_millis(290) && began.elapsed() < Duration::from_secs(3), "{:?}", began.elapsed());
 }
+
+// ---------------------------------------------------------------------------------------------
+// The snapshot's build, from apps/server/test/snapshot.test.ts: what its tests saw through a
+// wrapped store, here seen through the store's statement tracer.
+// ---------------------------------------------------------------------------------------------
+
+/// A build of the snapshot in `dir` for a server whose problem 4/4/2 is closed, with the spaces' entries when asked.
+fn build_options(s: &Server, dir: &std::path::Path, with_spaces: bool) -> BuildOptions {
+    let lit = Arc::new(Literature::new(records()).unwrap());
+    let log = s.log.clone();
+    let spaces = with_spaces.then(|| polypack_server::snapshot::SnapshotSpaces::new(the_spaces()));
+    BuildOptions { store: s.store.clone(), dir: dir.to_path_buf(), closed: Arc::new(move |n, m, p| lit.closed(n, m, p)), spaces, log: Arc::new(move |l: &str| log.lock().unwrap().push(l.to_string())), clock: s.clock.clone() }
+}
+
+// snapshot.test.ts: "marks the manifest unfinished while it runs, with the last build's completed_at,
+// and complete at the end"; "reads no entry and writes no file while it builds"
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn a_build_marks_the_manifest_unfinished_and_reads_no_entry() {
+    use polypack_server::snapshot::is_complete;
+    use polypack_server::store::TraceEvent;
+    let dir = temp_dir("snapshot-unfinished");
+    let s = server(Setup::default());
+    s.submit_squares(11, 4, 1.0, "ann").await;
+    s.call("POST", "/api/submit", &[], Some(json!({ "N": 5, "M": 7, "P": 2, "pieces": [{ "x": 0, "y": 0, "theta": 0 }, { "x": 3, "y": 0, "theta": 0 }], "name": "bob" }))).await;
+    let build = build_options(&s, &dir, false);
+    build_snapshot(&build).unwrap();
+    let first = read_manifest(&dir).unwrap();
+    assert!(is_complete(Some(&first)));
+
+    // every statement that reads the leaders, and the manifest as it stands then
+    let seen: Arc<Mutex<Vec<Option<Value>>>> = Arc::new(Mutex::new(Vec::new()));
+    let statements: Arc<Mutex<Vec<String>>> = Arc::new(Mutex::new(Vec::new()));
+    {
+        let (seen, statements, dir) = (seen.clone(), statements.clone(), dir.clone());
+        s.store.lock().unwrap().db().set_tracer(Some(Box::new(move |_, event| {
+            if let TraceEvent::Step(sql, _) = event {
+                statements.lock().unwrap().push(sql.to_string());
+                if sql.contains("FROM submissions") {
+                    seen.lock().unwrap().push(read_manifest(&dir));
+                }
+            }
+            Ok(())
+        })));
+    }
+    s.clock.set_offset_ms(120_000.0);
+    build_snapshot(&build).unwrap();
+    let seen = seen.lock().unwrap();
+    assert!(seen.len() >= 2, "the leaders of each pair are read while the build runs");
+    for m in seen.iter() {
+        let m = m.as_ref().expect("a manifest is there all the time");
+        assert!(!is_complete(Some(m)));
+        assert_eq!(m["completed_at"], first["completed_at"]);
+        assert!(m["generated_at"].as_str().unwrap() > first["generated_at"].as_str().unwrap());
+        // what the mirror reads in the meantime is the last build's list
+        assert_eq!(m["files"], first["files"]);
+    }
+    let last = read_manifest(&dir).unwrap();
+    assert!(is_complete(Some(&last)));
+    assert!(last["completed_at"].as_str().unwrap() > first["completed_at"].as_str().unwrap());
+    // no entry is read (the arrangements are in the column `pieces`), and no file is written but the manifest
+    assert!(statements.lock().unwrap().iter().all(|sql| !sql.contains("pieces")), "{:?}", statements.lock().unwrap());
+    let mut names: Vec<String> = std::fs::read_dir(&dir).unwrap().map(|e| e.unwrap().file_name().to_string_lossy().into_owned()).collect();
+    names.sort();
+    assert_eq!(names, ["manifest.json"]);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+// snapshot.test.ts: "keep the entry of a space whose leaders are unchanged, and renew the others";
+// "keeps the entry, and its as_of, of a pair whose leaders are unchanged" (an edited name changes
+// the fingerprint, though no count); "are listed apart with their counts and fingerprint"
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn a_build_keeps_what_is_unchanged_in_every_pair_and_space() {
+    use polypack_server::store::{NewSpaceEntry, SpaceEntryEdit};
+    let dir = temp_dir("snapshot-spaces");
+    let s = server(Setup::default());
+    let build = build_options(&s, &dir, true);
+    let entry = |problem: &str, score: f64, name: &str| NewSpaceEntry {
+        space: problem.split('/').next().unwrap().to_string(),
+        problem: problem.to_string(),
+        score,
+        name: name.to_string(),
+        agent_note: "a note".to_string(),
+        software: None,
+        method: None,
+        seed: None,
+        config: "{\"s\":1}".to_string(),
+        created_at: "2026-10-25T00:00:00Z".to_string(),
+    };
+    let submit = |problem: &str, score: f64, name: &str| s.store.lock().unwrap().space_submit(&entry(problem, score, name)).unwrap().id;
+    s.submit_squares(11, 4, 1.0, "ann").await;
+    submit("boundary/tesseract/ball/9", 2.1, "Ada");
+    let sphere = submit("sphere/4/12", 3.1, "Ada");
+    submit("sphere/0/2", 1.0, "Ada"); // closed: left out
+    let first = build_snapshot(&build).unwrap();
+    assert_eq!((first.changed, first.kept, first.dropped), (3.0, 0.0, 0.0));
+    let m = read_manifest(&dir).unwrap();
+    assert_eq!(m["files"].as_array().unwrap().len(), 1);
+    let listed: Vec<(String, f64, f64)> = m["spaces"].as_array().unwrap().iter().map(|f| (f["file"].as_str().unwrap().to_string(), f["records"].as_f64().unwrap(), f["pieces"].as_f64().unwrap())).collect();
+    assert_eq!(listed, [("space-sphere.json.gz".to_string(), 1.0, 12.0), ("space-boundary.json.gz".to_string(), 1.0, 9.0)]);
+    for f in m["spaces"].as_array().unwrap() {
+        let mut keys: Vec<&String> = f.as_object().unwrap().keys().collect();
+        keys.sort();
+        assert_eq!(keys, ["as_of", "file", "fingerprint", "pieces", "records", "space"]);
+    }
+
+    // nothing changed: everything is kept, as_of included
+    s.clock.set_offset_ms(60_000.0);
+    let same = build_snapshot(&build).unwrap();
+    assert_eq!((same.changed, same.kept, same.dropped), (0.0, 3.0, 0.0));
+    assert_eq!(read_manifest(&dir).unwrap()["spaces"], m["spaces"]);
+
+    // a new leader in one space renews that file only
+    s.clock.set_offset_ms(120_000.0);
+    submit("boundary/tesseract/ball/9", 2.05, "Bob");
+    let one = build_snapshot(&build).unwrap();
+    assert_eq!((one.changed, one.kept), (1.0, 2.0));
+    let after = read_manifest(&dir).unwrap();
+    assert_eq!(after["spaces"][0], m["spaces"][0]);
+    assert_ne!(after["spaces"][1]["fingerprint"], m["spaces"][1]["fingerprint"]);
+    assert!(after["spaces"][1]["as_of"].as_str().unwrap() > m["spaces"][1]["as_of"].as_str().unwrap());
+
+    // an edited name changes the fingerprint, though no count: of a space, and of a pair
+    s.clock.set_offset_ms(180_000.0);
+    s.store.lock().unwrap().space_edit(sphere, &SpaceEntryEdit { name: Some("Cy".to_string()), agent_note: None }).unwrap();
+    let renamed = build_snapshot(&build).unwrap();
+    assert_eq!((renamed.changed, renamed.kept), (1.0, 2.0));
+    let space_print = read_manifest(&dir).unwrap()["spaces"][0]["fingerprint"].clone();
+    assert_ne!(space_print, after["spaces"][0]["fingerprint"]);
+    s.clock.set_offset_ms(240_000.0);
+    s.admin("/api/admin/edit", json!({ "id": 1, "name": "Di" })).await;
+    let pair = build_snapshot(&build).unwrap();
+    assert_eq!((pair.changed, pair.kept), (1.0, 2.0));
+    let m3 = read_manifest(&dir).unwrap();
+    assert_ne!(m3["files"][0]["fingerprint"], m["files"][0]["fingerprint"]);
+    assert_eq!(m3["files"][0]["records"], m["files"][0]["records"]);
+
+    // a space whose last entry is removed leaves the manifest
+    s.clock.set_offset_ms(300_000.0);
+    s.store.lock().unwrap().space_remove(sphere).unwrap();
+    let gone = build_snapshot(&build).unwrap();
+    assert_eq!((gone.changed, gone.kept, gone.dropped), (0.0, 2.0, 1.0));
+    let files: Vec<String> = read_manifest(&dir).unwrap()["spaces"].as_array().unwrap().iter().map(|f| f["file"].as_str().unwrap().to_string()).collect();
+    assert_eq!(files, ["space-boundary.json.gz"]);
+
+    // a build without the spaces drops theirs
+    let without = build_options(&s, &dir, false);
+    s.clock.set_offset_ms(360_000.0);
+    let dropped = build_snapshot(&without).unwrap();
+    assert_eq!((dropped.changed, dropped.kept, dropped.dropped), (0.0, 1.0, 1.0));
+    assert_eq!(read_manifest(&dir).unwrap()["spaces"], json!([]));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+// api.test.ts, "the submit key": "has the address's limits five times over by default"
+#[test]
+fn the_submit_key_has_the_addresss_limits_five_times_over() {
+    use polypack_server::limits::{KEYED_SUBMISSIONS_PER_MINUTE, KEYED_VERIFY_MS_PER_MINUTE, VERIFY_MS_PER_MINUTE};
+    assert_eq!(KEYED_SUBMISSIONS_PER_MINUTE, 600.0);
+    assert_eq!(KEYED_VERIFY_MS_PER_MINUTE, 5.0 * VERIFY_MS_PER_MINUTE);
+}
