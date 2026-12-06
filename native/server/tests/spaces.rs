@@ -715,3 +715,21 @@ async fn the_record_holders_count_the_space_entries_and_follow_each_change() {
     assert_eq!(leading(&answer), json!([]));
     assert_eq!(leading(&answer), holders_recounted(&s, weak_torus_index()).await);
 }
+
+// The queued changes of space entries reach the counts without a view of /api/holders, so that
+// space submissions alone never fill the queue (SPACE_MOVES_MAX) and throw the counts away.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn the_queued_space_changes_are_taken_without_a_view_of_the_holders() {
+    let s = server(weak_torus_index());
+    // the first view counts every problem; from then on the changes of space entries are queued
+    assert_eq!(s.get("/api/holders").await.json(), json!({ "holders": [] }));
+    assert_eq!(s.submit(torus_entry(1.5, "ann")).await.json()["leader"], json!(true));
+    assert_eq!(s.submit(torus_entry(1.2, "bob")).await.json()["leader"], json!(true));
+    assert_eq!(s.app.space_moves_queued(), 2);
+    s.app.take_space_turn();
+    assert_eq!(s.app.space_moves_queued(), 0);
+    // taken once: the next view gives the same counts as a fresh count, without counting again
+    let answer = s.get("/api/holders").await.json();
+    assert_eq!(leading(&answer), holders_recounted(&s, weak_torus_index()).await);
+    assert_eq!(leading(&answer).as_array().unwrap().len(), 1);
+}
