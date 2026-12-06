@@ -392,7 +392,7 @@ two shapes the catalogue's names (`simplex`, `cube`, `ortho`, `demi`, `24cell`, 
 `ndim/8/ball/421/5` five balls in the 4_21 polytope. A single space keeps the registry, the records file and the heavy-check
 rules in one place; the site shows one entry "dD in dD" per dimension by the `d` field of the domain (phase E). Ids are accepted
 in this one form only (no leading zeros). Code: `packages/ndspace` (names, ids, bounds, domain, validation, kernel), wired in
-`packages/spaces` (types, ids, info, domain, records, validate, search) and `apps/server/src/spaces.ts`.
+`packages/spaces` (types, ids, info, domain, records, validate, search) and the server's `native/server/src/spaces.rs`.
 
 **Problems.** Every ordered pair of the dimension's shapes, balls included (balls in each polytope, each polytope in a ball, balls
 in a ball), and P over the dimension's range, defined by ranges and never listed in memory (`SPACE_DOMAINS.ndim`):
@@ -444,7 +444,7 @@ the diameter-1 ones from the start. Work bounds:
 20 hypercubes in a 10D orthoplex, 40 120-cells in a 600-cell, took 25 to 90 ms with the wall prefilter, and
 two gross overlaps of 10D hypercubes 0.5 to 0.8 s each when EPA runs. The tests (`packages/ndspace/test/validate.test.ts`) check
 that the worst problems of four dimensions stay under the cap with every piece on top of the others, and
-`apps/server/test/spaces-ndim.test.ts` the submission cases and the full queue.
+`native/server/http-tests/spaces-ndim.test.ts` the submission cases and the full queue.
 
 **API text.** `GET /api/spaces` lists `ndim` with its title, summary, score, id form, conventions (problems, units, container, pose,
 configuration, validity, improvement, work limit), the domain and the number of records; the page and the viewer are phase E's.

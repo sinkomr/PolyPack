@@ -128,7 +128,7 @@ export function isSoftwareRefusal(status: number, body: unknown): boolean {
   return status === 400 && Array.isArray(reasons) && reasons.includes(SOFTWARE_REFUSAL);
 }
 
-/** A display name as the server stores it (apps/server/src/limits.ts, sanitizeText). */
+/** A display name as the server stores it (native/server/src/limits.rs, sanitize_text). */
 export function storedName(name: string): string {
   return name
     .normalize("NFC")

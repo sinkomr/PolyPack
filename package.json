@@ -10,12 +10,15 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "npm run dev --workspace @polypack/server & npm run dev --workspace @polypack/web",
+    "dev": "cargo run --release --manifest-path native/Cargo.toml -p polypack-server & npm run dev --workspace @polypack/web",
     "build": "npm run build --workspace @polypack/volunteer -- ../web/public/downloads/polypack-volunteer.mjs && npm run build --workspace @polypack/web",
     "build:volunteer": "npm run build --workspace @polypack/volunteer",
-    "start": "npm run start --workspace @polypack/server",
+    "build:server": "cargo build --release --manifest-path native/Cargo.toml -p polypack-server",
+    "start": "native/target/release/polypack-server",
     "test": "vitest run",
     "test:quality": "vitest run --config vitest.quality.config.ts",
+    "test:server": "vitest run --config vitest.server.config.ts",
+    "test:tighter": "vitest run --config vitest.tighter.config.ts",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "e2e": "playwright test",
     "test:python": "python3 python/test_corpus.py && python3 python/test_spaces.py && python3 python/test_circle_floor.py"

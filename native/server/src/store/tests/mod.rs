@@ -8,7 +8,7 @@
 //! | storage-diet.review.test.ts    | `storage_diet`   |
 //! | leaders.test.ts (store parts)  | `leaders`        |
 //!
-//! and `fixtures`: answers of the TypeScript, written by `native/tools/store-ref.mts fixtures`.
+//! and `fixtures`: answers of the TypeScript store, recorded before the TypeScript server was retired.
 //!
 //! Where a source test wraps `db.prepare` or `db.exec` of the store, the port sets a tracer on the
 //! store's connection (see db.rs). Where it uses fast-check, the port draws the same kinds of cases

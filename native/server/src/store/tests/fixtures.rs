@@ -1,5 +1,6 @@
-//! Answers of the TypeScript, written by `node --import tsx native/tools/store-ref.mts fixtures
-//! native/server/tests/fixtures/store`, so that `cargo test` checks the port without Node.
+//! Answers of the TypeScript store, recorded in native/server/tests/fixtures/store before the
+//! TypeScript server was retired (by native/tools/store-ref.mts, which went with it): the port
+//! must keep giving them.
 
 use serde_json::Value;
 
@@ -141,8 +142,8 @@ fn plans_of_the_unit_change_as_the_typescript() {
     }
 }
 
-/// What a new database holds. (The schema text itself, which SQLite stores in the file, is compared
-/// byte for byte with the TypeScript's by `store-compare.mjs db`.)
+/// What a new database holds. (The schema text itself, which SQLite stores in the file, was
+/// compared byte for byte with the TypeScript's until that server was retired.)
 #[test]
 fn a_new_database_has_every_table_and_index_and_both_markers() {
     let store = open(":memory:");

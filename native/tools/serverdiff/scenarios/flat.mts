@@ -2,11 +2,15 @@
 // The literature is fixtures/records.json, small and made up, so that each case is there by design:
 // 4/4/2 proven (closed), 4/4/3 easy to beat (review), 4/4/4 a tiling (closed), 4/4/5 and 4/4/8 with
 // coordinates, 4/4/6 unrefereed (open), 4/4/7 without coordinates, 0/0/2 closed disks, and so on.
-import { SOLVER_METHODS } from "../../../../apps/server/src/docs.ts";
+import { readFileSync } from "node:fs";
 import { AUTH, Pose, Scenario, SQ, disks, grid, row, squares } from "./dsl.mts";
 
 export const NOLIMIT = { perIp: 1_000_000, verifyMsPerMinute: 1e12, perKey: 1_000_000, keyVerifyMsPerMinute: 1e12 };
-const METHODS = SOLVER_METHODS.map(([name]) => name);
+// The solver methods the API page lists, read from the data file the Rust server serves its page from
+// (the one place the list is kept now), so that the scenarios follow a change of the list.
+const METHODS: string[] = (
+  JSON.parse(readFileSync(new URL("../../../server/data/docs.json", import.meta.url), "utf8")) as { methods: [string, string][] }
+).methods.map(([name]) => name);
 const scaled = (pieces: Pose[], f: number): Pose[] => pieces.map((p) => ({ ...p, x: p.x * f, y: p.y * f }));
 const enc = encodeURIComponent;
 /** `levels` arrays, one inside the other. */

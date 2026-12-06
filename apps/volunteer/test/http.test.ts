@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RateLimiter, SUBMISSIONS_PER_MINUTE as SERVER_SUBMISSIONS_PER_MINUTE } from "../../server/src/limits";
+import { RateLimiter, SUBMISSIONS_PER_MINUTE as SERVER_SUBMISSIONS_PER_MINUTE } from "../../../test-support/server-rules";
 import {
   Api,
   MAX_SUBMIT_ATTEMPTS,

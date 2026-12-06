@@ -1,0 +1,190 @@
+{
+  "source": "native/server/tests/client_rules.rs",
+  "max_name_length": 40,
+  "max_note_length": 200,
+  "submissions_per_minute": 120.0,
+  "space_method_length": 80.0,
+  "sanitize": [
+    {
+      "raw": "Ada",
+      "max": 40,
+      "out": "Ada"
+    },
+    {
+      "raw": "  Ada   Lovelace  ",
+      "max": 40,
+      "out": "Ada Lovelace"
+    },
+    {
+      "raw": "<b>bold</b> & <i>",
+      "max": 40,
+      "out": "b bold /b & i"
+    },
+    {
+      "raw": "tab\there\nnew\rline\u000b\f",
+      "max": 40,
+      "out": "tab here new line"
+    },
+    {
+      "raw": "\u0000\u001f\u007f\u0080\u009fx",
+      "max": 40,
+      "out": "x"
+    },
+    {
+      "raw": "zero\u200bwidth\u200c\u200d\u200e\u200fmarks",
+      "max": 40,
+      "out": "zero width marks"
+    },
+    {
+      "raw": "bidi\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069end",
+      "max": 40,
+      "out": "bidi end"
+    },
+    {
+      "raw": "e\u0301cole, A\u030angstr\u00f6m",
+      "max": 40,
+      "out": "\u00e9cole, \u00c5ngstr\u00f6m"
+    },
+    {
+      "raw": "nbsp\u00a0line\u2028para\u2029ideo\u3000bom\ufeffogham\u1680en\u2002thin\u2009",
+      "max": 40,
+      "out": "nbsp line para ideo bom ogham en thin"
+    },
+    {
+      "raw": "\u0141ukasz \u017b\u00f3\u0142\u0107",
+      "max": 40,
+      "out": "\u0141ukasz \u017b\u00f3\u0142\u0107"
+    },
+    {
+      "raw": "\u65e5\u672c\u8a9e\u306e\u540d\u524d",
+      "max": 40,
+      "out": "\u65e5\u672c\u8a9e\u306e\u540d\u524d"
+    },
+    {
+      "raw": "\ud83e\udde9 Puzzler",
+      "max": 40,
+      "out": "\ud83e\udde9 Puzzler"
+    },
+    {
+      "raw": "Robert'); DROP TABLE entries;--",
+      "max": 40,
+      "out": "Robert'); DROP TABLE entries;--"
+    },
+    {
+      "raw": "",
+      "max": 40,
+      "out": ""
+    },
+    {
+      "raw": "   ",
+      "max": 40,
+      "out": ""
+    },
+    {
+      "raw": "\u200b\u200b",
+      "max": 40,
+      "out": ""
+    },
+    {
+      "raw": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "max": 40,
+      "out": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx y",
+      "max": 40,
+      "out": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  tail",
+      "max": 40,
+      "out": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx t"
+    },
+    {
+      "raw": "  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "max": 40,
+      "out": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "raw": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ud83d\ude00",
+      "max": 40,
+      "out": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ufffd"
+    },
+    {
+      "raw": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ud83d\ude00",
+      "max": 40,
+      "out": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ud83d\ude00"
+    },
+    {
+      "raw": "abcdefgh",
+      "max": 5,
+      "out": "abcde"
+    },
+    {
+      "raw": "ab   cdefgh",
+      "max": 5,
+      "out": "ab cd"
+    },
+    {
+      "raw": "note word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+      "max": 200,
+      "out": "note word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word"
+    }
+  ],
+  "rate_limiter": {
+    "max": 3.0,
+    "window_ms": 1000.0,
+    "steps": [
+      {
+        "key": "a",
+        "t": 0.0,
+        "allowed": true
+      },
+      {
+        "key": "a",
+        "t": 1.0,
+        "allowed": true
+      },
+      {
+        "key": "a",
+        "t": 2.0,
+        "allowed": true
+      },
+      {
+        "key": "b",
+        "t": 2.0,
+        "allowed": true
+      },
+      {
+        "key": "a",
+        "t": 3.0,
+        "allowed": false
+      },
+      {
+        "key": "a",
+        "t": 999.0,
+        "allowed": false
+      },
+      {
+        "key": "a",
+        "t": 1000.0,
+        "allowed": true
+      },
+      {
+        "key": "a",
+        "t": 1001.0,
+        "allowed": true
+      },
+      {
+        "key": "b",
+        "t": 1001.0,
+        "allowed": true
+      },
+      {
+        "key": "b",
+        "t": 2002.0,
+        "allowed": true
+      }
+    ]
+  }
+}

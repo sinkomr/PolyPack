@@ -1,6 +1,6 @@
 # Deploying PolyPack on Fly.io
 
-PolyPack is one process (the Rust server, see "The Rust server" below) that serves the built website and the API and keeps its data in one SQLite file. On [Fly.io](https://fly.io) it runs as a single small machine with a 1 GB volume for the database. The repository's `Dockerfile` and `fly.toml` describe that set-up; no Docker is needed on your own computer, because Fly builds the image.
+PolyPack is one process (the Rust server, see "The server" below) that serves the built website and the API and keeps its data in one SQLite file. On [Fly.io](https://fly.io) it runs as a single small machine with a 1 GB volume for the database. The repository's `Dockerfile` and `fly.toml` describe that set-up; no Docker is needed on your own computer, because Fly builds the image.
 
 Fly.io has no free tier and asks for a payment card. See <https://fly.io/docs/about/pricing/> for current prices of a `shared-cpu-2x` machine with 2 GB (the size `fly.toml` sets since 2026-11-19; it had 1 GB from 2026-10-31, until the server was killed for want of memory, and was a `shared-cpu-1x` with 512 MB before) and of volume storage.
 
@@ -92,7 +92,7 @@ fly volumes snapshots list <volume id>
 
 The server logs one line per submission, with its status, problem and time, in all and for the geometry check (`[submit] 200 4/4/11 1.32 ms, verification 0.87 ms`; never a name or an address). In every minute with a submission or an open live-update stream it adds one line with the counts by status, the percentiles of verification time, the leader changes, the open streams and the longest event-loop delay (`[load] last minute: …`). `fly logs | grep '\[load\]'` follows the load.
 
-Each address may cause 2 s of verification a minute (`VERIFY_MS_PER_MINUTE` in `apps/server/src/limits.ts`); IPv6 addresses count by their /64. While the event loop lags by more than 250 ms, submissions are answered 503 with `Retry-After`. The setting `OVERLOAD_DELAY_MS` changes that threshold, and `0` switches the refusal off.
+Each address may cause 4 s of verification a minute (`VERIFY_MS_PER_MINUTE` in `native/server/src/limits.rs`); IPv6 addresses count by their /64. While the event loop lags by more than 250 ms, submissions are answered 503 with `Retry-After`. The setting `OVERLOAD_DELAY_MS` changes that threshold, and `0` switches the refusal off.
 
 Fly takes a daily snapshot of the volume and keeps it for a few days; see <https://fly.io/docs/volumes/snapshots/>. The volume lives on one server, so the snapshots are the only copy on Fly.
 
@@ -130,6 +130,8 @@ The server writes to the copy it runs on, so give it one that is not kept.
 
 ## The unit change (2026-10-27)
 
+This was done once, in October 2026, and is kept as the record of how. `scripts/units-migrate.ts`, named below, ran the TypeScript server's conversion and was removed with that server in December 2026 (`git log -- scripts/units-migrate.ts` finds it); the Rust server still converts an old database at start-up.
+
 Disk and ball pieces now have diameter 1 (they had radius 1), and circle and ball containers are scored by their diameter (they were scored by their radius). Every stored entry of an affected problem is the old one scaled by a power of two, so the conversion is exact and reversible. The classes and factors are listed at the top of `apps/server/src/units-migration.ts`; in short, 2D disks in a polygon halve score and pieces, disks in a circle keep their score and halve their pieces, polygons in a circle double their score, and the spaces' disk and ball entries convert the same way (curved disks at K other than 0 have no equivalent and are set aside in `space_entries_units_archive`, which the reverse restores).
 
 The server converts by itself at start-up: one `BEGIN IMMEDIATE` transaction, before it listens, that rewrites the scores, pieces, `literature_value`, `strict_check.certifiedSize` and the spaces' `config` of the affected rows and sets `meta.units_epoch = 2` in the same transaction. A crash leaves all old or all new, a second start does nothing, and a new database starts at 2. Leaders and ranks are read from the rows, so they are consistent as soon as it commits. The log says `units: converted to diameter units in N ms` with the counts. On the 1.3 GB backup of 2026-10-27 (182,480 rows, 18,548 of them affected) it took about 0.8 s [CALC].
@@ -166,6 +168,8 @@ Two settings (as `fly secrets set` or in `[env]` of `fly.toml`) change its pace:
 Take a backup (`./deploy/fly/backup-to-mac.sh`) before deploying this version. **There is no way back to an older version afterwards**: older versions read pieces only as JSON text, and the deleted rows are gone. To go back, restore that backup; entries submitted since are then lost.
 
 ### How much it frees
+
+(Measured with `scripts/measure-storage.ts`, which used the TypeScript server's store and was removed with it in December 2026.)
 
 On a synthetic copy (`npx tsx scripts/measure-storage.ts --problems 3000`: 9,000 rows, three entries per problem, P from 50 to 500, 74.5 bytes of JSON per piece) [CALC]:
 
@@ -248,25 +252,17 @@ fly ssh console -C "node --no-warnings /app/apps/server/scripts/configs-unpack.m
 
 It needs the room that packing saved, so check `disk_free_mb` of `db-space.mjs` first, and run it only while the older server is the one deployed. The units conversion of 2026-10-27 and its rollback tools read configurations as text only; unpack them first before running those tools again.
 
-## The Rust server
+## The server
 
-The deployed server is `native/server`: the server of `apps/server` written in Rust, with the same routes, answers, database and log lines, and the geometry checks running on every core instead of one thread. `native/PORTING.md` says what "the same" means and lists the few differences that are meant. `Dockerfile` builds its image; it keeps Node in the image only for the two tools above that run on the machine (`backup-to-mac.sh`, `db-space.mjs`). `Dockerfile.node` builds the Node server it replaced.
+The deployed server is `native/server`, written in Rust; its geometry checks run on every core. It replaced a server written in TypeScript (`apps/server`, retired in December 2026), with the same routes, answers, database and log lines: `native/PORTING.md` says what "the same" meant and lists the few differences that were meant. `Dockerfile` builds its image.
 
-The TypeScript server stays the reference: CI runs both servers through the same requests and fails on any difference (`native/tools/serverdiff`, job `rust`), so a change to `apps/server` or to a validator in `packages/` needs the same change in `native/`. CI also builds the image and tries it before a deploy (`deploy/fly/image-smoke.sh`, job `image`).
-
-Both servers read and write the same database file, and either can take over from the other at any time: the schema, the row encodings and the migrations are the same (checked by handing one file back and forth between the two, `native/tools/store-diff.sh`). So going back to the Node server needs no conversion.
+CI holds the server to the answers the TypeScript server gave: `native/tools/serverdiff` replays its scenarios against the Rust server and fails on any difference from the recorded transcripts (job `rust`), and the TypeScript server's own tests run against it (`native/server/http-tests`). A change of behaviour that is meant is recorded anew (`native/tools/serverdiff/README.md`, "Golden files"). CI also builds the image and tries it before a deploy (`deploy/fly/image-smoke.sh`, job `image`).
 
 After a deployment, `fly logs` shows eight `[spaces]` lines (one per family's catalogue), then `PolyPack server on http://localhost:8080 (...)`, and `https://polypack.fly.dev/api/health` answers `{"ok":true}`.
 
-To go back to the Node server at once, from a checkout of the repository:
+To go back to an earlier release, `fly releases --image` lists the earlier images, and `fly deploy --image <one of them>` starts one without building. The next merge to `main` deploys `Dockerfile` again. A release from before 2026-12-02 cannot read packed configurations, and one from before 2026-11-14 cannot read packed pieces: unpack them first (above).
 
-```sh
-fly deploy --dockerfile Dockerfile.node
-```
-
-`fly releases --image` lists the earlier images, and `fly deploy --image <one of them>` starts one without building. The next merge to `main` deploys `Dockerfile` again, so to stay on the Node server swap the two files in a pull request (`git mv Dockerfile Dockerfile.rust`, `git mv Dockerfile.node Dockerfile`).
-
-What differs for the operator: the Rust server must start in `/app` (the image sets it); it uses one thread per core for the checks, so the minute's `[load]` line reports, in the words "event loop delay up to N ms", the longest wait of a submission for a free core; submissions are refused with 503 only when every core is busy, not when one thread runs late; and on a deploy it finishes the answers under way before it stops, for at most two seconds.
+For the operator: the server must start in `/app` (the image sets it); it uses one thread per core for the checks, so the minute's `[load]` line reports, in the words "event loop delay up to N ms", the longest wait of a submission for a free core; submissions are refused with 503 only when every core is busy; and on a deploy it finishes the answers under way before it stops, for at most two seconds.
 
 ## Your own domain
 

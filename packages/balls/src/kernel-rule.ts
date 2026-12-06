@@ -2,7 +2,7 @@
  * What the balls kernel's two kinds of pieces (kernel-balls.ts, kernel-solids.ts) share: the server's rule for a
  * submission, and the exact finishing of a state, both on configurations in the family's format.
  *
- * The rule is the server's (validateSpaceSubmission of packages/spaces/src/validate.ts, as apps/server calls it for
+ * The rule is the server's (validateSpaceSubmission of packages/spaces/src/validate.ts, as the server calls it for
  * this family: the problem's bound, and noRecord, since the family ships without research records). The families
  * package depends on this one, so the rule is built here again from the same parts (ballsConfigErrors and
  * validateBalls) and the server's constants; packages/spaces/test/methods.test.ts checks that both give the same

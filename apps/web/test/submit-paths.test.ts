@@ -2,8 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { type PackingConfig, type Pose, evaluate, findFreeSpot } from "@polypack/geometry";
 import { describe, expect, it } from "vitest";
-import { createApp } from "../../server/src/app";
-import { SqliteStore } from "../../server/src/sqlite-store";
+import { SqliteStore, createApp } from "../../../test-support/rust-server";
 import { Board } from "../src/board";
 import { orientBoard, submissionBody } from "../src/tighter/submission";
 

@@ -8,7 +8,7 @@ import { StateDir, bestFileOf } from "../src/state";
 import { migrateStateUnits } from "../src/state-units";
 import { planarFactors, spaceScoreFactor } from "../src/units";
 import { STATE_VERSION, UNITS, VERSION } from "../src/version";
-import { spacePlan } from "../../server/src/units-migration";
+import { spacePlan } from "../../../test-support/units-migration";
 import { startFakeServer, type FakeServer } from "./fake-server";
 
 let dir: string;

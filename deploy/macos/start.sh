@@ -3,12 +3,11 @@
 set -eu
 REPO="${0:A:h:h:h}"
 ENV_FILE="${POLYPACK_ENV:-$HOME/.polypack/env}"
-# launchd starts with a bare PATH; Homebrew's node lives in one of these.
-export PATH="/usr/local/bin:/opt/homebrew/bin:$PATH"
 if [[ -f "$ENV_FILE" ]]; then
   set -a
   source "$ENV_FILE"
   set +a
 fi
+# the server finds the website and the records below its working directory, laid out as in the repository
 cd "$REPO"
-exec npm run start
+exec "$REPO/native/target/release/polypack-server"

@@ -2,13 +2,13 @@
 
 For a rented server instead, see [DEPLOY_FLY.md](DEPLOY_FLY.md).
 
-PolyPack is one Node process: it serves the built website and the API, and keeps its data in one SQLite file. Any always-on machine can host it. This page sets it up on a Mac at home, reachable from the internet through a tunnel, so that no port is opened on the home router and the home address is not exposed.
+PolyPack is one server process (`native/server`, written in Rust): it serves the built website and the API, and keeps its data in one SQLite file. Any always-on machine can host it. This page sets it up on a Mac at home, reachable from the internet through a tunnel, so that no port is opened on the home router and the home address is not exposed.
 
 The scripts are in `deploy/macos/`.
 
 | Piece | What it does |
 |---|---|
-| `install.sh` | Writes `~/.polypack/env` (with a random admin token), builds the site, registers the two launchd jobs below. Safe to run again. |
+| `install.sh` | Writes `~/.polypack/env` (with a random admin token), builds the site and the server, registers the two launchd jobs below. Safe to run again. |
 | `start.sh` | Starts the server with the settings in `~/.polypack/env`. Run by launchd at boot and restarted if it stops. |
 | `backup.sh` | Copies the database to `~/.polypack/backups/` every night at 04:10 and keeps the newest 30. |
 
@@ -17,12 +17,12 @@ The scripts are in `deploy/macos/`.
 Install [Homebrew](https://brew.sh), then:
 
 ```sh
-brew install node@24 git cloudflared
+brew install node@24 rust git cloudflared
 brew link --overwrite --force node@24
 node --version
 ```
 
-The version printed must be 24 or newer.
+The version printed must be 24 or newer. Node builds the website; Rust (`cargo`) builds the server.
 
 Keep the Mac awake on mains power and have it start again after a power cut:
 

@@ -1,5 +1,5 @@
 {
- "source": "@polypack/spaces, as apps/server/src/docs.ts reads it",
+ "source": "@polypack/spaces (native/tools/spaces-docs.mts)",
  "names": [
   "surface",
   "curved",

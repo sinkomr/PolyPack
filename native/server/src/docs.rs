@@ -1,12 +1,12 @@
-//! Port of apps/server/src/docs.ts: the API page served at /api, and the registered search
-//! methods.
+//! The API page served at /api, and the registered search methods (ported from the TypeScript
+//! server's docs.ts).
 //!
-//! The page is some 700 lines of text with values spliced in. The text is not retyped:
-//! native/tools/app-docs.mts writes the template literals of docs.ts into data/docs.json, each as
-//! its parts, a text or the source of a `${...}` expression. This module evaluates each
-//! expression (`value_of`: one arm per expression of the source) and joins the parts. An expression
-//! it does not know stops the first rendering, so a change of docs.ts that needs a change here
-//! cannot pass unseen (the tool's `--check` says when the file is out of date).
+//! The page is some 700 lines of text with values spliced in, kept in data/docs.json: each
+//! template of the page as its parts, a text or the source of a `${...}` expression, as they were
+//! written from the TypeScript source and are edited since. This module evaluates each expression
+//! (`value_of`: one arm per expression) and joins the parts. An expression it does not know stops
+//! the first rendering, so an edit of the file that needs a change here cannot pass unseen. The
+//! list of methods must be the solver's registry (packages/solver/test/api-docs.test.ts).
 
 use std::collections::HashMap;
 use std::sync::OnceLock;
@@ -37,7 +37,7 @@ struct DocsFile {
 
 fn file() -> &'static DocsFile {
     static FILE: OnceLock<DocsFile> = OnceLock::new();
-    FILE.get_or_init(|| serde_json::from_str(include_str!("../data/docs.json")).expect("data/docs.json is what native/tools/app-docs.mts writes"))
+    FILE.get_or_init(|| serde_json::from_str(include_str!("../data/docs.json")).expect("data/docs.json is the API page's texts"))
 }
 
 /// docs.ts: SOLVER_METHODS. The registered search methods, in registration order, each with the
