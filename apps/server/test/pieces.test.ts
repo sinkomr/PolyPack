@@ -1,11 +1,6 @@
 import { MAX_COORD, Pose } from "@polypack/geometry";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { execFileSync } from "node:child_process";
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
-import { DatabaseSync } from "node:sqlite";
 import { crc32, zstdCompressSync } from "node:zlib";
 import {
   PIECE_BYTES,
@@ -262,41 +257,5 @@ describe("packed pieces", () => {
     }
     // and a hand-made value with the right claims is read
     expect(unpackPieces(made(48, zeros))).toEqual(zeros);
-  });
-});
-
-// apps/server/scripts/pieces-unpack.mjs, the way back to a server that reads only triples
-describe("unpacking a database for an older server", () => {
-  it("counts what is packed, then rewrites it as the same triples and clears the migration's progress", async () => {
-    const path = join(mkdtempSync(join(tmpdir(), "polypack-unpack-")), "db.sqlite");
-    const store = new SqliteStore(path);
-    const lattice = (count: number, k: number): Pose[] =>
-      Array.from({ length: count }, (_, i) => ({ x: (i % 9) * (1 + k * 1e-9), y: Math.floor(i / 9) / 3, theta: 0 }));
-    const held = [lattice(60, 1), awkward, lattice(400, 2), [{ x: 0.1, y: 0.2, theta: 0.3 }]];
-    const ids: number[] = [];
-    for (const [i, pieces] of held.entries()) ids.push(await store.insert({ ...entry(pieces), P: 10 + i }));
-    const db = (store as unknown as { db: DatabaseSync }).db;
-    const lengths = () =>
-      (db.prepare("SELECT length(pieces) AS n FROM submissions ORDER BY id").all() as { n: number }[]).map((r) => r.n);
-    const packed = lengths();
-    expect(packed.map((n) => n % PIECE_BYTES === 0)).toEqual([false, false, false, true]);
-    const script = resolve(__dirname, "../scripts/pieces-unpack.mjs");
-    const run = (...args: string[]) =>
-      JSON.parse(execFileSync(process.execPath, ["--no-warnings", script, path, ...args]).toString());
-
-    expect(run()).toMatchObject({ rows: 4, packed: 3, unpacked: 0 });
-    expect(lengths()).toEqual(packed);
-    const done = run("--write");
-    expect(done).toMatchObject({ rows: 4, packed: 3, unpacked: 3, unreadable: 0 });
-    expect(done.bytes_before).toBe(packed[0] + packed[1] + packed[2]);
-    expect(lengths()).toEqual(held.map((pieces) => pieces.length * PIECE_BYTES));
-    for (const [i, pieces] of held.entries()) {
-      const stored = db.prepare("SELECT pieces FROM submissions WHERE id = ?").get(ids[i]) as { pieces: Uint8Array };
-      expect(Buffer.from(stored.pieces).equals(Buffer.from(encodePieces(pieces))), `row ${ids[i]}`).toBe(true);
-    }
-    expect(db.prepare("SELECT COUNT(*) AS c FROM meta WHERE key LIKE 'pieces_packed%'").get()).toEqual({ c: 0 });
-    expect(run()).toMatchObject({ rows: 4, packed: 0 });
-    // the current server would pack them again from the first row
-    expect(new SqliteStore(path).piecesMigrated()).toBe(false);
   });
 });

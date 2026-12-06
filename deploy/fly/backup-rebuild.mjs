@@ -1,5 +1,5 @@
-// Rebuilds a SQLite database from a stream written by backup-dump.cjs (see its header for the
-// format), then checks it. Exits non-zero, leaving no database behind, when the stream is cut
+// Rebuilds a SQLite database from a stream written by `polypack-server backup-dump` (see the header
+// of native/server/src/ops/backup_dump.rs for the format), then checks it. Exits non-zero, leaving no database behind, when the stream is cut
 // short, a table's row count differs from the dump's own count, or the check fails.
 //   node backup-rebuild.mjs dump.ndjson.gz out.sqlite
 // Prints {"rows": {...}, "superseded": n, "check": "ok", "as_of": "…"} on success; `superseded` counts
@@ -23,7 +23,7 @@ if (existsSync(output)) {
 
 function dec(v) {
   if (v === null || typeof v === "string") return v;
-  // a plain JSON integer is an INTEGER; integral reals are wrapped in $r (see backup-dump.cjs)
+  // a plain JSON integer is an INTEGER; integral reals are wrapped in $r (see backup_dump.rs)
   if (typeof v === "number") return Number.isInteger(v) ? BigInt(v) : v;
   if ("$r" in v) return Number(v.$r);
   if ("$i" in v) return BigInt(v.$i);

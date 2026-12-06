@@ -50,6 +50,8 @@ indexmap = { version = "2", features = ["serde"] }
 # The allocator of the server's binary (main.rs says why): built from its C source with the
 # compiler the image already has
 mimalloc = { version = "0.1", default-features = false }
+# statfs, for the free space db-space reports
+libc = "0.2"
 
 [dev-dependencies]
 # examples/load.rs speaks HTTP itself, over plain sockets
