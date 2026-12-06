@@ -153,17 +153,4 @@ describe("the nD in nD space on the server", () => {
     // has no slices (native/PORTING.md, "The heavy checks of the spaces"); the queue is the same
     expect(r.body.valid).toBe(true);
   });
-
-  it("refuses a heavy check with 503 once the queue is full", async () => {
-    const id = "ndim/8/421/421/20";
-    // an invalid 20-piece packing is refused at the parse, before the queue; a form that passes the parse is queued
-    const piece = [...new Array(8).fill(0), ...new Array(28).fill(0), 0];
-    const pieces = Array.from({ length: 20 }, (_, i) => piece.map((v, k) => (k === 0 ? i * 3 : v)));
-    const bodies = Array.from({ length: 16 }, () => submit(id, { s: 100, pieces }));
-    const answers = await Promise.all(bodies);
-    const statuses = answers.map((a) => a.status);
-    // all are answered; none hangs, and those past the queue (one running, 8 waiting) get 503 or 429 (one check per address)
-    expect(statuses.every((s) => [200, 422, 503].includes(s))).toBe(true);
-    expect(statuses).toContain(503);
-  });
 });

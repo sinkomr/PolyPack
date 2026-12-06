@@ -101,14 +101,14 @@ in at that point.
 | `spaces-boundary-nd.test.ts` | 9 | 0 | 0 | 0 | 9 |
 | `spaces-boundary-solids.test.ts` | 6 | 0 | 0 | 0 | 6 |
 | `spaces-boundary.test.ts` | 9 | 0 | 0 | 0 | 9 |
-| `spaces-ndim.test.ts` | 7 | 0 | 0 | 0 | 7 |
+| `spaces-ndim.test.ts` | 6 | 1 | 0 | 0 | 7 |
 | `spaces-no-record.test.ts` | 6 | 0 | 0 | 0 | 6 |
-| `spaces.test.ts` | 55 | 2 | 0 | 0 | 57 |
+| `spaces.test.ts` | 54 | 3 | 0 | 0 | 57 |
 | `sqlite-store.test.ts` | 0 | 15 | 0 | 0 | 15 |
 | `storage-diet.review.test.ts` | 0 | 3 | 0 | 0 | 3 |
 | `units-gate.test.ts` | 9 | 0 | 0 | 0 | 9 |
 | `units-migration.test.ts` | 0 | 6 | 0 | 0 | 6 |
-| **all** | 248 | 70 | 7 | 14 | 339 |
+| **all** | 246 | 72 | 7 | 14 | 339 |
 
 ## Every test
 
@@ -358,7 +358,7 @@ in at that point.
 | `spaces-ndim.test.ts` | the nD in nD space on the server > rejects an invalid packing with reasons (422), malformed input (400), a size below the bound, and a wrong P | A | `native/server/http-tests/spaces-ndim.test.ts` |
 | `spaces-ndim.test.ts` | the nD in nD space on the server > keeps a record only when an entry is below it by more than a relative 1e-6 | A | `native/server/http-tests/spaces-ndim.test.ts` |
 | `spaces-ndim.test.ts` | the nD in nD space on the server > runs the checks in slices, a heavy one (large container) through the queue | A | `native/server/http-tests/spaces-ndim.test.ts`; without the slices of the check (onCheck hook) |
-| `spaces-ndim.test.ts` | the nD in nD space on the server > refuses a heavy check with 503 once the queue is full | A | `native/server/http-tests/spaces-ndim.test.ts` |
+| `spaces-ndim.test.ts` | the nD in nD space on the server > refuses a heavy check with 503 once the queue is full | B | `native/server/src/spaces.rs::the_heavy_checks_wait_their_turn_and_the_ninth_is_refused` (the queue is one state for every family; the test holds the turn, so nothing depends on how long a check takes); over HTTP it depended on sixteen quick checks overlapping |
 | `spaces-no-record.test.ts` | a problem without a research record > is counted in its domain, left out of the listing of records, and answered with its bound | A | `native/server/http-tests/spaces-no-record.test.ts`; the torus has its own domain (P to 500, an area bound for every id): the test's domain stub is replaced by the real one, see the report |
 | `spaces-no-record.test.ts` | a problem without a research record > is listed with its site entry by /site-only, a page at a time, and not before it has one | A | `native/server/http-tests/spaces-no-record.test.ts` |
 | `spaces-no-record.test.ts` | a problem without a research record > keeps the first valid entry, then only better ones, and refuses one valid only within the tolerance | A | `native/server/http-tests/spaces-no-record.test.ts` |
@@ -413,7 +413,7 @@ in at that point.
 | `spaces.test.ts` | POST /api/spaces/submit: polyhedra (3D in 3D) > serves a research configuration kept apart, read on demand, the same as its file | A | `native/server/http-tests/spaces.test.ts` |
 | `spaces.test.ts` | range-domain submissions > serves new problems without records and keeps a first valid entry with its lower bound | A | `native/server/http-tests/spaces.test.ts` |
 | `spaces.test.ts` | range-domain submissions > includes reduced-basis storage rechecks of 100 free-torus pieces in the sliced check | A | `native/server/http-tests/spaces.test.ts`; without the slices of the check (onCheck hook) |
-| `spaces.test.ts` | range-domain submissions > shares the heavy queue across all three spaces, including many-sided sphere pairs at small P | A | `native/server/http-tests/spaces.test.ts` |
+| `spaces.test.ts` | range-domain submissions > shares the heavy queue across all three spaces, including many-sided sphere pairs at small P | B | `native/server/src/spaces.rs::the_heavy_checks_wait_their_turn_and_the_ninth_is_refused` (the test holds the turn, so nothing depends on how long a check takes; the queue is one state for every family) and the golden scenario `spaces-heavy`; over HTTP the eleven quick checks did not always overlap on CI |
 | `spaces.test.ts` | the spaces' work list > was removed: GET /api/spaces/targets is not a route | A | `native/server/http-tests/spaces.test.ts` |
 | `spaces.test.ts` | admin routes for space entries > need the token | A | `native/server/http-tests/spaces.test.ts` |
 | `spaces.test.ts` | admin routes for space entries > remove an entry, which leaves the research record alone on its problem | A | `native/server/http-tests/spaces.test.ts` |

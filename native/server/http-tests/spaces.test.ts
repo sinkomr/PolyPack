@@ -1451,42 +1451,6 @@ describe("range-domain submissions", () => {
     const stored = (await get(`/api/spaces/torus/problems/${id}`)).body.site_config.lattice;
     expect(stored.b1[0] * stored.b2[1] - stored.b1[1] * stored.b2[0]).toBeGreaterThan(0);
   });
-  it("shares the heavy queue across all three spaces, including many-sided sphere pairs at small P", async () => {
-    makeApp({}, repo);
-    const cases = Array.from({ length: 11 }, (_, i) => {
-      if (i % 3 === 0) {
-        const P = i === 0 ? 100 : 2;
-        return {
-          space: "sphere",
-          id: `sphere/100/${P}`,
-          config: { rho: 100, pieces: Array.from({ length: P }, () => ({ q: [1, 0, 0, 0] })) },
-        };
-      }
-      if (i % 3 === 1)
-        return {
-          space: "curved",
-          id: "curved/-1e-06/100/0/100",
-          config: { size: 1000, pieces: Array.from({ length: 100 }, () => ({ x: 0, y: 0, theta: 0 })) },
-        };
-      return {
-        space: "torus",
-        id: "torus/sq/100/100",
-        config: { lattice: { L: 1000 }, poses: Array.from({ length: 100 }, () => [0, 0, 0]) },
-      };
-    });
-    const results = await Promise.all(
-      cases.map(async (c, i) => {
-        const r = await app.request("/api/spaces/submit", {
-          method: "POST",
-          headers: { "content-type": "application/json", "x-test-client-ip": `7.7.7.${i}` },
-          body: JSON.stringify({ ...c, name: "overlap", units: "diameter" }),
-        });
-        return r.status;
-      }),
-    );
-    expect(results.filter((s) => s === 503)).toHaveLength(2);
-    expect(results.filter((s) => s === 422)).toHaveLength(9);
-  });
 });
 
 describe("the spaces' work list", () => {

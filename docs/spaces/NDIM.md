@@ -444,7 +444,8 @@ the diameter-1 ones from the start. Work bounds:
 20 hypercubes in a 10D orthoplex, 40 120-cells in a 600-cell, took 25 to 90 ms with the wall prefilter, and
 two gross overlaps of 10D hypercubes 0.5 to 0.8 s each when EPA runs. The tests (`packages/ndspace/test/validate.test.ts`) check
 that the worst problems of four dimensions stay under the cap with every piece on top of the others, and
-`native/server/http-tests/spaces-ndim.test.ts` the submission cases and the full queue.
+`native/server/http-tests/spaces-ndim.test.ts` the submission cases, and
+`native/server/src/spaces.rs` (`the_heavy_checks_wait_their_turn_and_the_ninth_is_refused`) the full queue.
 
 **API text.** `GET /api/spaces` lists `ndim` with its title, summary, score, id form, conventions (problems, units, container, pose,
 configuration, validity, improvement, work limit), the domain and the number of records; the page and the viewer are phase E's.
