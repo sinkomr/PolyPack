@@ -13,3 +13,7 @@ Mathematical proofs written for PolyPack. Each page is self-contained: statement
 | [Two regular pentagons in a regular hexagon](two-pieces-5-6.md) | The optimal side is $\sin 36° + \sin 72° = 1.538841\ldots$ | Proved (written proof). | 2026-12-06 | One independent AI reviewer (sound); not yet reviewed by a human mathematician. |
 | [Two regular hexagons in a regular pentagon](two-pieces-6-5.md) | The optimal side is $4\sqrt3 \sin 18° + \tan 18° = 2.465852\ldots$ | Proved; computer-assisted, two independent exact checkers. | 2026-12-06 | One independent AI reviewer (sound after minor fixes); not yet reviewed by a human mathematician. |
 | [Two regular heptagons in a regular hexagon](two-pieces-7-6.md) | The optimal side is $2.271666\ldots$ (closed form on the page). | Proved; computer-assisted, two independent exact checkers. | 2026-12-06 | One independent AI reviewer (sound); not yet reviewed by a human mathematician. |
+
+## Lean 4
+
+Several of these results are also proved in Lean 4 with Mathlib, in [proofs/lean/](../../proofs/lean/README.md). The following are proved there in full, with no hypotheses: two disks in every regular polygon and in the circle (so 0/7/2 and 0/8/2), three disks for $M$ divisible by 3, 3/7/1, 7/4/1, 8/4/2, 8/4/5, 4/5/2 and 5/6/2. 0/5/3, 0/7/3 and 0/8/3 are proved there except for one lemma, Lemma 8 of the three-disk page, which rests on that page's exact computation. Each theorem depends only on Lean's standard axioms.
