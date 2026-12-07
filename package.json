@@ -16,6 +16,7 @@
     "start": "npm run start --workspace @polypack/server",
     "test": "vitest run",
     "test:quality": "vitest run --config vitest.quality.config.ts",
+    "test:server": "vitest run --config vitest.server.config.ts",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "e2e": "playwright test",
     "test:python": "python3 python/test_corpus.py && python3 python/test_spaces.py && python3 python/test_circle_floor.py"
