@@ -38,12 +38,14 @@ Hiroaki Hosono's proofs for squares in an equilateral triangle (N = 4, M = 3), `
 
 Proofs written for PolyPack, with their review status, are in [docs/proofs/](proofs/README.md).
 
+PolyPack's own proofs, `data/sources/polypack-proofs.json` (role "proof"), December 2026: the pages [one-piece](proofs/one-piece.md), [disks-two](proofs/disks-two.md), [disks-three](proofs/disks-three.md), [tight-bounds](proofs/tight-bounds.md) and the four two-piece pages (`two-pieces-4-5`, `-5-6`, `-6-5`, `-7-6`) prove the optimal values of 22 problems: one N-gon in an M-gon for 3/7, 4/7, 5/7, 6/7, 7/3, 7/4, 7/5, 7/6, 8/3, 7/8 and 8/7; two disks in a heptagon and in an octagon; three disks in a pentagon, a heptagon and an octagon; two and five octagons in a square (8/4/2, 8/4/5); and two pieces for 4/5/2, 5/6/2, 6/5/2 and 7/6/2. They are not peer reviewed, so the status is `proven_unrefereed` and the problems stay open to submissions. Each page says how it was checked: written proofs, with every computer step in exact arithmetic and checked by two independently written checkers (0/7/2, 0/8/2 and 5/6/2 have written proofs only). The build keeps the value already held and checks that it agrees with the proven value to its printed precision, on either side: a held value from a packing may lie slightly above the optimum (7/4/1's packing is 1.7e-9 above it). Six of the problems (7/8/1, 8/7/1, 0/7/2, 0/8/2, 0/7/3, 0/8/3) had no record; their entries are marked `"new": true` and become records with the proven value, printed to 12 decimals, and no coordinates. The proof source is applied after the entries derived here, so that it can set the status of 5/6/2, whose record is PolyPack's own packing.
+
 ## Status of an entry
 
 The project's rule: a claim of proof that is generally accepted is recorded as proven. In this file that means the source reports the result as proved and the proof is dated before the cut-off year, 2023. A more recent claim stays flagged until its acceptance is confirmed.
 
 - `proven`: the source says "Proved by ..." (before 2023) or "Trivial".
-- `proven_unrefereed`: the source says "Proved by ..." in 2023 or later. Whether the proof is peer reviewed was not checked, so these are flagged for caution. [This cut-off year is a rule of this project, not a statement by the sources.] The current build has sixteen: squares in a circle for n = 3 to 7 (claims dated 2026), two pentagons in a triangle (May 2026) and ten of squares in a triangle (Hosono, below).
+- `proven_unrefereed`: the source says "Proved by ..." in 2023 or later. Whether the proof is peer reviewed was not checked, so these are flagged for caution. [This cut-off year is a rule of this project, not a statement by the sources.] The current build has 38: squares in a circle for n = 3 to 7 (claims dated 2026), two pentagons in a triangle (May 2026), ten of squares in a triangle (Hosono, below) and 22 proved on PolyPack's own proof pages (below).
 - `best_known`: the source says "Found by ..." or gives no attribution.
 - `trivial_tiling`: a zero-waste tiling exists [CALC]: one piece in a container of its own shape, k² squares in a square, k² triangles in a triangle.
 
