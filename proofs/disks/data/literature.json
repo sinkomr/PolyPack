@@ -1,0 +1,9 @@
+{
+  "_source": "Eckard Specht, Packomania: packings of equal circles in a regular pentagon (https://packomania.com/cpt/cpt.html), heptagon (https://packomania.com/chp/chp.html) and octagon (https://packomania.com/coc/coc.html), read 2026-12-05. 'radius' is the circle radius when the container's circumradius is 1; a container of unit-diameter disks then has side sin(pi/M) / radius. None of these radii is marked proven (bold) on the pages.",
+  "0/5/2": { "radius": "0.437152698242" },
+  "0/5/3": { "radius": "0.389795792433" },
+  "0/7/2": { "radius": "0.468245218314" },
+  "0/7/3": { "radius": "0.428969548413" },
+  "0/8/2": { "radius": "0.480216935052" },
+  "0/8/3": { "radius": "0.435387434219" }
+}

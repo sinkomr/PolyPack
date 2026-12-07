@@ -1,0 +1,1052 @@
+N,M,P,theorem,value,value_decimal,lower_bound,lower_bound_basis,records_status,records_display,site_best,site_id,site_rel,scan
+0,3,1,Theorem 4,tan(pi/3),1.732050807568877,Lemma 5,proved here,proven,1.732+,,,,
+0,3,3,Theorem 6(b),1 + sqrt3,2.732050807568877,[Ol61],"proved here; cites Oler's inequality [FG69, read]",proven,2.732+,,,,
+0,3,6,Theorem 6(b),2 + sqrt3,3.732050807568877,[Ol61],"proved here; cites Oler's inequality [FG69, read]",proven,3.732+,,,,
+0,3,10,Theorem 6(b),3 + sqrt3,4.732050807568878,[Ol61],"proved here; cites Oler's inequality [FG69, read]",proven,4.732+,,,,
+0,3,15,Theorem 6(b),4 + sqrt3,5.732050807568878,[Ol61],"proved here; cites Oler's inequality [FG69, read]",proven,5.732+,,,,
+0,3,21,Theorem 6(b),5 + sqrt3,6.732050807568878,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,6.732050807569383,22355,7.51e-14,candidate
+0,3,28,Theorem 6(b),6 + sqrt3,7.732050807568878,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,7.732050807569483,33362,7.84e-14,candidate
+0,3,36,Theorem 6(b),7 + sqrt3,8.732050807568877,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,8.732050807583796,39930,1.71e-12,candidate
+0,3,45,Theorem 6(b),8 + sqrt3,9.732050807568877,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,9.732050807569681,47493,8.26e-14,candidate
+0,3,55,Theorem 6(b),9 + sqrt3,10.732050807568877,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,10.732050807569797,49839,8.57e-14,candidate
+0,3,66,Theorem 6(b),10 + sqrt3,11.732050807568877,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,11.73205080756989,52690,8.63e-14,candidate
+0,3,78,Theorem 6(b),11 + sqrt3,12.732050807568877,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,12.73205080756999,56031,8.74e-14,candidate
+0,3,91,Theorem 6(b),12 + sqrt3,13.732050807568877,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,13.7320508075701,59658,8.91e-14,candidate
+0,3,105,Theorem 6(b),13 + sqrt3,14.732050807568877,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,14.73205080757148,2011,1.77e-13,candidate
+0,3,120,Theorem 6(b),14 + sqrt3,15.732050807568877,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,15.732050807571676,7422,1.78e-13,candidate
+0,3,136,Theorem 6(b),15 + sqrt3,16.732050807568879,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,16.732050807571877,13078,1.79e-13,candidate
+0,3,153,Theorem 6(b),16 + sqrt3,17.732050807568879,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,17.732050807572076,18386,1.80e-13,candidate
+0,3,171,Theorem 6(b),17 + sqrt3,18.732050807568879,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,18.73205080757228,24105,1.82e-13,candidate
+0,3,190,Theorem 6(b),18 + sqrt3,19.732050807568879,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,19.73205080757248,30189,1.83e-13,candidate
+0,3,210,Theorem 6(b),19 + sqrt3,20.732050807568879,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,20.732050807572676,4337,1.83e-13,candidate
+0,3,231,Theorem 6(b),20 + sqrt3,21.732050807568879,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,21.73205080757288,56896,1.84e-13,candidate
+0,3,253,Theorem 6(b),21 + sqrt3,22.732050807568879,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,22.73205080757308,104557,1.85e-13,candidate
+0,3,276,Theorem 6(b),22 + sqrt3,23.732050807568879,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,23.73205080757328,118277,1.86e-13,candidate
+0,3,300,Theorem 6(b),23 + sqrt3,24.732050807568879,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,24.732050807573483,133921,1.86e-13,candidate
+0,3,325,Theorem 6(b),24 + sqrt3,25.732050807568879,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,25.73205080757368,9659,1.87e-13,candidate
+0,3,351,Theorem 6(b),25 + sqrt3,26.732050807568879,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,26.73205080757388,17953,1.87e-13,candidate
+0,3,378,Theorem 6(b),26 + sqrt3,27.732050807568879,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,27.73205080757408,26484,1.88e-13,candidate
+0,3,406,Theorem 6(b),27 + sqrt3,28.732050807568879,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,28.73205080757428,34584,1.88e-13,candidate
+0,3,435,Theorem 6(b),28 + sqrt3,29.732050807568879,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,29.73205080757448,38721,1.88e-13,candidate
+0,3,465,Theorem 6(b),29 + sqrt3,30.732050807568879,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,30.73205080757468,42052,1.89e-13,candidate
+0,3,496,Theorem 6(b),30 + sqrt3,31.732050807568879,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,31.732050807574883,44727,1.89e-13,candidate
+0,4,1,Theorem 4,tan(pi/4),1.000000000000000,Lemma 5,proved here,proven,1,,,,
+0,5,1,Theorem 4,tan(pi/5),0.726542528005361,Lemma 5,proved here,proven,0.7265+,,,,
+0,6,1,Theorem 4,tan(pi/6),0.577350269189626,Lemma 5,proved here,proven,0.577+,,,,
+0,6,7,Theorem 6(c),1 + 1/sqrt3,1.577350269189626,[Ol61],"proved here; cites Oler's inequality [FG69, read]",proven,1.577+,,,,
+0,6,19,Theorem 6(c),2 + 1/sqrt3,2.577350269189626,[Ol61],"proved here; cites Oler's inequality [FG69, read]",proven,2.577+,,,,
+0,6,37,Theorem 6(c),3 + 1/sqrt3,3.577350269189626,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,3.5773502691899313,40545,8.54e-14,candidate
+0,6,61,Theorem 6(c),4 + 1/sqrt3,4.577350269189626,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,4.577350269190029,51346,8.82e-14,candidate
+0,6,91,Theorem 6(c),5 + 1/sqrt3,5.577350269189626,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,5.577350269190134,59737,9.12e-14,candidate
+0,6,127,Theorem 6(c),6 + 1/sqrt3,6.577350269189626,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,6.577350269190828,10058,1.83e-13,candidate
+0,6,169,Theorem 6(c),7 + 1/sqrt3,7.577350269189626,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,7.577350269191027,23528,1.85e-13,candidate
+0,6,217,Theorem 6(c),8 + 1/sqrt3,8.577350269189626,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,8.577350269191228,6853,1.87e-13,candidate
+0,6,271,Theorem 6(c),9 + 1/sqrt3,9.577350269189626,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,9.57735026919143,115384,1.88e-13,candidate
+0,6,331,Theorem 6(c),10 + 1/sqrt3,10.577350269189626,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,10.577350269191628,11767,1.89e-13,candidate
+0,6,397,Theorem 6(c),11 + 1/sqrt3,11.577350269189626,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,11.577350269191829,32298,1.90e-13,candidate
+0,6,469,Theorem 6(c),12 + 1/sqrt3,12.577350269189626,[Ol61],"proved here; cites Oler's inequality [FG69, read]",no record,,12.57735026919203,42455,1.91e-13,candidate
+0,7,1,Theorem 4,tan(pi/7),0.481574618807529,Lemma 5,proved here,no record,,0.4815746188075286,320,-7.26e-17,candidate
+0,8,1,Theorem 4,tan(pi/8),0.414213562373095,Lemma 5,proved here,no record,,0.41421356237309503,321,-3.46e-17,candidate
+0,9,1,Theorem 4,tan(pi/9),0.363970234266202,Lemma 5,proved here,no record,,0.36397023426620234,322,-5.44e-17,candidate
+0,10,1,Theorem 4,tan(pi/10),0.324919696232906,Lemma 5,proved here,no record,,0.3249196962329063,323,-1.25e-16,candidate
+0,11,1,Theorem 4,tan(pi/11),0.293626492938367,Lemma 5,proved here,no record,,0.29362649293836673,324,6.93e-17,candidate
+0,12,1,Theorem 4,tan(pi/12),0.267949192431123,Lemma 5,proved here,no record,,0.2679491924311227,325,-3.98e-17,candidate
+0,13,1,Theorem 4,tan(pi/13),0.246477863031978,Lemma 5,proved here,no record,,0.2464778630319775,102569,-6.44e-17,candidate
+0,14,1,Theorem 4,tan(pi/14),0.228243474390150,Lemma 5,proved here,no record,,0.22824347439015,102577,2.60e-16,candidate
+0,15,1,Theorem 4,tan(pi/15),0.212556561670022,Lemma 5,proved here,no record,,0.2125565616700221,102585,-1.27e-16,candidate
+0,16,1,Theorem 4,tan(pi/16),0.198912367379658,Lemma 5,proved here,no record,,0.19891236737965806,102589,2.75e-16,candidate
+0,17,1,Theorem 4,tan(pi/17),0.186932397107977,Lemma 5,proved here,no record,,0.18693239710797718,102592,1.98e-16,candidate
+0,18,1,Theorem 4,tan(pi/18),0.176326980708465,Lemma 5,proved here,no record,,0.176326980708465,102595,1.68e-16,candidate
+0,19,1,Theorem 4,tan(pi/19),0.166870486213236,Lemma 5,proved here,no record,,0.16687048621323644,102597,9.58e-17,candidate
+0,20,1,Theorem 4,tan(pi/20),0.158384440324536,Lemma 5,proved here,no record,,0.1583844403245363,102599,5.12e-17,candidate
+0,21,1,Theorem 4,tan(pi/21),0.150725748250734,Lemma 5,proved here,no record,,0.15072574825073445,596032,1.77e-16,candidate
+0,22,1,Theorem 4,tan(pi/22),0.143778293994973,Lemma 5,proved here,no record,,0.14377829399497333,393397,7.47e-17,candidate
+0,23,1,Theorem 4,tan(pi/23),0.137446836347119,Lemma 5,proved here,no record,,0.1374468363471193,367843,1.38e-16,candidate
+0,24,1,Theorem 4,tan(pi/24),0.131652497587396,Lemma 5,proved here,no record,,0.13165249758739586,596049,6.01e-17,candidate
+0,25,1,Theorem 4,tan(pi/25),0.126329378446108,Lemma 5,proved here,no record,,0.1263293784461082,347011,1.85e-16,candidate
+0,26,1,Theorem 4,tan(pi/26),0.121421983222261,Lemma 5,proved here,no record,,0.12142198322226055,596039,1.96e-16,candidate
+0,27,1,Theorem 4,tan(pi/27),0.116883236758153,Lemma 5,proved here,no record,,0.11688323675815267,329110,2.56e-16,candidate
+0,28,1,Theorem 4,tan(pi/28),0.112672939900111,Lemma 5,proved here,no record,,0.11267293990011107,397081,1.69e-16,candidate
+0,29,1,Theorem 4,tan(pi/29),0.108756554003253,Lemma 5,proved here,no record,,0.10875655400325307,596069,3.17e-16,candidate
+0,30,1,Theorem 4,tan(pi/30),0.105104235265676,Lemma 5,proved here,no record,,0.10510423526567649,390547,2.14e-16,candidate
+0,31,1,Theorem 4,tan(pi/31),0.101690060803674,Lemma 5,proved here,no record,,0.10169006080367438,596088,2.54e-16,candidate
+0,32,1,Theorem 4,tan(pi/32),0.098491403357164,Lemma 5,proved here,no record,,0.09849140335716428,596070,2.28e-16,candidate
+0,33,1,Theorem 4,tan(pi/33),0.095488422273612,Lemma 5,proved here,no record,,0.0954884222736116,596076,2.69e-16,candidate
+0,34,1,Theorem 4,tan(pi/34),0.092663646242030,Lemma 5,proved here,no record,,0.09266364624202979,351950,6.76e-17,candidate
+0,35,1,Theorem 4,tan(pi/35),0.090001629001744,Lemma 5,proved here,no record,,0.0900016290017441,455991,1.61e-16,candidate
+0,36,1,Theorem 4,tan(pi/36),0.087488663525924,Lemma 5,proved here,no record,,0.08748866352592402,387273,1.79e-16,candidate
+0,37,1,Theorem 4,tan(pi/37),0.085112543388240,Lemma 5,proved here,no record,,0.08511254338824005,596092,1.64e-16,candidate
+0,38,1,Theorem 4,tan(pi/38),0.082862362450767,Lemma 5,proved here,no record,,0.08286236245076678,353594,4.60e-17,candidate
+0,39,1,Theorem 4,tan(pi/39),0.080728345867208,Lemma 5,proved here,no record,,0.08072834586720817,596123,1.74e-16,candidate
+0,40,1,Theorem 4,tan(pi/40),0.078701706824618,Lemma 5,proved here,no record,,0.07870170682461845,358882,6.44e-17,candidate
+0,41,1,Theorem 4,tan(pi/41),0.076774524555565,Lemma 5,proved here,no record,,0.0767745245555655,355669,2.25e-16,candidate
+0,42,1,Theorem 4,tan(pi/42),0.074939640019087,Lemma 5,proved here,no record,,0.07493964001908698,596103,1.81e-16,candidate
+0,43,1,Theorem 4,tan(pi/43),0.073190566330381,Lemma 5,proved here,no record,,0.073190566330381,596112,1.55e-16,candidate
+0,44,1,Theorem 4,tan(pi/44),0.071521411558797,Lemma 5,proved here,no record,,0.07152141155879706,342484,2.02e-16,candidate
+0,45,1,Theorem 4,tan(pi/45),0.069926811943510,Lemma 5,proved here,no record,,0.06992681194351043,596335,2.04e-16,candidate
+0,46,1,Theorem 4,tan(pi/46),0.068401873920579,Lemma 5,proved here,no record,,0.06840187392057949,446695,7.95e-17,candidate
+0,47,1,Theorem 4,tan(pi/47),0.066942123632417,Lemma 5,proved here,no record,,0.06694212363241664,596367,1.72e-16,candidate
+0,48,1,Theorem 4,tan(pi/48),0.065543462815238,Lemma 5,proved here,no record,,0.06554346281523823,596341,9.53e-17,candidate
+0,49,1,Theorem 4,tan(pi/49),0.064202130142748,Lemma 5,proved here,no record,,0.06420213014274807,596353,1.58e-16,candidate
+0,50,1,Theorem 4,tan(pi/50),0.062914667253650,Lemma 5,proved here,no record,,0.06291466725364978,596345,2.87e-16,candidate
+0,51,1,Theorem 4,tan(pi/51),0.061677888813215,Lemma 5,proved here,no record,,0.06167788881321466,596356,1.66e-16,candidate
+0,52,1,Theorem 4,tan(pi/52),0.060488856060262,Lemma 5,proved here,no record,,0.06048885606026157,596364,2.00e-16,candidate
+0,53,1,Theorem 4,tan(pi/53),0.059344853374647,Lemma 5,proved here,no record,,0.0593448533746472,340304,2.52e-16,candidate
+0,54,1,Theorem 4,tan(pi/54),0.058243367469983,Lemma 5,proved here,no record,,0.05824336746998342,423801,1.93e-16,candidate
+0,55,1,Theorem 4,tan(pi/55),0.057182068874391,Lemma 5,proved here,no record,,0.057182068874390674,596389,1.20e-16,candidate
+0,56,1,Theorem 4,tan(pi/56),0.056158795410749,Lemma 5,proved here,no record,,0.0561587954107495,596372,1.76e-16,candidate
+0,57,1,Theorem 4,tan(pi/57),0.055171537428800,Lemma 5,proved here,no record,,0.055171537428799766,596382,2.15e-16,candidate
+0,58,1,Theorem 4,tan(pi/58),0.054218424575914,Lemma 5,proved here,no record,,0.05421842457591446,596375,2.84e-16,candidate
+0,59,1,Theorem 4,tan(pi/59),0.053297713922540,Lemma 5,proved here,no record,,0.053297713922539784,387778,1.69e-16,candidate
+0,60,1,Theorem 4,tan(pi/60),0.052407779283041,Lemma 5,proved here,no record,,0.05240777928304122,426577,2.48e-16,candidate
+0,61,1,Theorem 4,tan(pi/61),0.051547101593757,Lemma 5,proved here,no record,,0.051547101593757375,373969,1.62e-16,candidate
+0,62,1,Theorem 4,tan(pi/62),0.050714260228041,Lemma 5,proved here,no record,,0.05071426022804078,364749,2.64e-16,candidate
+0,63,1,Theorem 4,tan(pi/63),0.049907925143451,Lemma 5,proved here,no record,,0.04990792514345061,387414,2.84e-16,candidate
+0,64,1,Theorem 4,tan(pi/64),0.049126849769467,Lemma 5,proved here,no record,,0.04912684976946727,596405,2.81e-16,candidate
+0,65,1,Theorem 4,tan(pi/65),0.048369864555459,Lemma 5,proved here,no record,,0.04836986455545894,393390,2.45e-16,candidate
+0,66,1,Theorem 4,tan(pi/66),0.047635871108430,Lemma 5,proved here,no record,,0.04763587110843011,596414,2.06e-16,candidate
+0,67,1,Theorem 4,tan(pi/67),0.046923836858554,Lemma 5,proved here,no record,,0.0469238368585544,596419,2.20e-16,candidate
+0,68,1,Theorem 4,tan(pi/68),0.046232790197837,Lemma 5,proved here,no record,,0.04623279019783732,386477,1.32e-16,candidate
+0,69,1,Theorem 4,tan(pi/69),0.045561816043633,Lemma 5,proved here,no record,,0.04556181604363257,355330,1.01e-16,candidate
+0,70,1,Theorem 4,tan(pi/70),0.044910051784288,Lemma 5,proved here,no record,,0.04491005178428782,355780,1.10e-16,candidate
+0,71,1,Theorem 4,tan(pi/71),0.044276683569040,Lemma 5,proved here,no record,,0.04427668356903976,596435,1.63e-16,candidate
+0,72,1,Theorem 4,tan(pi/72),0.043660942908512,Lemma 5,proved here,no record,,0.043660942908512065,353797,7.90e-17,candidate
+0,73,1,Theorem 4,tan(pi/73),0.043062103555879,Lemma 5,proved here,no record,,0.043062103555879076,365255,1.19e-16,candidate
+0,74,1,Theorem 4,tan(pi/74),0.042479478642012,Lemma 5,proved here,no record,,0.04247947864201228,396187,1.70e-16,candidate
+0,75,1,Theorem 4,tan(pi/75),0.041912418040789,Lemma 5,proved here,no record,,0.04191241804078908,596446,1.03e-16,candidate
+0,76,1,Theorem 4,tan(pi/76),0.041360305943264,Lemma 5,proved here,no record,,0.04136030594326391,596437,6.97e-17,candidate
+0,77,1,Theorem 4,tan(pi/77),0.040822558621626,Lemma 5,proved here,no record,,0.040822558621626294,331845,2.45e-17,candidate
+0,78,1,Theorem 4,tan(pi/78),0.040298622365837,Lemma 5,proved here,no record,,0.04029862236583707,596452,1.56e-16,candidate
+0,79,1,Theorem 4,tan(pi/79),0.039787971577575,Lemma 5,proved here,no record,,0.0397879715775749,596457,1.74e-16,candidate
+0,80,1,Theorem 4,tan(pi/80),0.039290107007670,Lemma 5,proved here,no record,,0.03929010700766965,369705,1.83e-16,candidate
+0,81,1,Theorem 4,tan(pi/81),0.038804554124571,Lemma 5,proved here,no record,,0.03880455412457057,357779,9.45e-17,candidate
+0,82,1,Theorem 4,tan(pi/82),0.038330861602618,Lemma 5,proved here,no record,,0.03833086160261814,459598,2.13e-16,candidate
+0,83,1,Theorem 4,tan(pi/83),0.037868599919975,Lemma 5,proved here,no record,,0.03786859991997525,461829,2.74e-16,candidate
+0,84,1,Theorem 4,tan(pi/84),0.037417360057044,Lemma 5,proved here,no record,,0.03741736005704429,596462,2.73e-16,candidate
+0,85,1,Theorem 4,tan(pi/85),0.036976752287063,Lemma 5,proved here,no record,,0.036976752287063305,596479,1.99e-16,candidate
+0,86,1,Theorem 4,tan(pi/86),0.036546405051351,Lemma 5,proved here,no record,,0.03654640505135074,596477,1.24e-16,candidate
+0,87,1,Theorem 4,tan(pi/87),0.036125963912363,Lemma 5,proved here,no record,,0.03612596391236326,466404,1.34e-16,candidate
+0,88,1,Theorem 4,tan(pi/88),0.035715090578355,Lemma 5,proved here,no record,,0.03571509057835521,432879,2.08e-16,candidate
+0,89,1,Theorem 4,tan(pi/89),0.035313461993989,Lemma 5,proved here,no record,,0.03531346199398873,450854,1.61e-16,candidate
+0,90,1,Theorem 4,tan(pi/90),0.034920769491748,Lemma 5,proved here,no record,,0.03492076949174774,338615,1.89e-16,candidate
+0,91,1,Theorem 4,tan(pi/91),0.034536717999463,Lemma 5,proved here,no record,,0.034536717999463125,336527,8.93e-17,candidate
+0,92,1,Theorem 4,tan(pi/92),0.034161025299666,Lemma 5,proved here,no record,,0.03416102529966617,596491,2.24e-16,candidate
+0,93,1,Theorem 4,tan(pi/93),0.033793421336857,Lemma 5,proved here,no record,,0.033793421336856706,596501,2.56e-16,candidate
+0,94,1,Theorem 4,tan(pi/94),0.033433647569107,Lemma 5,proved here,no record,,0.03343364756910705,463339,1.46e-16,candidate
+0,95,1,Theorem 4,tan(pi/95),0.033081456360725,Lemma 5,proved here,no record,,0.033081456360724924,330900,2.51e-16,candidate
+0,96,1,Theorem 4,tan(pi/96),0.032736610412973,Lemma 5,proved here,no record,,0.03273661041297259,596506,1.99e-16,candidate
+0,97,1,Theorem 4,tan(pi/97),0.032398882230088,Lemma 5,proved here,no record,,0.032398882230088084,596535,2.17e-16,candidate
+0,98,1,Theorem 4,tan(pi/98),0.032068053618080,Lemma 5,proved here,no record,,0.03206805361807962,596517,1.56e-16,candidate
+0,99,1,Theorem 4,tan(pi/99),0.031743915213970,Lemma 5,proved here,no record,,0.03174391521396966,596530,2.57e-16,candidate
+0,100,1,Theorem 4,tan(pi/100),0.031426266043351,Lemma 5,proved here,no record,,0.03142626604335116,596514,3.02e-16,candidate
+3,3,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,trivial_tiling,1,,,,
+3,3,4,Theorem 5,2,2.000000000000000,area,proved here,trivial_tiling,2,,,,
+3,3,9,Theorem 5,3,3.000000000000000,area,proved here,trivial_tiling,3,,,,
+3,3,16,Theorem 5,4,4.000000000000000,area,proved here,trivial_tiling,4,,,,
+3,3,25,Theorem 5,5,5.000000000000000,area,proved here,trivial_tiling,5,,,,
+3,3,36,Theorem 5,6,6.000000000000000,area,proved here,trivial_tiling,6,,,,
+3,3,49,Theorem 5,7,7.000000000000000,area,proved here,trivial_tiling,7,,,,
+3,3,64,Theorem 5,8,8.000000000000000,area,proved here,trivial_tiling,8,,,,
+3,3,81,Theorem 5,9,9.000000000000000,area,proved here,trivial_tiling,9,,,,
+3,3,100,Theorem 5,10,10.000000000000000,area,proved here,trivial_tiling,10,,,,
+3,3,121,Theorem 5,11,11.000000000000000,area,proved here,trivial_tiling,11,,,,
+3,3,144,Theorem 5,12,12.000000000000000,area,proved here,trivial_tiling,12,,,,
+3,3,169,Theorem 5,13,13.000000000000000,area,proved here,trivial_tiling,13,,,,
+3,3,196,Theorem 5,14,14.000000000000000,area,proved here,trivial_tiling,14,,,,
+3,3,225,Theorem 5,15,15.000000000000000,area,proved here,trivial_tiling,15,,,,
+3,3,256,Theorem 5,16,16.000000000000000,area,proved here,trivial_tiling,16,,,,
+3,3,289,Theorem 5,17,17.000000000000000,area,proved here,trivial_tiling,17,,,,
+3,3,324,Theorem 5,18,18.000000000000000,area,proved here,trivial_tiling,18,,,,
+3,3,361,Theorem 5,19,19.000000000000000,area,proved here,trivial_tiling,19,,,,
+3,3,400,Theorem 5,20,20.000000000000000,area,proved here,trivial_tiling,20,,,,
+3,3,441,Theorem 5,21,21.000000000000000,area,proved here,trivial_tiling,21,,,,
+3,3,484,Theorem 5,22,22.000000000000000,area,proved here,trivial_tiling,22,,,,
+3,6,6,Theorem 5,1,1.000000000000000,area,proved here,proven,1,,,,
+3,6,24,Theorem 5,2,2.000000000000000,area,proved here,proven,2,,,,
+3,6,54,Theorem 5,3,3.000000000000000,area,proved here,no record,,3.000000000000838,51031,2.79e-13,candidate
+3,6,96,Theorem 5,4,4.000000000000000,area,proved here,no record,,4.000000000001152,63304,2.88e-13,candidate
+3,6,150,Theorem 5,5,5.000000000000000,area,proved here,no record,,5.000000000001466,18749,2.93e-13,candidate
+3,6,216,Theorem 5,6,6.000000000000000,area,proved here,no record,,6.000000000001782,11055,2.97e-13,candidate
+3,6,294,Theorem 5,7,7.000000000000000,area,proved here,no record,,7.000000000002096,80869,2.99e-13,candidate
+3,6,384,Theorem 5,8,8.000000000000000,area,proved here,no record,,8.00000000000241,30473,3.01e-13,candidate
+3,6,486,Theorem 5,9,9.000000000000000,area,proved here,no record,,9.000000000002725,45083,3.03e-13,candidate
+4,4,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,trivial_tiling,1,,,,
+4,4,4,Theorem 5,2,2.000000000000000,area,proved here,trivial_tiling,2,,,,
+4,4,9,Theorem 5,3,3.000000000000000,area,proved here,trivial_tiling,3,,,,
+4,4,16,Theorem 5,4,4.000000000000000,area,proved here,trivial_tiling,4,,,,
+4,4,25,Theorem 5,5,5.000000000000000,area,proved here,trivial_tiling,5,,,,
+4,4,36,Theorem 5,6,6.000000000000000,area,proved here,trivial_tiling,6,,,,
+4,4,49,Theorem 5,7,7.000000000000000,area,proved here,trivial_tiling,7,,,,
+4,4,64,Theorem 5,8,8.000000000000000,area,proved here,trivial_tiling,8,,,,
+4,4,81,Theorem 5,9,9.000000000000000,area,proved here,trivial_tiling,9,,,,
+4,4,100,Theorem 5,10,10.000000000000000,area,proved here,trivial_tiling,10,,,,
+4,4,121,Theorem 5,11,11.000000000000000,area,proved here,trivial_tiling,11,,,,
+4,4,144,Theorem 5,12,12.000000000000000,area,proved here,trivial_tiling,12,,,,
+4,4,169,Theorem 5,13,13.000000000000000,area,proved here,trivial_tiling,13,,,,
+4,4,196,Theorem 5,14,14.000000000000000,area,proved here,trivial_tiling,14,,,,
+4,4,225,Theorem 5,15,15.000000000000000,area,proved here,trivial_tiling,15,,,,
+4,4,256,Theorem 5,16,16.000000000000000,area,proved here,trivial_tiling,16,,,,
+4,4,289,Theorem 5,17,17.000000000000000,area,proved here,trivial_tiling,17,,,,
+4,4,324,Theorem 5,18,18.000000000000000,area,proved here,trivial_tiling,18,,,,
+4,4,361,Theorem 5,19,19.000000000000000,area,proved here,no record,,19.00000000000374,20596,1.97e-13,candidate
+4,4,400,Theorem 5,20,20.000000000000000,area,proved here,no record,,20.00000000000395,32330,1.98e-13,candidate
+4,4,441,Theorem 5,21,21.000000000000000,area,proved here,no record,,21.00000000000416,39096,1.98e-13,candidate
+4,4,484,Theorem 5,22,22.000000000000000,area,proved here,no record,,22.000000000004366,43514,1.98e-13,candidate
+5,5,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,trivial_tiling,1,,,,
+6,3,1,Theorem 4,cot(pi/6) tan(pi/3),3.000000000000000,Lemma 5,proved here,proven,3,,,,
+6,3,4,Theorem 6(d),cot(pi/6) (2 sqrt3),6.000000000000000,Lemma 4(f),proved here,proven,6,,,,
+6,6,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,trivial_tiling,1,,,,
+6,6,3,Theorem 6(d),cot(pi/6) (2/sqrt3),2.000000000000000,Lemma 4(e),proved here,proven,2,,,,
+7,7,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,trivial_tiling,1.000000,,,,
+8,4,1,Theorem 4,cot(pi/8) tan(pi/4),2.414213562373095,Lemma 5,proved here,proven,2.41421+,,,,
+8,4,2,Theorem 1,2 + 3 sqrt2/2,4.121320343559643,Lemma 4(a),proved here,best_known,4.12132+,4.121320343559797,459,3.76e-14,candidate
+8,4,4,Theorem 6(a),cot(pi/8) (2),4.828427124746190,Lemma 4(c),proved here,proven,4.82842+,,,,
+8,4,5,Theorem 2,3 + 2 sqrt2,5.828427124746190,Lemma 4(b),proved here,best_known,5.82842+,5.828427124746496,1414,5.25e-14,candidate
+8,4,9,Theorem 6(a),cot(pi/8) (3),7.242640687119285,Lemma 4(i),proved here,proven,7.24264+,,,,
+8,4,16,Theorem 6(a),cot(pi/8) (4),9.656854249492380,[We83],"cited, not read",proven,9.65685+,,,,
+8,8,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,trivial_tiling,1,,,,
+9,3,1,Theorem 4,cot(pi/9) tan(pi/3),4.758770483143634,Lemma 5,proved here,no record,,4.758770483143633,384,-1.50e-16,candidate
+9,3,4,Theorem 6(d),cot(pi/9) (2 sqrt3),9.517540966287267,Lemma 4(f),proved here,no record,,9.51754097337709,713,7.45e-10,candidate
+9,9,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,trivial_tiling,1,,,,
+10,5,1,Theorem 4,cot(pi/10) tan(pi/5),2.236067977499790,Lemma 5,proved here,no record,,2.2360679774997894,358,-1.50e-16,candidate
+10,10,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,trivial_tiling,1,,,,
+11,11,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,trivial_tiling,1,,,,
+12,3,1,Theorem 4,cot(pi/12) tan(pi/3),6.464101615137754,Lemma 5,proved here,no record,,6.464101615137753,412,-3.06e-16,candidate
+12,3,2,Theorem 6(d),cot(pi/12) (1 + sqrt3),10.196152422706632,Lemma 4(d),proved here,no record,,10.196152422706842,500,2.06e-14,candidate
+12,3,3,Theorem 6(b),cot(pi/12) (1 + sqrt3),10.196152422706632,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,10.1961524227069,602,2.63e-14,candidate
+12,3,4,Theorem 6(d),cot(pi/12) (2 sqrt3),12.928203230275509,Lemma 4(f),proved here,no record,,12.928203230275875,20,2.83e-14,candidate
+12,3,5,Theorem 6(d),cot(pi/12) (2 + sqrt3),13.928203230275509,Lemma 4(g),proved here,no record,,13.928203230276008,1230,3.58e-14,candidate
+12,3,6,Theorem 6(b),cot(pi/12) (2 + sqrt3),13.928203230275509,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,13.928203230276008,2387,3.58e-14,candidate
+12,3,9,Theorem 6(d),cot(pi/12) (3 + sqrt3),17.660254037844386,[Me93],"cited, not read",no record,,17.660254037845025,6429,3.62e-14,candidate
+12,3,10,Theorem 6(b),cot(pi/12) (3 + sqrt3),17.660254037844386,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,17.660254037845018,7888,3.58e-14,candidate
+12,3,15,Theorem 6(b),cot(pi/12) (4 + sqrt3),21.392304845413264,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,21.392304845414106,14646,3.94e-14,candidate
+12,3,21,Theorem 6(b),cot(pi/12) (5 + sqrt3),25.124355652982143,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,25.124355652983198,22635,4.21e-14,candidate
+12,3,28,Theorem 6(b),cot(pi/12) (6 + sqrt3),28.856406460551018,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,28.856406460552293,31737,4.42e-14,candidate
+12,3,36,Theorem 6(b),cot(pi/12) (7 + sqrt3),32.588457268119896,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,32.58845726812135,38191,4.47e-14,candidate
+12,3,45,Theorem 6(b),cot(pi/12) (8 + sqrt3),36.320508075688771,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,36.320508075690434,51785,4.57e-14,candidate
+12,3,55,Theorem 6(b),cot(pi/12) (9 + sqrt3),40.052558883257653,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,40.05255888325951,234,4.64e-14,candidate
+12,3,66,Theorem 6(b),cot(pi/12) (10 + sqrt3),43.784609690826528,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,43.78460969083501,57756,1.94e-13,candidate
+12,3,78,Theorem 6(b),cot(pi/12) (11 + sqrt3),47.516660498395403,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,47.51666049840474,61401,1.96e-13,candidate
+12,3,91,Theorem 6(b),cot(pi/12) (12 + sqrt3),51.248711305964285,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,51.24871130597446,65207,1.99e-13,candidate
+12,3,105,Theorem 6(b),cot(pi/12) (13 + sqrt3),54.980762113533160,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,54.98076211354419,1881,2.01e-13,candidate
+12,3,120,Theorem 6(b),cot(pi/12) (14 + sqrt3),58.712812921102035,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,58.71281292111392,6893,2.02e-13,candidate
+12,3,136,Theorem 6(b),cot(pi/12) (15 + sqrt3),62.444863728670917,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,62.444863728683636,53062,2.04e-13,candidate
+12,3,153,Theorem 6(b),cot(pi/12) (16 + sqrt3),66.176914536239792,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,66.17691453625335,60439,2.05e-13,candidate
+12,3,171,Theorem 6(b),cot(pi/12) (17 + sqrt3),69.908965343808674,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,69.90896534382308,67744,2.06e-13,candidate
+12,3,190,Theorem 6(b),cot(pi/12) (18 + sqrt3),73.641016151377542,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,73.64101615139283,73327,2.08e-13,candidate
+12,3,210,Theorem 6(b),cot(pi/12) (19 + sqrt3),77.373066958946424,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,77.37306695896254,3956,2.08e-13,candidate
+12,3,231,Theorem 6(b),cot(pi/12) (20 + sqrt3),81.105117766515306,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,81.10511776653227,10766,2.09e-13,candidate
+12,3,253,Theorem 6(b),cot(pi/12) (21 + sqrt3),84.837168574084174,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,84.837168574102,16932,2.10e-13,candidate
+12,3,276,Theorem 6(b),cot(pi/12) (22 + sqrt3),88.569219381653056,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,88.56921938167173,23555,2.11e-13,candidate
+12,3,300,Theorem 6(b),cot(pi/12) (23 + sqrt3),92.301270189221938,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,92.30127018924144,30248,2.11e-13,candidate
+12,3,325,Theorem 6(b),cot(pi/12) (24 + sqrt3),96.033320996790806,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,96.03332099681117,9700,2.12e-13,candidate
+12,3,351,Theorem 6(b),cot(pi/12) (25 + sqrt3),99.765371804359688,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,99.76537180438089,18408,2.13e-13,candidate
+12,3,378,Theorem 6(b),cot(pi/12) (26 + sqrt3),103.497422611928570,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,103.49742261195063,27618,2.13e-13,candidate
+12,3,406,Theorem 6(b),cot(pi/12) (27 + sqrt3),107.229473419497438,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,107.22947341952036,35802,2.14e-13,candidate
+12,3,435,Theorem 6(b),cot(pi/12) (28 + sqrt3),110.961524227066320,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,110.96152422709007,39803,2.14e-13,candidate
+12,3,465,Theorem 6(b),cot(pi/12) (29 + sqrt3),114.693575034635202,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,114.69357503465979,43243,2.14e-13,candidate
+12,3,496,Theorem 6(b),cot(pi/12) (30 + sqrt3),118.425625842204070,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,118.42562584222954,45821,2.15e-13,candidate
+12,4,1,Theorem 4,cot(pi/12) tan(pi/4),3.732050807568877,Lemma 5,proved here,no record,,3.7320508075688776,414,9.21e-17,candidate
+12,4,4,Theorem 6(a),cot(pi/12) (2),7.464101615137754,Lemma 4(c),proved here,no record,,7.464101615137997,698,3.25e-14,candidate
+12,4,9,Theorem 6(a),cot(pi/12) (3),11.196152422706632,Lemma 4(i),proved here,no record,,11.19615242270707,6452,3.92e-14,candidate
+12,4,16,Theorem 6(a),cot(pi/12) (4),14.928203230275509,[We83],"cited, not read",no record,,14.928203230276146,16075,4.27e-14,candidate
+12,6,1,Theorem 4,cot(pi/12) tan(pi/6),2.154700538379251,Lemma 5,proved here,no record,,2.154700538379252,417,1.75e-16,candidate
+12,6,2,Theorem 6(d),cot(pi/12) (1/2 + 1/sqrt3),4.020725942163690,Lemma 4(d),proved here,no record,,4.020725942163798,507,2.69e-14,candidate
+12,6,3,Theorem 6(d),cot(pi/12) (2/sqrt3),4.309401076758503,Lemma 4(e),proved here,no record,,4.309401076758647,610,3.34e-14,candidate
+12,6,6,Theorem 6(d),cot(pi/12) (1 + 1/sqrt3),5.886751345948129,Lemma 4(h),proved here,no record,,5.886751345948362,2522,3.96e-14,candidate
+12,6,7,Theorem 6(c),cot(pi/12) (1 + 1/sqrt3),5.886751345948129,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,5.886751345948344,3905,3.66e-14,candidate
+12,6,18,conditional,cot(pi/12) (2 + 1/sqrt3),9.618802153517006,Friedman's 'Trivial' (no proof found),unproved literature claim,no record,,9.618802153517422,18889,4.32e-14,candidate
+12,6,19,Theorem 6(c),cot(pi/12) (2 + 1/sqrt3),9.618802153517006,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,9.618802153517427,20284,4.37e-14,candidate
+12,6,37,Theorem 6(c),cot(pi/12) (3 + 1/sqrt3),13.350852961085883,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,13.350852961086508,169,4.68e-14,candidate
+12,6,61,Theorem 6(c),cot(pi/12) (4 + 1/sqrt3),17.082903768654759,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,17.082903768655584,56319,4.82e-14,candidate
+12,6,91,Theorem 6(c),cot(pi/12) (5 + 1/sqrt3),20.814954576223638,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,20.814954576227883,65280,2.04e-13,candidate
+12,6,127,Theorem 6(c),cot(pi/12) (6 + 1/sqrt3),24.547005383792516,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,24.54700538379761,9344,2.08e-13,candidate
+12,6,169,Theorem 6(c),cot(pi/12) (7 + 1/sqrt3),28.279056191361391,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,28.279056191367335,67121,2.10e-13,candidate
+12,6,217,Theorem 6(c),cot(pi/12) (8 + 1/sqrt3),32.011106998930266,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,32.011106998937066,6210,2.12e-13,candidate
+12,6,271,Theorem 6(c),cot(pi/12) (9 + 1/sqrt3),35.743157806499148,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,35.74315780650679,22154,2.14e-13,candidate
+12,6,331,Theorem 6(c),cot(pi/12) (10 + 1/sqrt3),39.475208614068023,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,39.475208614076514,11882,2.15e-13,candidate
+12,6,397,Theorem 6(c),cot(pi/12) (11 + 1/sqrt3),43.207259421636898,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,43.20725942164624,33585,2.16e-13,candidate
+12,6,469,Theorem 6(c),cot(pi/12) (12 + 1/sqrt3),46.939310229205780,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,46.93931022921597,43669,2.17e-13,candidate
+12,12,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,trivial_tiling,1,,,,
+13,13,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,trivial_tiling,1,,,,
+14,7,1,Theorem 4,cot(pi/14) tan(pi/7),2.109916264174742,Lemma 5,proved here,no record,,2.109916264174742,46471,-8.36e-17,candidate
+14,14,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,trivial_tiling,1,,,,
+15,3,1,Theorem 4,cot(pi/15) tan(pi/3),8.148658380435013,Lemma 5,proved here,no record,,8.14865838043501,46433,-1.80e-16,candidate
+15,3,4,Theorem 6(d),cot(pi/15) (2 sqrt3),16.297316760870025,Lemma 4(f),proved here,no record,,16.297316760870206,217496,1.12e-14,candidate
+15,5,1,Theorem 4,cot(pi/15) tan(pi/5),3.418113853070614,Lemma 5,proved here,no record,,3.4181138530706145,46454,1.94e-16,candidate
+15,15,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,trivial_tiling,1,,,,
+16,4,1,Theorem 4,cot(pi/16) tan(pi/4),5.027339492125848,Lemma 5,proved here,no record,,5.027339492125846,46468,-3.59e-16,candidate
+16,4,2,Theorem 3,cot(pi/16) (1 + sqrt2/2),8.582205338334969,Lemma 4(a),proved here,no record,,8.582205338335111,46659,1.65e-14,candidate
+16,4,4,Theorem 6(a),cot(pi/16) (2),10.054678984251696,Lemma 4(c),proved here,no record,,10.0546789842519,47317,2.03e-14,candidate
+16,4,5,Theorem 3,cot(pi/16) (1 + sqrt2),12.137071184544091,Lemma 4(b),proved here,no record,,12.13707118454443,47626,2.80e-14,candidate
+16,4,9,Theorem 6(a),cot(pi/16) (3),15.082018476377545,Lemma 4(i),proved here,no record,,15.082018476377984,49203,2.91e-14,candidate
+16,4,16,Theorem 6(a),cot(pi/16) (4),20.109357968503392,[We83],"cited, not read",no record,,20.109357968504053,52393,3.29e-14,candidate
+16,8,1,Theorem 4,cot(pi/16) tan(pi/8),2.082392200292394,Lemma 5,proved here,no record,,2.0823922002923942,46507,1.33e-16,candidate
+16,16,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,trivial_tiling,1,,,,
+17,17,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,trivial_tiling,1,,,,
+18,3,1,Theorem 4,cot(pi/18) tan(pi/3),9.822948255619545,Lemma 5,proved here,no record,,9.822948255619542,46434,-3.98e-16,candidate
+18,3,4,Theorem 6(d),cot(pi/18) (2 sqrt3),19.645896511239091,Lemma 4(f),proved here,no record,,19.64589651123945,47089,1.82e-14,candidate
+18,6,1,Theorem 4,cot(pi/18) tan(pi/6),3.274316085206515,Lemma 5,proved here,no record,,3.274316085206515,46460,-8.14e-17,candidate
+18,6,3,Theorem 6(d),cot(pi/18) (2/sqrt3),6.548632170413031,Lemma 4(e),proved here,no record,,6.548632170413152,46867,1.85e-14,candidate
+18,9,1,Theorem 4,cot(pi/18) tan(pi/9),2.064177772475912,Lemma 5,proved here,no record,,2.0641777724759125,46479,1.73e-16,candidate
+18,18,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,trivial_tiling,1,,,,
+19,19,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,trivial_tiling,1,,,,
+20,4,1,Theorem 4,cot(pi/20) tan(pi/4),6.313751514675043,Lemma 5,proved here,no record,,6.313751514675043,46461,-2.84e-17,candidate
+20,4,4,Theorem 6(a),cot(pi/20) (2),12.627503029350086,Lemma 4(c),proved here,no record,,12.627503029350303,47313,1.71e-14,candidate
+20,4,9,Theorem 6(a),cot(pi/20) (3),18.941254544025128,Lemma 4(i),proved here,no record,,18.941254544025572,49128,2.34e-14,candidate
+20,4,16,Theorem 6(a),cot(pi/20) (4),25.255006058700172,[We83],"cited, not read",no record,,25.2550060587008,52263,2.49e-14,candidate
+20,5,1,Theorem 4,cot(pi/20) tan(pi/5),4.587208986669682,Lemma 5,proved here,no record,,4.587208986669682,46467,3.06e-17,candidate
+20,10,1,Theorem 4,cot(pi/20) tan(pi/10),2.051462224238267,Lemma 5,proved here,no record,,2.0514622242382674,46520,9.49e-17,candidate
+20,20,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,trivial_tiling,1,,,,
+21,3,1,Theorem 4,cot(pi/21) tan(pi/3),11.491406263829496,Lemma 5,proved here,no record,,11.491406263829493,604954,-2.67e-16,candidate
+21,3,4,Theorem 6(d),cot(pi/21) (2 sqrt3),22.982812527658993,Lemma 4(f),proved here,no record,,22.982812527659036,329527,1.90e-15,candidate
+21,7,1,Theorem 4,cot(pi/21) tan(pi/7),3.195038833089237,Lemma 5,proved here,no record,,3.1950388330892365,523354,-1.80e-16,candidate
+21,21,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000002,389438,2.22e-16,candidate
+22,11,1,Theorem 4,cot(pi/22) tan(pi/11),2.042217116226405,Lemma 5,proved here,no record,,2.042217116226406,328739,1.65e-16,candidate
+22,22,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000002,589608,2.22e-16,candidate
+23,23,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000002,463191,2.22e-16,candidate
+24,3,1,Theorem 4,cot(pi/24) tan(pi/3),13.156232045040218,Lemma 5,proved here,no record,,13.15623204504021,362652,-5.33e-16,below (rounding)
+24,3,2,Theorem 6(d),cot(pi/24) (1 + sqrt3),20.751986157765369,Lemma 4(d),proved here,no record,,20.751986157765366,428976,-1.24e-16,candidate
+24,3,3,Theorem 6(b),cot(pi/24) (1 + sqrt3),20.751986157765369,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,20.75198615776537,424639,4.74e-17,candidate
+24,3,4,Theorem 6(d),cot(pi/24) (2 sqrt3),26.312464090080436,Lemma 4(f),proved here,no record,,26.3124640900805,379936,2.44e-15,candidate
+24,3,5,Theorem 6(d),cot(pi/24) (2 + sqrt3),28.347740270490519,Lemma 4(g),proved here,no record,,28.34774027049097,1010366,1.59e-14,candidate
+24,3,6,Theorem 6(b),cot(pi/24) (2 + sqrt3),28.347740270490519,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,28.347740270490977,680779,1.62e-14,candidate
+24,3,9,Theorem 6(d),cot(pi/24) (3 + sqrt3),35.943494383215672,[Me93],"cited, not read",no record,,35.94349438321632,680784,1.81e-14,candidate
+24,3,10,Theorem 6(b),cot(pi/24) (3 + sqrt3),35.943494383215672,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,35.943494383221136,680785,1.52e-13,candidate
+24,3,15,Theorem 6(b),cot(pi/24) (4 + sqrt3),43.539248495940818,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,43.539248495948115,833273,1.68e-13,candidate
+24,3,21,Theorem 6(b),cot(pi/24) (5 + sqrt3),51.135002608665971,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,51.13500260867508,1057364,1.78e-13,candidate
+24,3,28,Theorem 6(b),cot(pi/24) (6 + sqrt3),58.730756721391117,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,58.73075672140205,1057371,1.86e-13,candidate
+24,3,36,Theorem 6(b),cot(pi/24) (7 + sqrt3),66.326510834116277,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,66.32651083412902,2050881,1.92e-13,candidate
+24,3,45,Theorem 6(b),cot(pi/24) (8 + sqrt3),73.922264946841423,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,74.56013725706664,2284971,8.63e-03,
+24,3,55,Theorem 6(b),cot(pi/24) (9 + sqrt3),81.518019059566569,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,81.51801905958298,2236390,2.01e-13,candidate
+24,3,66,Theorem 6(b),cot(pi/24) (10 + sqrt3),89.113773172291715,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,89.11377317230996,2372547,2.05e-13,candidate
+24,3,78,Theorem 6(b),cot(pi/24) (11 + sqrt3),96.709527285016875,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,96.70952728503691,2151826,2.07e-13,candidate
+24,3,91,Theorem 6(b),cot(pi/24) (12 + sqrt3),104.305281397742021,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,104.30528139776392,1748959,2.10e-13,candidate
+24,3,105,Theorem 6(b),cot(pi/24) (13 + sqrt3),111.901035510467167,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,111.90103551049087,2031670,2.12e-13,candidate
+24,3,120,Theorem 6(b),cot(pi/24) (14 + sqrt3),119.496789623192328,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,119.49678962321784,2429658,2.13e-13,candidate
+24,3,136,Theorem 6(b),cot(pi/24) (15 + sqrt3),127.092543735917474,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,127.09254373594483,3306526,2.15e-13,candidate
+24,3,153,Theorem 6(b),cot(pi/24) (16 + sqrt3),134.688297848642634,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,134.68829784867182,6315396,2.17e-13,candidate
+24,3,171,Theorem 6(b),cot(pi/24) (17 + sqrt3),142.284051961367766,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,142.2840519613988,7181868,2.18e-13,candidate
+24,3,190,Theorem 6(b),cot(pi/24) (18 + sqrt3),149.879806074092926,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,149.87980607412578,7678793,2.19e-13,candidate
+24,3,210,Theorem 6(b),cot(pi/24) (19 + sqrt3),157.475560186818086,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,157.4755601868527,8814586,2.20e-13,candidate
+24,3,231,Theorem 6(b),cot(pi/24) (20 + sqrt3),165.071314299543218,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,165.07131429957968,8972235,2.21e-13,candidate
+24,3,253,Theorem 6(b),cot(pi/24) (21 + sqrt3),172.667068412268378,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,172.66706841230666,7683949,2.22e-13,candidate
+24,3,276,Theorem 6(b),cot(pi/24) (22 + sqrt3),180.262822524993538,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,180.26282252503364,7674308,2.23e-13,candidate
+24,3,300,Theorem 6(b),cot(pi/24) (23 + sqrt3),187.858576637718670,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,187.8585766377606,2839476,2.23e-13,candidate
+24,3,325,Theorem 6(b),cot(pi/24) (24 + sqrt3),195.454330750443830,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,195.45433075048754,4976821,2.24e-13,candidate
+24,3,351,Theorem 6(b),cot(pi/24) (25 + sqrt3),203.050084863168991,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,203.05008486321455,8746371,2.24e-13,candidate
+24,3,378,Theorem 6(b),cot(pi/24) (26 + sqrt3),210.645838975894122,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,210.6458389759415,7678753,2.25e-13,candidate
+24,3,406,Theorem 6(b),cot(pi/24) (27 + sqrt3),218.241593088619283,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,218.2415930886685,5601587,2.26e-13,candidate
+24,3,435,Theorem 6(b),cot(pi/24) (28 + sqrt3),225.837347201344443,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,225.83734720139543,7678030,2.26e-13,candidate
+24,3,465,Theorem 6(b),cot(pi/24) (29 + sqrt3),233.433101314069575,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,233.43310131412247,4793835,2.27e-13,candidate
+24,3,496,Theorem 6(b),cot(pi/24) (30 + sqrt3),241.028855426794735,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,241.02885542684942,7681137,2.27e-13,candidate
+24,4,1,Theorem 4,cot(pi/24) tan(pi/4),7.595754112725150,Lemma 5,proved here,no record,,7.595754112725151,606295,1.17e-16,candidate
+24,4,2,Theorem 3,cot(pi/24) (1 + sqrt2/2),12.966763354058711,Lemma 4(a),proved here,no record,,12.966763354058715,344037,2.48e-16,candidate
+24,4,4,Theorem 6(a),cot(pi/24) (2),15.191508225450301,Lemma 4(c),proved here,no record,,15.191508225450514,606299,1.40e-14,candidate
+24,4,5,Theorem 3,cot(pi/24) (1 + sqrt2),18.337772595392273,Lemma 4(b),proved here,no record,,18.33777259539263,1010985,1.94e-14,candidate
+24,4,9,Theorem 6(a),cot(pi/24) (3),22.787262338175452,Lemma 4(i),proved here,no record,,22.78726233817589,680104,1.92e-14,candidate
+24,4,16,Theorem 6(a),cot(pi/24) (4),30.383016450900602,[We83],"cited, not read",no record,,30.38301645090607,832094,1.80e-13,candidate
+24,6,1,Theorem 4,cot(pi/24) tan(pi/6),4.385410681680073,Lemma 5,proved here,no record,,4.385410681680073,425660,7.18e-18,candidate
+24,6,2,Theorem 6(d),cot(pi/24) (1/2 + 1/sqrt3),8.183287738042647,Lemma 4(d),proved here,no record,,8.183287738042752,606727,1.28e-14,candidate
+24,6,3,Theorem 6(d),cot(pi/24) (2/sqrt3),8.770821363360145,Lemma 4(e),proved here,no record,,8.770821363360154,376682,1.02e-15,candidate
+24,6,6,Theorem 6(d),cot(pi/24) (1 + 1/sqrt3),11.981164794405222,Lemma 4(h),proved here,no record,,11.981164794405451,680661,1.91e-14,candidate
+24,6,7,Theorem 6(c),cot(pi/24) (1 + 1/sqrt3),11.981164794405222,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,11.981164794405444,680663,1.85e-14,candidate
+24,6,18,conditional,cot(pi/24) (2 + 1/sqrt3),19.576918907130374,Friedman's 'Trivial' (no proof found),unproved literature claim,no record,,19.57691890713402,833446,1.86e-13,candidate
+24,6,19,Theorem 6(c),cot(pi/24) (2 + 1/sqrt3),19.576918907130374,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,19.57691890713402,833447,1.86e-13,candidate
+24,6,37,Theorem 6(c),cot(pi/24) (3 + 1/sqrt3),27.172673019855523,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,27.172673019860994,1736763,2.01e-13,candidate
+24,6,61,Theorem 6(c),cot(pi/24) (4 + 1/sqrt3),34.768427132580676,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,34.7684271325828,2423550,6.12e-14,candidate
+24,6,91,Theorem 6(c),cot(pi/24) (5 + 1/sqrt3),42.364181245305822,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,42.36418124531495,1753857,2.15e-13,candidate
+24,6,127,Theorem 6(c),cot(pi/24) (6 + 1/sqrt3),49.959935358030975,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,49.959935358041925,2621156,2.19e-13,candidate
+24,6,169,Theorem 6(c),cot(pi/24) (7 + 1/sqrt3),57.555689470756128,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,57.555689470768904,7433010,2.22e-13,candidate
+24,6,217,Theorem 6(c),cot(pi/24) (8 + 1/sqrt3),65.151443583481282,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,65.15144358349588,8730817,2.24e-13,candidate
+24,6,271,Theorem 6(c),cot(pi/24) (9 + 1/sqrt3),72.747197696206428,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,72.74719769622284,7253830,2.26e-13,candidate
+24,6,331,Theorem 6(c),cot(pi/24) (10 + 1/sqrt3),80.342951808931574,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,80.34295180894983,8787434,2.27e-13,candidate
+24,6,397,Theorem 6(c),cot(pi/24) (11 + 1/sqrt3),87.938705921656734,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,87.9387059216768,8964093,2.28e-13,candidate
+24,6,469,Theorem 6(c),cot(pi/24) (12 + 1/sqrt3),95.534460034381880,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,95.53446003440379,8572259,2.29e-13,candidate
+24,8,1,Theorem 4,cot(pi/24) tan(pi/8),3.146264369941973,Lemma 5,proved here,no record,,3.146264369941973,424034,2.11e-16,candidate
+24,12,1,Theorem 4,cot(pi/24) tan(pi/12),2.035276180410083,Lemma 5,proved here,no record,,2.035276180410084,606333,3.91e-16,candidate
+24,24,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000002,606594,2.22e-16,candidate
+25,5,1,Theorem 4,cot(pi/25) tan(pi/5),5.751176305480694,Lemma 5,proved here,no record,,5.751176305480692,367320,-3.64e-16,candidate
+25,25,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1,391298,0.00e+00,candidate
+26,13,1,Theorem 4,cot(pi/26) tan(pi/13),2.029927830949728,Lemma 5,proved here,no record,,2.0299278309497275,451715,5.17e-17,candidate
+26,26,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000002,380623,2.22e-16,candidate
+27,3,1,Theorem 4,cot(pi/27) tan(pi/3),14.818641711238085,Lemma 5,proved here,no record,,14.818641711238076,391536,-6.46e-16,below (rounding)
+27,3,4,Theorem 6(d),cot(pi/27) (2 sqrt3),29.637283422476170,Lemma 4(f),proved here,no record,,29.637283422476294,456190,4.15e-15,candidate
+27,9,1,Theorem 4,cot(pi/27) tan(pi/9),3.113964366158908,Lemma 5,proved here,no record,,3.1139643661589083,350542,6.16e-17,candidate
+27,27,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,608091,4.44e-16,candidate
+28,4,1,Theorem 4,cot(pi/28) tan(pi/4),8.875245474969757,Lemma 5,proved here,no record,,8.875245474969754,363004,-3.82e-16,candidate
+28,4,4,Theorem 6(a),cot(pi/28) (2),17.750490949939515,Lemma 4(c),proved here,no record,,17.750490949939543,345725,1.62e-15,candidate
+28,4,9,Theorem 6(a),cot(pi/28) (3),26.625736424909270,Lemma 4(i),proved here,no record,,26.62573642490971,686749,1.65e-14,candidate
+28,4,16,Theorem 6(a),cot(pi/28) (4),35.500981899879029,[We83],"cited, not read",no record,,35.500981899884835,842075,1.64e-13,candidate
+28,7,1,Theorem 4,cot(pi/28) tan(pi/7),4.274092956431804,Lemma 5,proved here,no record,,4.274092956431804,608920,2.23e-17,candidate
+28,14,1,Theorem 4,cot(pi/28) tan(pi/14),2.025716863272554,Lemma 5,proved here,no record,,2.0257168632725544,608969,2.48e-16,candidate
+28,28,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,426322,4.44e-16,candidate
+29,29,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000002,609316,2.22e-16,candidate
+30,3,1,Theorem 4,cot(pi/30) tan(pi/3),16.479362636440850,Lemma 5,proved here,no record,,16.47936263644084,333825,-5.48e-16,below (rounding)
+30,3,4,Theorem 6(d),cot(pi/30) (2 sqrt3),32.958725272881701,Lemma 4(f),proved here,no record,,32.95872527288172,460533,7.45e-16,candidate
+30,5,1,Theorem 4,cot(pi/30) tan(pi/5),6.912590402935223,Lemma 5,proved here,no record,,6.912590402935222,588200,-9.90e-17,candidate
+30,6,1,Theorem 4,cot(pi/30) tan(pi/6),5.493120878813616,Lemma 5,proved here,no record,,5.493120878813617,609951,9.85e-17,candidate
+30,6,3,Theorem 6(d),cot(pi/30) (2/sqrt3),10.986241757627232,Lemma 4(e),proved here,no record,,10.986241757627234,356363,9.85e-17,candidate
+30,10,1,Theorem 4,cot(pi/30) tan(pi/10),3.091404408315164,Lemma 5,proved here,no record,,3.091404408315164,432348,9.14e-17,candidate
+30,15,1,Theorem 4,cot(pi/30) tan(pi/15),2.022340594865029,Lemma 5,proved here,no record,,2.02234059486503,462988,3.24e-16,candidate
+30,30,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000007,588553,6.66e-16,candidate
+31,31,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,610474,4.44e-16,candidate
+32,4,1,Theorem 4,cot(pi/32) tan(pi/4),10.153170387608860,Lemma 5,proved here,no record,,10.15317038760886,610869,-5.28e-17,candidate
+32,4,2,Theorem 3,cot(pi/32) (1 + sqrt2/2),17.332546019229532,Lemma 4(a),proved here,no record,,17.332546019229685,610872,8.79e-15,candidate
+32,4,4,Theorem 6(a),cot(pi/32) (2),20.306340775217720,Lemma 4(c),proved here,no record,,20.306340775217958,610884,1.17e-14,candidate
+32,4,5,Theorem 3,cot(pi/32) (1 + sqrt2),24.511921650850205,Lemma 4(b),proved here,no record,,24.51192165085057,1014868,1.49e-14,candidate
+32,4,9,Theorem 6(a),cot(pi/32) (3),30.459511162826580,Lemma 4(i),proved here,no record,,30.459511162827027,692566,1.46e-14,candidate
+32,4,16,Theorem 6(a),cot(pi/32) (4),40.612681550435440,[We83],"cited, not read",no record,,40.612681550442275,848414,1.68e-13,candidate
+32,8,1,Theorem 4,cot(pi/32) tan(pi/8),4.205580875632484,Lemma 5,proved here,no record,,4.205580875632485,611111,1.68e-16,candidate
+32,16,1,Theorem 4,cot(pi/32) tan(pi/16),2.019591158208318,Lemma 5,proved here,no record,,2.019591158208319,611147,3.41e-16,candidate
+32,32,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000002,468103,2.22e-16,candidate
+33,3,1,Theorem 4,cot(pi/33) tan(pi/3),18.138856694122310,Lemma 5,proved here,no record,,18.13885669412231,611854,-8.78e-17,candidate
+33,3,4,Theorem 6(d),cot(pi/33) (2 sqrt3),36.277713388244621,Lemma 4(f),proved here,no record,,36.27771338824471,425320,2.46e-15,candidate
+33,11,1,Theorem 4,cot(pi/33) tan(pi/11),3.074995752856952,Lemma 5,proved here,no record,,3.0749957528569523,611896,2.14e-16,candidate
+33,33,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,611642,4.44e-16,candidate
+34,17,1,Theorem 4,cot(pi/34) tan(pi/17),2.017321837516788,Lemma 5,proved here,no record,,2.017321837516789,612453,4.70e-16,candidate
+34,34,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000002,390637,2.22e-16,candidate
+35,5,1,Theorem 4,cot(pi/35) tan(pi/5),8.072548642328259,Lemma 5,proved here,no record,,8.072548642328258,465895,-1.43e-16,candidate
+35,7,1,Theorem 4,cot(pi/35) tan(pi/7),5.350732249504023,Lemma 5,proved here,no record,,5.350732249504023,368301,-2.00e-17,candidate
+35,35,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,612725,4.44e-16,candidate
+36,3,1,Theorem 4,cot(pi/36) tan(pi/3),19.797431321552288,Lemma 5,proved here,no record,,19.79743132155229,613446,-7.35e-17,candidate
+36,3,2,Theorem 6(d),cot(pi/36) (1 + sqrt3),31.227483624313631,Lemma 4(d),proved here,no record,,31.22748362431383,613451,6.32e-15,candidate
+36,3,3,Theorem 6(b),cot(pi/36) (1 + sqrt3),31.227483624313631,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,31.22748362431387,613454,7.57e-15,candidate
+36,3,4,Theorem 6(d),cot(pi/36) (2 sqrt3),39.594862643104577,Lemma 4(f),proved here,no record,,39.594862643105,613456,1.07e-14,candidate
+36,3,5,Theorem 6(d),cot(pi/36) (2 + sqrt3),42.657535927074974,Lemma 4(g),proved here,no record,,42.657535927075386,349885,9.62e-15,candidate
+36,3,6,Theorem 6(b),cot(pi/36) (2 + sqrt3),42.657535927074974,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,42.657535927075436,700914,1.08e-14,candidate
+36,3,9,Theorem 6(d),cot(pi/36) (3 + sqrt3),54.087588229836321,[Me93],"cited, not read",no record,,54.087588229843526,700919,1.33e-13,candidate
+36,3,10,Theorem 6(b),cot(pi/36) (3 + sqrt3),54.087588229836321,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,54.08758822984353,700920,1.33e-13,candidate
+36,3,15,Theorem 6(b),cot(pi/36) (4 + sqrt3),65.517640532597667,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,65.51764053260727,859407,1.47e-13,candidate
+36,3,21,Theorem 6(b),cot(pi/36) (5 + sqrt3),76.947692835359007,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,76.94769283537103,2478276,1.56e-13,candidate
+36,3,28,Theorem 6(b),cot(pi/36) (6 + sqrt3),88.377745138120346,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,88.37774513813478,2495580,1.63e-13,candidate
+36,3,36,Theorem 6(b),cot(pi/36) (7 + sqrt3),99.807797440881686,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,99.80779744089854,2713415,1.69e-13,candidate
+36,3,45,Theorem 6(b),cot(pi/36) (8 + sqrt3),111.237849743643039,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,111.23784974366225,2280928,1.73e-13,candidate
+36,3,55,Theorem 6(b),cot(pi/36) (9 + sqrt3),122.667902046404379,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,123.13647350401044,3677855,3.82e-03,
+36,3,66,Theorem 6(b),cot(pi/36) (10 + sqrt3),134.097954349165718,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,134.0979543491766,3124491,8.12e-14,candidate
+36,3,78,Theorem 6(b),cot(pi/36) (11 + sqrt3),145.528006651927058,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,145.52800665193146,2789560,3.02e-14,candidate
+36,3,91,Theorem 6(b),cot(pi/36) (12 + sqrt3),156.958058954688397,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,156.95805895470016,4605146,7.49e-14,candidate
+36,3,105,Theorem 6(b),cot(pi/36) (13 + sqrt3),168.388111257449737,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,168.38811125748103,2041432,1.86e-13,candidate
+36,3,120,Theorem 6(b),cot(pi/36) (14 + sqrt3),179.818163560211104,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,179.81816356024478,2463218,1.87e-13,candidate
+36,3,136,Theorem 6(b),cot(pi/36) (15 + sqrt3),191.248215862972444,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,191.24821586300854,3313860,1.89e-13,candidate
+36,3,153,Theorem 6(b),cot(pi/36) (16 + sqrt3),202.678268165733783,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,202.67826816577232,7168317,1.90e-13,candidate
+36,3,171,Theorem 6(b),cot(pi/36) (17 + sqrt3),214.108320468495123,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,214.10832046853605,6178808,1.91e-13,candidate
+36,3,190,Theorem 6(b),cot(pi/36) (18 + sqrt3),225.538372771256462,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,225.53837277129978,9250200,1.92e-13,candidate
+36,3,210,Theorem 6(b),cot(pi/36) (19 + sqrt3),236.968425074017802,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,236.9684250740635,7206213,1.93e-13,candidate
+36,3,231,Theorem 6(b),cot(pi/36) (20 + sqrt3),248.398477376779141,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,248.39847737682734,8471083,1.94e-13,candidate
+36,3,253,Theorem 6(b),cot(pi/36) (21 + sqrt3),259.828529679540509,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,259.8285296795911,8561509,1.95e-13,candidate
+36,3,276,Theorem 6(b),cot(pi/36) (22 + sqrt3),271.258581982301848,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,271.2585819823547,9271667,1.95e-13,candidate
+36,3,300,Theorem 6(b),cot(pi/36) (23 + sqrt3),282.688634285063188,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,282.6886342851186,8042130,1.96e-13,candidate
+36,3,325,Theorem 6(b),cot(pi/36) (24 + sqrt3),294.118686587824527,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,294.1186865878822,9415297,1.96e-13,candidate
+36,3,351,Theorem 6(b),cot(pi/36) (25 + sqrt3),305.548738890585867,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,305.548738890646,2575763,1.97e-13,candidate
+36,3,378,Theorem 6(b),cot(pi/36) (26 + sqrt3),316.978791193347206,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,316.97879119340985,8423868,1.98e-13,candidate
+36,3,406,Theorem 6(b),cot(pi/36) (27 + sqrt3),328.408843496108545,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,328.40884349617346,4109792,1.98e-13,candidate
+36,3,435,Theorem 6(b),cot(pi/36) (28 + sqrt3),339.838895798869885,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,339.83889579893724,7038036,1.98e-13,candidate
+36,3,465,Theorem 6(b),cot(pi/36) (29 + sqrt3),351.268948101631224,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,351.26894810170097,8875685,1.99e-13,candidate
+36,3,496,Theorem 6(b),cot(pi/36) (30 + sqrt3),362.699000404392564,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,362.69900040446475,9282773,1.99e-13,candidate
+36,4,1,Theorem 4,cot(pi/36) tan(pi/4),11.430052302761343,Lemma 5,proved here,no record,,11.430052302761343,613302,-7.10e-18,candidate
+36,4,4,Theorem 6(a),cot(pi/36) (2),22.860104605522686,Lemma 4(c),proved here,no record,,22.86010460552292,613310,1.03e-14,candidate
+36,4,9,Theorem 6(a),cot(pi/36) (3),34.290156908284033,Lemma 4(i),proved here,no record,,34.290156908284466,699521,1.27e-14,candidate
+36,4,16,Theorem 6(a),cot(pi/36) (4),45.720209211045372,[We83],"cited, not read",no record,,45.720209211052584,858313,1.58e-13,candidate
+36,6,1,Theorem 4,cot(pi/36) tan(pi/6),6.599143773850764,Lemma 5,proved here,no record,,6.599143773850763,335600,-7.35e-17,candidate
+36,6,2,Theorem 6(d),cot(pi/36) (1/2 + 1/sqrt3),12.314169925231434,Lemma 4(d),proved here,no record,,12.314169925231438,350471,2.46e-16,candidate
+36,6,3,Theorem 6(d),cot(pi/36) (2/sqrt3),13.198287547701527,Lemma 4(e),proved here,no record,,13.198287547701646,613406,9.08e-15,candidate
+36,6,6,Theorem 6(d),cot(pi/36) (1 + 1/sqrt3),18.029196076612106,Lemma 4(h),proved here,no record,,18.029196076612322,699954,1.20e-14,candidate
+36,6,7,Theorem 6(c),cot(pi/36) (1 + 1/sqrt3),18.029196076612106,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,18.02919607661233,699955,1.24e-14,candidate
+36,6,18,conditional,cot(pi/36) (2 + 1/sqrt3),29.459248379373449,Friedman's 'Trivial' (no proof found),unproved literature claim,no record,,29.45924837937826,857988,1.63e-13,candidate
+36,6,19,Theorem 6(c),cot(pi/36) (2 + 1/sqrt3),29.459248379373449,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,29.459248379378263,857989,1.63e-13,candidate
+36,6,37,Theorem 6(c),cot(pi/36) (3 + 1/sqrt3),40.889300682134795,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,40.889300682142014,2377192,1.77e-13,candidate
+36,6,61,Theorem 6(c),cot(pi/36) (4 + 1/sqrt3),52.319352984896135,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,52.319352984898096,3679836,3.75e-14,candidate
+36,6,91,Theorem 6(c),cot(pi/36) (5 + 1/sqrt3),63.749405287657481,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,63.74940528766952,2234257,1.89e-13,candidate
+36,6,127,Theorem 6(c),cot(pi/36) (6 + 1/sqrt3),75.179457590418821,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,75.17945759043327,2647365,1.92e-13,candidate
+36,6,169,Theorem 6(c),cot(pi/36) (7 + 1/sqrt3),86.609509893180160,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,86.60950989319704,7069105,1.95e-13,candidate
+36,6,217,Theorem 6(c),cot(pi/36) (8 + 1/sqrt3),98.039562195941514,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,98.03956219596076,9123627,1.96e-13,candidate
+36,6,271,Theorem 6(c),cot(pi/36) (9 + 1/sqrt3),109.469614498702853,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,115.18464065010636,9123151,5.22e-02,
+36,6,331,Theorem 6(c),cot(pi/36) (10 + 1/sqrt3),120.899666801464193,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,120.89966680148828,3867733,1.99e-13,candidate
+36,6,397,Theorem 6(c),cot(pi/36) (11 + 1/sqrt3),132.329719104225546,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,136.59829717900337,9122515,3.23e-02,
+36,6,469,Theorem 6(c),cot(pi/36) (12 + 1/sqrt3),143.759771406986886,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,143.75977140701576,4141516,2.01e-13,candidate
+36,9,1,Theorem 4,cot(pi/36) tan(pi/9),4.160198814310991,Lemma 5,proved here,no record,,4.160198814310992,354256,1.10e-16,candidate
+36,12,1,Theorem 4,cot(pi/36) tan(pi/12),3.062673283970396,Lemma 5,proved here,no record,,3.062673283970397,326395,2.77e-16,candidate
+36,18,1,Theorem 4,cot(pi/36) tan(pi/18),2.015426611885745,Lemma 5,proved here,no record,,2.015426611885746,351653,3.99e-16,candidate
+36,36,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,613426,4.44e-16,candidate
+37,37,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,426870,4.44e-16,candidate
+38,19,1,Theorem 4,cot(pi/38) tan(pi/19),2.013827282710937,Lemma 5,proved here,no record,,2.0138272827109374,614625,2.40e-16,candidate
+38,38,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1,367796,0.00e+00,candidate
+39,3,1,Theorem 4,cot(pi/39) tan(pi/3),21.455299114117437,Lemma 5,proved here,no record,,21.45529911411743,614882,-3.23e-16,candidate
+39,3,4,Theorem 6(d),cot(pi/39) (2 sqrt3),42.910598228234875,Lemma 4(f),proved here,no record,,42.91059822823498,430148,2.49e-15,candidate
+39,13,1,Theorem 4,cot(pi/39) tan(pi/13),3.053176184699912,Lemma 5,proved here,no record,,3.0531761846999124,615055,1.40e-16,candidate
+39,39,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000002,355307,2.22e-16,candidate
+40,4,1,Theorem 4,cot(pi/40) tan(pi/4),12.706204736174705,Lemma 5,proved here,no record,,12.706204736174703,615300,-1.27e-16,candidate
+40,4,2,Theorem 3,cot(pi/40) (1 + sqrt2/2),21.690848268268464,Lemma 4(a),proved here,no record,,21.69084826826848,354611,6.04e-16,candidate
+40,4,4,Theorem 6(a),cot(pi/40) (2),25.412409472349410,Lemma 4(c),proved here,no record,,25.41240947234964,615305,9.10e-15,candidate
+40,4,5,Theorem 3,cot(pi/40) (1 + sqrt2),30.675491800362227,Lemma 4(b),proved here,no record,,30.67549180036224,395487,5.02e-16,candidate
+40,4,9,Theorem 6(a),cot(pi/40) (3),38.118614208524114,Lemma 4(i),proved here,no record,,38.118614208524555,705511,1.16e-14,candidate
+40,4,16,Theorem 6(a),cot(pi/40) (4),50.824818944698819,[We83],"cited, not read",no record,,50.824818944707864,864583,1.78e-13,candidate
+40,5,1,Theorem 4,cot(pi/40) tan(pi/5),9.231598110374060,Lemma 5,proved here,no record,,9.231598110374057,457830,-3.19e-16,candidate
+40,8,1,Theorem 4,cot(pi/40) tan(pi/8),5.263082328012817,Lemma 5,proved here,no record,,5.263082328012818,615492,1.65e-16,candidate
+40,10,1,Theorem 4,cot(pi/40) tan(pi/10),4.128496183151000,Lemma 5,proved here,no record,,4.128496183151001,615638,1.20e-16,candidate
+40,20,1,Theorem 4,cot(pi/40) tan(pi/20),2.012465125788003,Lemma 5,proved here,no record,,2.012465125788003,395267,-3.99e-17,candidate
+40,40,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000002,383998,2.22e-16,candidate
+41,41,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,615996,4.44e-16,candidate
+42,3,1,Theorem 4,cot(pi/42) tan(pi/3),23.112611791672972,Lemma 5,proved here,no record,,23.112611791672958,549486,-6.44e-16,below (rounding)
+42,3,4,Theorem 6(d),cot(pi/42) (2 sqrt3),46.225223583345944,Lemma 4(f),proved here,no record,,46.225223583346356,616812,8.89e-15,candidate
+42,6,1,Theorem 4,cot(pi/42) tan(pi/6),7.704203930557657,Lemma 5,proved here,no record,,7.704203930557658,616356,8.59e-17,candidate
+42,6,3,Theorem 6(d),cot(pi/42) (2/sqrt3),15.408407861115315,Lemma 4(e),proved here,no record,,15.40840786111532,427797,3.16e-16,candidate
+42,7,1,Theorem 4,cot(pi/42) tan(pi/7),6.426166694754239,Lemma 5,proved here,no record,,6.42616669475424,616818,1.16e-16,candidate
+42,14,1,Theorem 4,cot(pi/42) tan(pi/14),3.045697501776320,Lemma 5,proved here,no record,,3.0456975017763215,616446,4.02e-16,candidate
+42,21,1,Theorem 4,cot(pi/42) tan(pi/21),2.011295333315517,Lemma 5,proved here,no record,,2.0112953333155184,616798,3.91e-16,candidate
+42,42,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,616757,4.44e-16,candidate
+43,43,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000002,617139,2.22e-16,candidate
+44,4,1,Theorem 4,cot(pi/44) tan(pi/4),13.981826955105744,Lemma 5,proved here,no record,,13.98182695510574,432315,-2.55e-16,candidate
+44,4,4,Theorem 6(a),cot(pi/44) (2),27.963653910211487,Lemma 4(c),proved here,no record,,27.9636539102115,469919,5.07e-16,candidate
+44,4,9,Theorem 6(a),cot(pi/44) (3),41.945480865317229,Lemma 4(i),proved here,no record,,41.94548086531766,712230,1.03e-14,candidate
+44,4,16,Theorem 6(a),cot(pi/44) (4),55.927307820422975,[We83],"cited, not read",no record,,55.927307820432006,873672,1.61e-13,candidate
+44,11,1,Theorem 4,cot(pi/44) tan(pi/11),4.105434813698822,Lemma 5,proved here,no record,,4.105434813698822,572641,-3.06e-17,candidate
+44,22,1,Theorem 4,cot(pi/44) tan(pi/22),2.010283226538036,Lemma 5,proved here,no record,,2.0102832265380366,617849,1.94e-16,candidate
+44,44,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,332425,4.44e-16,candidate
+45,3,1,Theorem 4,cot(pi/45) tan(pi/3),24.769480538710887,Lemma 5,proved here,no record,,24.76948053871087,450140,-7.59e-16,below (rounding)
+45,3,4,Theorem 6(d),cot(pi/45) (2 sqrt3),49.538961077421774,Lemma 4(f),proved here,no record,,49.53896107742571,2082836,7.94e-14,candidate
+45,5,1,Theorem 4,cot(pi/45) tan(pi/5),10.390042214312444,Lemma 5,proved here,no record,,10.390042214312444,330164,-8.22e-17,candidate
+45,9,1,Theorem 4,cot(pi/45) tan(pi/9),5.205016847618215,Lemma 5,proved here,no record,,5.205016847618216,333072,1.05e-16,candidate
+45,15,1,Theorem 4,cot(pi/45) tan(pi/15),3.039700449117194,Lemma 5,proved here,no record,,3.0397004491171935,618402,4.65e-17,candidate
+45,45,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.000000000000001,351308,1.11e-15,candidate
+46,23,1,Theorem 4,cot(pi/46) tan(pi/23),2.009401621170598,Lemma 5,proved here,no record,,2.0094016211705985,471338,1.65e-16,candidate
+46,46,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000002,618881,2.22e-16,candidate
+47,47,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,619242,4.44e-16,candidate
+48,3,1,Theorem 4,cot(pi/48) tan(pi/3),26.425988697780429,Lemma 5,proved here,no record,,26.425988697780426,619881,-1.52e-16,candidate
+48,3,2,Theorem 6(d),cot(pi/48) (1 + sqrt3),41.683040386045967,Lemma 4(d),proved here,no record,,41.68304038604619,619883,5.24e-15,candidate
+48,3,3,Theorem 6(b),cot(pi/48) (1 + sqrt3),41.683040386045967,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,41.68304038604601,383117,9.75e-16,candidate
+48,3,4,Theorem 6(d),cot(pi/48) (2 sqrt3),52.851977395560858,Lemma 4(f),proved here,no record,,52.85197739556128,619885,7.91e-15,candidate
+48,3,5,Theorem 6(d),cot(pi/48) (2 + sqrt3),56.940092074311508,Lemma 4(g),proved here,no record,,56.940092074311956,1022972,7.86e-15,candidate
+48,3,6,Theorem 6(b),cot(pi/48) (2 + sqrt3),56.940092074311508,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,56.94009207431194,718534,7.61e-15,candidate
+48,3,9,Theorem 6(d),cot(pi/48) (3 + sqrt3),72.197143762577042,[Me93],"cited, not read",no record,,72.19714376258844,718538,1.58e-13,candidate
+48,3,10,Theorem 6(b),cot(pi/48) (3 + sqrt3),72.197143762577042,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,72.19714376258844,718539,1.58e-13,candidate
+48,3,15,Theorem 6(b),cot(pi/48) (4 + sqrt3),87.454195450842590,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,87.45419545085778,881055,1.74e-13,candidate
+48,3,21,Theorem 6(b),cot(pi/48) (5 + sqrt3),102.711247139108124,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,102.7112471391187,5223898,1.03e-13,candidate
+48,3,28,Theorem 6(b),cot(pi/48) (6 + sqrt3),117.968298827373658,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,117.96829882738385,4446669,8.63e-14,candidate
+48,3,36,Theorem 6(b),cot(pi/48) (7 + sqrt3),133.225350515639207,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,133.22535051566578,4670341,1.99e-13,candidate
+48,3,45,Theorem 6(b),cot(pi/48) (8 + sqrt3),148.482402203904741,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,148.48240220393515,4678221,2.05e-13,candidate
+48,3,55,Theorem 6(b),cot(pi/48) (9 + sqrt3),163.739453892170275,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,163.73945389220452,4885904,2.09e-13,candidate
+48,3,66,Theorem 6(b),cot(pi/48) (10 + sqrt3),178.996505580435809,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,178.9965055804575,4344168,1.21e-13,candidate
+48,3,78,Theorem 6(b),cot(pi/48) (11 + sqrt3),194.253557268701371,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,194.25355726874318,4429976,2.15e-13,candidate
+48,3,91,Theorem 6(b),cot(pi/48) (12 + sqrt3),209.510608956966905,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,209.5106089570125,5096814,2.18e-13,candidate
+48,3,105,Theorem 6(b),cot(pi/48) (13 + sqrt3),224.767660645232439,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,224.76766064528184,2050724,2.20e-13,candidate
+48,3,120,Theorem 6(b),cot(pi/48) (14 + sqrt3),240.024712333497973,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,240.02471233355124,2488261,2.22e-13,candidate
+48,3,136,Theorem 6(b),cot(pi/48) (15 + sqrt3),255.281764021763507,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,255.28176402182052,3309254,2.23e-13,candidate
+48,3,153,Theorem 6(b),cot(pi/48) (16 + sqrt3),270.538815710029041,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,270.5388157100899,4813476,2.25e-13,candidate
+48,3,171,Theorem 6(b),cot(pi/48) (17 + sqrt3),285.795867398294604,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,285.79586739835923,3658711,2.26e-13,candidate
+48,3,190,Theorem 6(b),cot(pi/48) (18 + sqrt3),301.052919086560109,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,398.45145541575476,10524608,3.24e-01,
+48,3,210,Theorem 6(b),cot(pi/48) (19 + sqrt3),316.309970774825672,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,316.309970774898,9018664,2.29e-13,candidate
+48,3,231,Theorem 6(b),cot(pi/48) (20 + sqrt3),331.567022463091234,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,331.5670224631673,2237061,2.29e-13,candidate
+48,3,253,Theorem 6(b),cot(pi/48) (21 + sqrt3),346.824074151356740,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,457.07572709465825,10577185,3.18e-01,
+48,3,276,Theorem 6(b),cot(pi/48) (22 + sqrt3),362.081125839622302,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,362.081125839706,9616175,2.31e-13,candidate
+48,3,300,Theorem 6(b),cot(pi/48) (23 + sqrt3),377.338177527887808,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,496.35996231055685,10532841,3.15e-01,
+48,3,325,Theorem 6(b),cot(pi/48) (24 + sqrt3),392.595229216153371,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,517.1045243320212,10577225,3.17e-01,
+48,3,351,Theorem 6(b),cot(pi/48) (25 + sqrt3),407.852280904418933,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,537.0342233710929,10595005,3.17e-01,
+48,3,378,Theorem 6(b),cot(pi/48) (26 + sqrt3),423.109332592684439,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,557.487138140781,10595075,3.18e-01,
+48,3,406,Theorem 6(b),cot(pi/48) (27 + sqrt3),438.366384280950001,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,577.3868172968607,10522525,3.17e-01,
+48,3,435,Theorem 6(b),cot(pi/48) (28 + sqrt3),453.623435969215507,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,453.623435969322,7746706,2.35e-13,candidate
+48,3,465,Theorem 6(b),cot(pi/48) (29 + sqrt3),468.880487657481069,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,617.1744552633205,10524676,3.16e-01,
+48,3,496,Theorem 6(b),cot(pi/48) (30 + sqrt3),484.137539345746575,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,484.13753934586066,2510945,2.36e-13,candidate
+48,4,1,Theorem 4,cot(pi/48) tan(pi/4),15.257051688265539,Lemma 5,proved here,no record,,15.25705168826554,619543,1.70e-17,candidate
+48,4,2,Theorem 3,cot(pi/48) (1 + sqrt2/2),26.045416397951765,Lemma 4(a),proved here,no record,,26.04541639795181,372256,1.78e-15,candidate
+48,4,4,Theorem 6(a),cot(pi/48) (2),30.514103376531079,Lemma 4(c),proved here,no record,,30.51410337653108,340925,1.70e-17,candidate
+48,4,5,Theorem 3,cot(pi/48) (1 + sqrt2),36.833781107637989,Lemma 4(b),proved here,no record,,36.83378110763805,372272,1.68e-15,candidate
+48,4,9,Theorem 6(a),cot(pi/48) (3),45.771155064796616,Lemma 4(i),proved here,no record,,45.77115506479705,717969,9.45e-15,candidate
+48,4,16,Theorem 6(a),cot(pi/48) (4),61.028206753062157,[We83],"cited, not read",no record,,61.028206753073555,879984,1.87e-13,candidate
+48,6,1,Theorem 4,cot(pi/48) tan(pi/6),8.808662899260144,Lemma 5,proved here,no record,,8.808662899260144,469772,4.95e-17,candidate
+48,6,2,Theorem 6(d),cot(pi/48) (1/2 + 1/sqrt3),16.437188743392912,Lemma 4(d),proved here,no record,,16.437188743393026,619936,6.90e-15,candidate
+48,6,3,Theorem 6(d),cot(pi/48) (2/sqrt3),17.617325798520287,Lemma 4(e),proved here,no record,,17.617325798520305,392900,1.06e-15,candidate
+48,6,6,Theorem 6(d),cot(pi/48) (1 + 1/sqrt3),24.065714587525683,Lemma 4(h),proved here,no record,,24.0657145875259,718622,9.03e-15,candidate
+48,6,7,Theorem 6(c),cot(pi/48) (1 + 1/sqrt3),24.065714587525683,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,24.065714587525907,718624,9.33e-15,candidate
+48,6,18,conditional,cot(pi/48) (2 + 1/sqrt3),39.322766275791224,Friedman's 'Trivial' (no proof found),unproved literature claim,no record,,39.32276627579883,880830,1.93e-13,candidate
+48,6,19,Theorem 6(c),cot(pi/48) (2 + 1/sqrt3),39.322766275791224,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,39.32276627579883,880831,1.93e-13,candidate
+48,6,37,Theorem 6(c),cot(pi/48) (3 + 1/sqrt3),54.579817964056758,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,54.57981796406818,5228841,2.09e-13,candidate
+48,6,61,Theorem 6(c),cot(pi/48) (4 + 1/sqrt3),69.836869652322306,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,69.83686965232344,4131450,1.64e-14,candidate
+48,6,91,Theorem 6(c),cot(pi/48) (5 + 1/sqrt3),85.093921340587841,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,85.09392134059215,5356631,5.06e-14,candidate
+48,6,127,Theorem 6(c),cot(pi/48) (6 + 1/sqrt3),100.350973028853375,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,100.35097302887621,2677618,2.28e-13,candidate
+48,6,169,Theorem 6(c),cot(pi/48) (7 + 1/sqrt3),115.608024717118923,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,115.60802471714555,6113512,2.30e-13,candidate
+48,6,217,Theorem 6(c),cot(pi/48) (8 + 1/sqrt3),130.865076405384457,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,130.8650764054149,9263074,2.33e-13,candidate
+48,6,271,Theorem 6(c),cot(pi/48) (9 + 1/sqrt3),146.122128093649991,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,146.12212809368424,8499379,2.34e-13,candidate
+48,6,331,Theorem 6(c),cot(pi/48) (10 + 1/sqrt3),161.379179781915525,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,161.37917978195358,8222318,2.36e-13,candidate
+48,6,397,Theorem 6(c),cot(pi/48) (11 + 1/sqrt3),176.636231470181087,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,176.63623147022292,7129407,2.37e-13,candidate
+48,6,469,Theorem 6(c),cot(pi/48) (12 + 1/sqrt3),191.893283158446621,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,191.89328315849227,7277251,2.38e-13,candidate
+48,8,1,Theorem 4,cot(pi/48) tan(pi/8),6.319677731106913,Lemma 5,proved here,no record,,6.319677731106914,373374,1.75e-16,candidate
+48,12,1,Theorem 4,cot(pi/48) tan(pi/12),4.088114678750649,Lemma 5,proved here,no record,,4.0881146787506495,619585,2.41e-16,candidate
+48,16,1,Theorem 4,cot(pi/48) tan(pi/16),3.034816270546707,Lemma 5,proved here,no record,,3.034816270546707,376939,2.15e-16,candidate
+48,24,1,Theorem 4,cot(pi/48) tan(pi/24),2.008628960580153,Lemma 5,proved here,no record,,2.008628960580153,368637,1.67e-16,candidate
+48,48,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,619933,4.44e-16,candidate
+49,7,1,Theorem 4,cot(pi/49) tan(pi/7),7.500913407963066,Lemma 5,proved here,no record,,7.500913407963068,620373,3.50e-16,candidate
+49,49,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000016,461229,1.55e-15,candidate
+50,5,1,Theorem 4,cot(pi/50) tan(pi/5),11.548062792356472,Lemma 5,proved here,no record,,11.548062792356474,620959,1.64e-16,candidate
+50,10,1,Theorem 4,cot(pi/50) tan(pi/10),5.164450682429022,Lemma 5,proved here,no record,,5.164450682429022,364012,5.03e-17,candidate
+50,25,1,Theorem 4,cot(pi/50) tan(pi/25),2.007947970809297,Lemma 5,proved here,no record,,2.007947970809298,621105,3.48e-16,candidate
+50,50,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000016,468412,1.55e-15,candidate
+51,3,1,Theorem 4,cot(pi/51) tan(pi/3),28.082199973060376,Lemma 5,proved here,no record,,28.082199973060366,621100,-3.19e-16,candidate
+51,3,4,Theorem 6(d),cot(pi/51) (2 sqrt3),56.164399946120753,Lemma 4(f),proved here,no record,,56.16439994612224,1794459,2.65e-14,candidate
+51,17,1,Theorem 4,cot(pi/51) tan(pi/17),3.030784624844785,Lemma 5,proved here,no record,,3.0307846248447863,621489,3.43e-16,candidate
+51,51,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,356517,4.44e-16,candidate
+52,4,1,Theorem 4,cot(pi/52) tan(pi/4),16.531970765057249,Lemma 5,proved here,no record,,16.53197076505725,621881,2.91e-17,candidate
+52,4,4,Theorem 6(a),cot(pi/52) (2),33.063941530114498,Lemma 4(c),proved here,no record,,33.06394153011453,356675,1.10e-15,candidate
+52,4,9,Theorem 6(a),cot(pi/52) (3),49.595912295171743,Lemma 4(i),proved here,no record,,49.595912295179005,724485,1.46e-13,candidate
+52,4,16,Theorem 6(a),cot(pi/52) (4),66.127883060228996,[We83],"cited, not read",no record,,66.12788306023988,888676,1.65e-13,candidate
+52,13,1,Theorem 4,cot(pi/52) tan(pi/13),4.074764825878437,Lemma 5,proved here,no record,,4.074764825878438,354643,1.80e-16,candidate
+52,26,1,Theorem 4,cot(pi/52) tan(pi/26),2.007344676865683,Lemma 5,proved here,no record,,2.0073446768656833,445938,2.42e-16,candidate
+52,52,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,622076,4.44e-16,candidate
+53,53,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000007,622498,6.66e-16,candidate
+54,3,1,Theorem 4,cot(pi/54) tan(pi/3),29.738163894138086,Lemma 5,proved here,no record,,29.738163894138076,623288,-3.68e-16,candidate
+54,3,4,Theorem 6(d),cot(pi/54) (2 sqrt3),59.476327788276173,Lemma 4(f),proved here,no record,,59.47632778827618,336259,1.09e-16,candidate
+54,6,1,Theorem 4,cot(pi/54) tan(pi/6),9.912721298046028,Lemma 5,proved here,no record,,9.912721298046028,425950,-6.97e-17,candidate
+54,6,3,Theorem 6(d),cot(pi/54) (2/sqrt3),19.825442596092056,Lemma 4(e),proved here,no record,,19.825442596092184,623028,6.38e-15,candidate
+54,9,1,Theorem 4,cot(pi/54) tan(pi/9),6.249127584420319,Lemma 5,proved here,no record,,6.249127584420319,446643,6.38e-17,candidate
+54,18,1,Theorem 4,cot(pi/54) tan(pi/18),3.027417341542584,Lemma 5,proved here,no record,,3.027417341542585,622922,4.12e-16,candidate
+54,27,1,Theorem 4,cot(pi/54) tan(pi/27),2.006807673309586,Lemma 5,proved here,no record,,2.006807673309587,623425,4.11e-16,candidate
+54,54,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,623269,4.44e-16,candidate
+55,5,1,Theorem 4,cot(pi/55) tan(pi/5),12.705775469602628,Lemma 5,proved here,no record,,12.705775469602626,623816,-1.38e-16,candidate
+55,11,1,Theorem 4,cot(pi/55) tan(pi/11),5.134940003366494,Lemma 5,proved here,no record,,5.134940003366495,425863,1.37e-16,candidate
+55,55,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000002,365288,2.22e-16,candidate
+56,4,1,Theorem 4,cot(pi/56) tan(pi/4),17.806649745350263,Lemma 5,proved here,no record,,17.80664974535026,624065,-2.23e-16,candidate
+56,4,2,Theorem 3,cot(pi/56) (1 + sqrt2/2),30.397852530501144,Lemma 4(a),proved here,no record,,30.397852530501137,427442,-2.78e-16,candidate
+56,4,4,Theorem 6(a),cot(pi/56) (2),35.613299490700527,Lemma 4(c),proved here,no record,,35.61329949070076,624071,6.56e-15,candidate
+56,4,5,Theorem 3,cot(pi/56) (1 + sqrt2),42.989055315652024,Lemma 4(b),proved here,no record,,42.989055315652216,685500,4.41e-15,candidate
+56,4,9,Theorem 6(a),cot(pi/56) (3),53.419949236050790,Lemma 4(i),proved here,no record,,53.41994923605964,730079,1.66e-13,candidate
+56,4,16,Theorem 6(a),cot(pi/56) (4),71.226598981401054,[We83],"cited, not read",no record,,71.22659898141431,895069,1.86e-13,candidate
+56,7,1,Theorem 4,cot(pi/56) tan(pi/7),8.575230563356230,Lemma 5,proved here,no record,,8.575230563356229,460966,-1.92e-16,candidate
+56,8,1,Theorem 4,cot(pi/56) tan(pi/8),7.375755824951499,Lemma 5,proved here,no record,,7.3757558249515,624282,1.69e-16,candidate
+56,14,1,Theorem 4,cot(pi/56) tan(pi/14),4.064251605127223,Lemma 5,proved here,no record,,4.064251605127224,624555,3.73e-16,candidate
+56,28,1,Theorem 4,cot(pi/56) tan(pi/28),2.006327576580178,Lemma 5,proved here,no record,,2.0063275765801785,624223,2.26e-16,candidate
+56,56,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000002,624550,2.22e-16,candidate
+57,3,1,Theorem 4,cot(pi/57) tan(pi/3),31.393919551437769,Lemma 5,proved here,no record,,31.393919551437772,625149,8.77e-17,candidate
+57,3,4,Theorem 6(d),cot(pi/57) (2 sqrt3),62.787839102875537,Lemma 4(f),proved here,no record,,62.78783910287558,364593,6.54e-16,candidate
+57,19,1,Theorem 4,cot(pi/57) tan(pi/19),3.024575605285369,Lemma 5,proved here,no record,,3.0245756052853703,395067,3.22e-16,candidate
+57,57,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,624954,4.44e-16,candidate
+58,29,1,Theorem 4,cot(pi/58) tan(pi/29),2.005896609020362,Lemma 5,proved here,no record,,2.005896609020363,335776,5.93e-16,candidate
+58,58,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,625851,4.44e-16,candidate
+59,59,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,369216,4.44e-16,candidate
+60,3,1,Theorem 4,cot(pi/60) tan(pi/3),33.049498209311778,Lemma 5,proved here,no record,,33.04949820931176,449990,-7.05e-16,below (rounding)
+60,3,2,Theorem 6(d),cot(pi/60) (1 + sqrt3),52.130634897039990,Lemma 4(d),proved here,no record,,52.130634897040004,352658,2.36e-16,candidate
+60,3,3,Theorem 6(b),cot(pi/60) (1 + sqrt3),52.130634897039990,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,52.13063489704003,383137,7.82e-16,candidate
+60,3,4,Theorem 6(d),cot(pi/60) (2 sqrt3),66.098996418623557,Lemma 4(f),proved here,no record,,66.098996418624,627177,6.61e-15,candidate
+60,3,5,Theorem 6(d),cot(pi/60) (2 + sqrt3),71.211771584768201,Lemma 4(g),proved here,no record,,71.2117715847686,344033,5.56e-15,candidate
+60,3,6,Theorem 6(b),cot(pi/60) (2 + sqrt3),71.211771584768201,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,71.21177158476863,737369,5.96e-15,candidate
+60,3,9,Theorem 6(d),cot(pi/60) (3 + sqrt3),90.292908272496419,[Me93],"cited, not read",no record,,90.29290827251093,737376,1.61e-13,candidate
+60,3,10,Theorem 6(b),cot(pi/60) (3 + sqrt3),90.292908272496419,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,90.29290827251093,737378,1.61e-13,candidate
+60,3,15,Theorem 6(b),cot(pi/60) (4 + sqrt3),109.374044960224623,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,109.37404496024396,904097,1.77e-13,candidate
+60,3,21,Theorem 6(b),cot(pi/60) (5 + sqrt3),128.455181647952827,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,128.45518164795598,648182,2.45e-14,candidate
+60,3,28,Theorem 6(b),cot(pi/60) (6 + sqrt3),147.536318335681045,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,147.5363183357101,4328050,1.97e-13,candidate
+60,3,36,Theorem 6(b),cot(pi/60) (7 + sqrt3),166.617455023409264,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,166.6174550234431,2401679,2.03e-13,candidate
+60,3,45,Theorem 6(b),cot(pi/60) (8 + sqrt3),185.698591711137482,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,185.69859171116568,5720194,1.52e-13,candidate
+60,3,55,Theorem 6(b),cot(pi/60) (9 + sqrt3),204.779728398865672,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,204.77972839890515,4756217,1.93e-13,candidate
+60,3,66,Theorem 6(b),cot(pi/60) (10 + sqrt3),223.860865086593890,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,223.8608650866344,5391111,1.81e-13,candidate
+60,3,78,Theorem 6(b),cot(pi/60) (11 + sqrt3),242.942001774322108,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,242.94200177437548,4788992,2.20e-13,candidate
+60,3,91,Theorem 6(b),cot(pi/60) (12 + sqrt3),262.023138462050326,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,262.0231384621084,3249730,2.22e-13,candidate
+60,3,105,Theorem 6(b),cot(pi/60) (13 + sqrt3),281.104275149778516,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,281.10427514984144,2061772,2.24e-13,candidate
+60,3,120,Theorem 6(b),cot(pi/60) (14 + sqrt3),300.185411837506763,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,300.1854118375745,2511765,2.26e-13,candidate
+60,3,136,Theorem 6(b),cot(pi/60) (15 + sqrt3),319.266548525234953,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,319.2665485253076,2917332,2.28e-13,candidate
+60,3,153,Theorem 6(b),cot(pi/60) (16 + sqrt3),338.347685212963142,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,338.3476852130406,5872576,2.29e-13,candidate
+60,3,171,Theorem 6(b),cot(pi/60) (17 + sqrt3),357.428821900691389,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,357.42882190077364,2574586,2.30e-13,candidate
+60,3,190,Theorem 6(b),cot(pi/60) (18 + sqrt3),376.509958588419579,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,376.50995858850666,8883304,2.31e-13,candidate
+60,3,210,Theorem 6(b),cot(pi/60) (19 + sqrt3),395.591095276147769,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,395.59109527623986,8248691,2.33e-13,candidate
+60,3,231,Theorem 6(b),cot(pi/60) (20 + sqrt3),414.672231963876015,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,414.67223196397276,8841784,2.33e-13,candidate
+60,3,253,Theorem 6(b),cot(pi/60) (21 + sqrt3),433.753368651604205,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,433.75336865170584,5515839,2.34e-13,candidate
+60,3,276,Theorem 6(b),cot(pi/60) (22 + sqrt3),452.834505339332452,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,452.83450533943886,2509411,2.35e-13,candidate
+60,3,300,Theorem 6(b),cot(pi/60) (23 + sqrt3),471.915642027060642,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,471.9156420271719,9039025,2.36e-13,candidate
+60,3,325,Theorem 6(b),cot(pi/60) (24 + sqrt3),490.996778714788832,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,490.996778714905,8916620,2.37e-13,candidate
+60,3,351,Theorem 6(b),cot(pi/60) (25 + sqrt3),510.077915402517078,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,510.07791540263804,8894312,2.37e-13,candidate
+60,3,378,Theorem 6(b),cot(pi/60) (26 + sqrt3),529.159052090245268,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,529.1590520903711,7847339,2.38e-13,candidate
+60,3,406,Theorem 6(b),cot(pi/60) (27 + sqrt3),548.240188777973458,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,548.2401887781042,2284182,2.38e-13,candidate
+60,3,435,Theorem 6(b),cot(pi/60) (28 + sqrt3),567.321325465701648,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,567.3213254658372,6605585,2.39e-13,candidate
+60,3,465,Theorem 6(b),cot(pi/60) (29 + sqrt3),586.402462153429951,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,586.4024621535704,8947927,2.40e-13,candidate
+60,3,496,Theorem 6(b),cot(pi/60) (30 + sqrt3),605.483598841158141,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,605.4835988413034,7848785,2.40e-13,candidate
+60,4,1,Theorem 4,cot(pi/60) tan(pi/4),19.081136687728211,Lemma 5,proved here,no record,,19.081136687728208,390312,-1.82e-16,candidate
+60,4,4,Theorem 6(a),cot(pi/60) (2),38.162273375456422,Lemma 4(c),proved here,no record,,38.16227337545643,383619,1.90e-16,candidate
+60,4,9,Theorem 6(a),cot(pi/60) (3),57.243410063184633,Lemma 4(i),proved here,no record,,57.24341006319431,736108,1.69e-13,candidate
+60,4,16,Theorem 6(a),cot(pi/60) (4),76.324546750912845,[We83],"cited, not read",no record,,76.32454675092735,903170,1.90e-13,candidate
+60,5,1,Theorem 4,cot(pi/60) tan(pi/5),13.863257286317893,Lemma 5,proved here,no record,,13.863257286317891,383839,-1.24e-16,candidate
+60,6,1,Theorem 4,cot(pi/60) tan(pi/6),11.016499403103927,Lemma 5,proved here,no record,,11.016499403103927,627004,-5.84e-18,candidate
+60,6,2,Theorem 6(d),cot(pi/60) (1/2 + 1/sqrt3),20.557067746968034,Lemma 4(d),proved here,no record,,20.55706774696803,464806,-8.76e-17,candidate
+60,6,3,Theorem 6(d),cot(pi/60) (2/sqrt3),22.032998806207853,Lemma 4(e),proved here,no record,,22.032998806207978,627007,5.64e-15,candidate
+60,6,6,Theorem 6(d),cot(pi/60) (1 + 1/sqrt3),30.097636090832136,Lemma 4(h),proved here,no record,,30.097636090832353,736638,7.14e-15,candidate
+60,6,7,Theorem 6(c),cot(pi/60) (1 + 1/sqrt3),30.097636090832136,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,30.097636090832356,736639,7.26e-15,candidate
+60,6,18,conditional,cot(pi/60) (2 + 1/sqrt3),49.178772778560351,Friedman's 'Trivial' (no proof found),unproved literature claim,no record,,49.17877277857003,903330,1.97e-13,candidate
+60,6,19,Theorem 6(c),cot(pi/60) (2 + 1/sqrt3),49.178772778560351,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,49.17877277857003,903334,1.97e-13,candidate
+60,6,37,Theorem 6(c),cot(pi/60) (3 + 1/sqrt3),68.259909466288562,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,68.25990946629551,5693833,1.02e-13,candidate
+60,6,61,Theorem 6(c),cot(pi/60) (4 + 1/sqrt3),87.341046154016766,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,87.34104615403615,2323205,2.22e-13,candidate
+60,6,91,Theorem 6(c),cot(pi/60) (5 + 1/sqrt3),106.422182841744984,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,106.42218284176924,4336419,2.28e-13,candidate
+60,6,127,Theorem 6(c),cot(pi/60) (6 + 1/sqrt3),125.503319529473188,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,125.50331952950226,2703376,2.32e-13,candidate
+60,6,169,Theorem 6(c),cot(pi/60) (7 + 1/sqrt3),144.584456217201392,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,144.58445621723536,6626395,2.35e-13,candidate
+60,6,217,Theorem 6(c),cot(pi/60) (8 + 1/sqrt3),163.665592904929611,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,163.6655929049684,8347884,2.37e-13,candidate
+60,6,271,Theorem 6(c),cot(pi/60) (9 + 1/sqrt3),182.746729592657829,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,182.7467295927014,9389100,2.38e-13,candidate
+60,6,331,Theorem 6(c),cot(pi/60) (10 + 1/sqrt3),201.827866280386047,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,201.82786628043445,5325154,2.40e-13,candidate
+60,6,397,Theorem 6(c),cot(pi/60) (11 + 1/sqrt3),220.909002968114237,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,220.90900296816753,6038675,2.41e-13,candidate
+60,6,469,Theorem 6(c),cot(pi/60) (12 + 1/sqrt3),239.990139655842455,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,239.99013965590058,8755053,2.42e-13,candidate
+60,10,1,Theorem 4,cot(pi/60) tan(pi/10),6.199837136355215,Lemma 5,proved here,no record,,6.199837136355215,627111,5.06e-19,candidate
+60,12,1,Theorem 4,cot(pi/60) tan(pi/12),5.112775166144642,Lemma 5,proved here,no record,,5.112775166144642,626884,6.89e-17,candidate
+60,15,1,Theorem 4,cot(pi/60) tan(pi/15),4.055820807099223,Lemma 5,proved here,no record,,4.055820807099223,391902,-1.07e-16,candidate
+60,20,1,Theorem 4,cot(pi/60) tan(pi/20),3.022155155041809,Lemma 5,proved here,no record,,3.0221551550418084,330629,-1.78e-16,candidate
+60,30,1,Theorem 4,cot(pi/60) tan(pi/30),2.005508279563517,Lemma 5,proved here,no record,,2.0055082795635166,346195,1.09e-16,candidate
+60,60,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,627176,4.44e-16,candidate
+61,61,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000002,428033,2.22e-16,candidate
+62,31,1,Theorem 4,cot(pi/62) tan(pi/31),2.005157136206203,Lemma 5,proved here,no record,,2.0051571362062033,628642,2.26e-16,candidate
+62,62,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000002,628442,2.22e-16,candidate
+63,3,1,Theorem 4,cot(pi/63) tan(pi/3),34.704925171512038,Lemma 5,proved here,no record,,34.704925171512016,436000,-6.95e-16,below (rounding)
+63,3,4,Theorem 6(d),cot(pi/63) (2 sqrt3),69.409850343024075,Lemma 4(f),proved here,no record,,69.40985034302417,5288659,1.35e-15,candidate
+63,7,1,Theorem 4,cot(pi/63) tan(pi/7),9.649261463451673,Lemma 5,proved here,no record,,9.649261463451673,340389,-8.61e-18,candidate
+63,9,1,Theorem 4,cot(pi/63) tan(pi/9),7.292834418983376,Lemma 5,proved here,no record,,7.292834418983377,628993,1.17e-16,candidate
+63,21,1,Theorem 4,cot(pi/63) tan(pi/21),3.020076427090540,Lemma 5,proved here,no record,,3.0200764270905407,628990,8.66e-17,candidate
+63,63,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,628889,4.44e-16,candidate
+64,4,1,Theorem 4,cot(pi/64) tan(pi/4),20.355467624987188,Lemma 5,proved here,no record,,20.35546762498718,460093,-3.48e-16,candidate
+64,4,2,Theorem 3,cot(pi/64) (1 + sqrt2/2),34.748956816838856,Lemma 4(a),proved here,no record,,34.74895681683888,370451,6.07e-16,candidate
+64,4,4,Theorem 6(a),cot(pi/64) (2),40.710935249974376,Lemma 4(c),proved here,no record,,40.71093524997461,629128,5.76e-15,candidate
+64,4,5,Theorem 3,cot(pi/64) (1 + sqrt2),49.142446008690527,Lemma 4(b),proved here,no record,,49.14244600869099,1026843,9.46e-15,candidate
+64,4,9,Theorem 6(a),cot(pi/64) (3),61.066402874961561,Lemma 4(i),proved here,no record,,61.06640287497026,741293,1.42e-13,candidate
+64,4,16,Theorem 6(a),cot(pi/64) (4),81.421870499948753,[We83],"cited, not read",no record,,81.4218704999618,909549,1.60e-13,candidate
+64,8,1,Theorem 4,cot(pi/64) tan(pi/8),8.431510758716147,Lemma 5,proved here,no record,,8.431510758716147,366448,-6.24e-17,candidate
+64,16,1,Theorem 4,cot(pi/64) tan(pi/16),4.048954254406186,Lemma 5,proved here,no record,,4.048954254406187,364542,1.81e-16,candidate
+64,32,1,Theorem 4,cot(pi/64) tan(pi/32),2.004838572376312,Lemma 5,proved here,no record,,2.004838572376312,629530,3.05e-16,candidate
+64,64,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,629669,4.44e-16,candidate
+65,5,1,Theorem 4,cot(pi/65) tan(pi/5),15.020561555890582,Lemma 5,proved here,no record,,15.020561555890586,629969,2.63e-16,candidate
+65,13,1,Theorem 4,cot(pi/65) tan(pi/13),5.095690577123199,Lemma 5,proved here,no record,,5.095690577123201,630002,2.75e-16,candidate
+65,65,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,630093,4.44e-16,candidate
+66,3,1,Theorem 4,cot(pi/66) tan(pi/3),36.360221137267224,Lemma 5,proved here,no record,,36.3602211372672,462690,-6.66e-16,below (rounding)
+66,3,4,Theorem 6(d),cot(pi/66) (2 sqrt3),72.720442274534449,Lemma 4(f),proved here,no record,,72.72044227453486,630958,5.59e-15,candidate
+66,6,1,Theorem 4,cot(pi/66) tan(pi/6),12.120073712422409,Lemma 5,proved here,no record,,12.120073712422409,468792,-3.04e-17,candidate
+66,6,3,Theorem 6(d),cot(pi/66) (2/sqrt3),24.240147424844817,Lemma 4(e),proved here,no record,,24.24014742484495,630362,5.39e-15,candidate
+66,11,1,Theorem 4,cot(pi/66) tan(pi/11),6.163978659485536,Lemma 5,proved here,no record,,6.163978659485538,630994,4.48e-16,candidate
+66,22,1,Theorem 4,cot(pi/66) tan(pi/22),3.018277836626545,Lemma 5,proved here,no record,,3.0182778366265457,392959,3.67e-16,candidate
+66,33,1,Theorem 4,cot(pi/66) tan(pi/33),2.004548674175773,Lemma 5,proved here,no record,,2.004548674175774,327582,4.92e-16,candidate
+66,66,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,630917,4.44e-16,candidate
+67,67,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000002,447586,2.22e-16,candidate
+68,4,1,Theorem 4,cot(pi/68) tan(pi/4),21.629670104721004,Lemma 5,proved here,no record,,21.629670104720997,458275,-3.23e-16,candidate
+68,4,4,Theorem 6(a),cot(pi/68) (2),43.259340209442009,Lemma 4(c),proved here,no record,,43.259340209442044,458071,8.26e-16,candidate
+68,4,9,Theorem 6(a),cot(pi/68) (3),64.889010314163016,Lemma 4(i),proved here,no record,,64.88901031417349,747922,1.61e-13,candidate
+68,4,16,Theorem 6(a),cot(pi/68) (4),86.518680418884017,[We83],"cited, not read",no record,,86.51868041889973,917575,1.82e-13,candidate
+68,17,1,Theorem 4,cot(pi/68) tan(pi/17),4.043286081330248,Lemma 5,proved here,no record,,4.043286081330249,355027,2.45e-16,candidate
+68,34,1,Theorem 4,cot(pi/68) tan(pi/34),2.004284098915674,Lemma 5,proved here,no record,,2.004284098915675,632260,2.79e-16,candidate
+68,68,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000002,489314,2.22e-16,candidate
+69,3,1,Theorem 4,cot(pi/69) tan(pi/3),38.015403203203483,Lemma 5,proved here,no record,,38.015403203203455,358532,-7.98e-16,below (rounding)
+69,3,4,Theorem 6(d),cot(pi/69) (2 sqrt3),76.030806406406967,Lemma 4(f),proved here,no record,,76.03080640640702,380987,6.97e-16,candidate
+69,23,1,Theorem 4,cot(pi/69) tan(pi/23),3.016711103339087,Lemma 5,proved here,no record,,3.016711103339088,632755,5.08e-16,candidate
+69,69,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000009,457713,8.88e-16,candidate
+70,5,1,Theorem 4,cot(pi/70) tan(pi/5),16.177726347212726,Lemma 5,proved here,no record,,16.177726347212722,633411,-1.92e-16,candidate
+70,7,1,Theorem 4,cot(pi/70) tan(pi/7),10.723092040076690,Lemma 5,proved here,no record,,10.72309204007669,633507,-3.48e-17,candidate
+70,10,1,Theorem 4,cot(pi/70) tan(pi/10),7.234899166751404,Lemma 5,proved here,no record,,7.234899166751403,632865,-8.40e-17,candidate
+70,14,1,Theorem 4,cot(pi/70) tan(pi/14),5.082235831890155,Lemma 5,proved here,no record,,5.082235831890156,383203,1.12e-16,candidate
+70,35,1,Theorem 4,cot(pi/70) tan(pi/35),2.004041977819139,Lemma 5,proved here,no record,,2.0040419778191394,434942,4.04e-16,candidate
+70,70,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000013,344471,1.33e-15,candidate
+71,71,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000007,462005,6.66e-16,candidate
+72,3,1,Theorem 4,cot(pi/72) tan(pi/3),39.670485614528488,Lemma 5,proved here,no record,,39.67048561452846,343878,-6.84e-16,below (rounding)
+72,3,2,Theorem 6(d),cot(pi/72) (1 + sqrt3),62.574251162959683,Lemma 4(d),proved here,no record,,62.57425116295994,634563,4.07e-15,candidate
+72,3,3,Theorem 6(b),cot(pi/72) (1 + sqrt3),62.574251162959683,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,62.57425116295987,394845,2.93e-15,candidate
+72,3,4,Theorem 6(d),cot(pi/72) (2 sqrt3),79.340971229056976,Lemma 4(f),proved here,no record,,79.34097122905702,375872,5.70e-16,candidate
+72,3,5,Theorem 6(d),cot(pi/72) (2 + sqrt3),85.478016711390879,Lemma 4(g),proved here,no record,,85.47801671139123,657779,4.11e-15,candidate
+72,3,6,Theorem 6(b),cot(pi/72) (2 + sqrt3),85.478016711390879,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,85.47801671139129,753273,4.77e-15,candidate
+72,3,9,Theorem 6(d),cot(pi/72) (3 + sqrt3),108.381782259822074,[Me93],"cited, not read",no record,,108.38178225983586,753278,1.27e-13,candidate
+72,3,10,Theorem 6(b),cot(pi/72) (3 + sqrt3),108.381782259822074,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,108.38178225983587,753279,1.27e-13,candidate
+72,3,15,Theorem 6(b),cot(pi/72) (4 + sqrt3),131.285547808253284,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,131.28554780827167,925145,1.40e-13,candidate
+72,3,21,Theorem 6(b),cot(pi/72) (5 + sqrt3),154.189313356684465,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,154.18931335669572,4654475,7.29e-14,candidate
+72,3,28,Theorem 6(b),cot(pi/72) (6 + sqrt3),177.093078905115675,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,177.0930789051169,2624009,6.90e-15,candidate
+72,3,36,Theorem 6(b),cot(pi/72) (7 + sqrt3),199.996844453546885,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,199.99684445356257,4148198,7.85e-14,candidate
+72,3,45,Theorem 6(b),cot(pi/72) (8 + sqrt3),222.900610001978066,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,222.90061000199935,5531252,9.55e-14,candidate
+72,3,55,Theorem 6(b),cot(pi/72) (9 + sqrt3),245.804375550409276,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,245.80437555042855,5780164,7.84e-14,candidate
+72,3,66,Theorem 6(b),cot(pi/72) (10 + sqrt3),268.708141098840485,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,268.70814109888653,5109825,1.71e-13,candidate
+72,3,78,Theorem 6(b),cot(pi/72) (11 + sqrt3),291.611906647271667,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,291.6119066473223,3890194,1.74e-13,candidate
+72,3,91,Theorem 6(b),cot(pi/72) (12 + sqrt3),314.515672195702848,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,314.5156721957581,4018143,1.76e-13,candidate
+72,3,105,Theorem 6(b),cot(pi/72) (13 + sqrt3),337.419437744134086,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,337.41943774419383,2076084,1.77e-13,candidate
+72,3,120,Theorem 6(b),cot(pi/72) (14 + sqrt3),360.323203292565267,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,360.3232032926297,2533687,1.79e-13,candidate
+72,3,136,Theorem 6(b),cot(pi/72) (15 + sqrt3),383.226968840996449,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,383.2269688410655,2935900,1.80e-13,candidate
+72,3,153,Theorem 6(b),cot(pi/72) (16 + sqrt3),406.130734389427630,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,406.1307343895014,6462331,1.82e-13,candidate
+72,3,171,Theorem 6(b),cot(pi/72) (17 + sqrt3),429.034499937858868,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,429.0344999379372,7073087,1.83e-13,candidate
+72,3,190,Theorem 6(b),cot(pi/72) (18 + sqrt3),451.938265486290049,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,451.9382654863729,6029249,1.83e-13,candidate
+72,3,210,Theorem 6(b),cot(pi/72) (19 + sqrt3),474.842031034721231,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,628.3702592591355,10603868,3.23e-01,
+72,3,231,Theorem 6(b),cot(pi/72) (20 + sqrt3),497.745796583152469,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,497.7457965832445,2304412,1.85e-13,candidate
+72,3,253,Theorem 6(b),cot(pi/72) (21 + sqrt3),520.649562131583593,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,520.6495621316803,7972238,1.86e-13,candidate
+72,3,276,Theorem 6(b),cot(pi/72) (22 + sqrt3),543.553327680014831,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,717.2313360662366,10601461,3.20e-01,
+72,3,300,Theorem 6(b),cot(pi/72) (23 + sqrt3),566.457093228446070,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,566.457093228552,4592644,1.87e-13,candidate
+72,3,325,Theorem 6(b),cot(pi/72) (24 + sqrt3),589.360858776877194,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,775.3567870524719,10538829,3.16e-01,
+72,3,351,Theorem 6(b),cot(pi/72) (25 + sqrt3),612.264624325308432,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,805.2334780951987,10586580,3.15e-01,
+72,3,378,Theorem 6(b),cot(pi/72) (26 + sqrt3),635.168389873739670,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,635.1683898738594,5367628,1.89e-13,candidate
+72,3,406,Theorem 6(b),cot(pi/72) (27 + sqrt3),658.072155422170795,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,658.072155422295,670833,1.89e-13,candidate
+72,3,435,Theorem 6(b),cot(pi/72) (28 + sqrt3),680.975920970602033,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,680.975920970731,3210470,1.89e-13,candidate
+72,3,465,Theorem 6(b),cot(pi/72) (29 + sqrt3),703.879686519033271,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,925.4082831115461,10546526,3.15e-01,
+72,3,496,Theorem 6(b),cot(pi/72) (30 + sqrt3),726.783452067464395,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,951.3484078538291,10546646,3.09e-01,
+72,4,1,Theorem 4,cot(pi/72) tan(pi/4),22.903765548431199,Lemma 5,proved here,no record,,22.90376554843119,629668,-4.28e-16,below (rounding)
+72,4,2,Theorem 3,cot(pi/72) (1 + sqrt2/2),39.099173482433720,Lemma 4(a),proved here,no record,,39.09917348243387,391192,3.74e-15,candidate
+72,4,4,Theorem 6(a),cot(pi/72) (2),45.807531096862398,Lemma 4(c),proved here,no record,,45.80753109686264,634060,5.31e-15,candidate
+72,4,5,Theorem 3,cot(pi/72) (1 + sqrt2),55.294581416436245,Lemma 4(b),proved here,no record,,55.294581416436365,631107,2.12e-15,candidate
+72,4,9,Theorem 6(a),cot(pi/72) (3),68.711296645293601,Lemma 4(i),proved here,no record,,68.71129664530278,752759,1.34e-13,candidate
+72,4,16,Theorem 6(a),cot(pi/72) (4),91.615062193724796,[We83],"cited, not read",no record,,91.61506219373858,924504,1.50e-13,candidate
+72,6,1,Theorem 4,cot(pi/72) tan(pi/6),13.223495204842829,Lemma 5,proved here,no record,,13.223495204842829,634531,-1.21e-17,candidate
+72,6,2,Theorem 6(d),cot(pi/72) (1/2 + 1/sqrt3),24.675377979058428,Lemma 4(d),proved here,no record,,24.675377979058446,381966,7.31e-16,candidate
+72,6,3,Theorem 6(d),cot(pi/72) (2/sqrt3),26.446990409685657,Lemma 4(e),proved here,no record,,26.44699040968566,373596,1.22e-16,candidate
+72,6,6,Theorem 6(d),cot(pi/72) (1 + 1/sqrt3),36.127260753274030,Lemma 4(h),proved here,no record,,36.12726075327426,753483,6.36e-15,candidate
+72,6,7,Theorem 6(c),cot(pi/72) (1 + 1/sqrt3),36.127260753274030,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,36.127260753278634,753484,1.28e-13,candidate
+72,6,18,conditional,cot(pi/72) (2 + 1/sqrt3),59.031026301705225,Friedman's 'Trivial' (no proof found),unproved literature claim,no record,,59.031026301714434,925075,1.56e-13,candidate
+72,6,19,Theorem 6(c),cot(pi/72) (2 + 1/sqrt3),59.031026301705225,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,59.031026301714434,925076,1.56e-13,candidate
+72,6,37,Theorem 6(c),cot(pi/72) (3 + 1/sqrt3),81.934791850136421,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,81.93479185013851,4797828,2.55e-14,candidate
+72,6,61,Theorem 6(c),cot(pi/72) (4 + 1/sqrt3),104.838557398567616,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,104.83855739857108,4453138,3.30e-14,candidate
+72,6,91,Theorem 6(c),cot(pi/72) (5 + 1/sqrt3),127.742322946998826,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,127.74232294702185,3998747,1.80e-13,candidate
+72,6,127,Theorem 6(c),cot(pi/72) (6 + 1/sqrt3),150.646088495430007,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,150.64608849545766,2723676,1.83e-13,candidate
+72,6,169,Theorem 6(c),cot(pi/72) (7 + 1/sqrt3),173.549854043861217,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,173.54985404389345,5912137,1.86e-13,candidate
+72,6,217,Theorem 6(c),cot(pi/72) (8 + 1/sqrt3),196.453619592292426,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,196.45361959232932,8344762,1.88e-13,candidate
+72,6,271,Theorem 6(c),cot(pi/72) (9 + 1/sqrt3),219.357385140723608,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,219.35738514076505,8837604,1.89e-13,candidate
+72,6,331,Theorem 6(c),cot(pi/72) (10 + 1/sqrt3),242.261150689154817,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,242.2611506892009,2582903,1.90e-13,candidate
+72,6,397,Theorem 6(c),cot(pi/72) (11 + 1/sqrt3),265.164916237585999,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,265.1649162376367,7558441,1.91e-13,candidate
+72,6,469,Theorem 6(c),cot(pi/72) (12 + 1/sqrt3),288.068681786017180,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,288.06868178607243,2040725,1.92e-13,candidate
+72,8,1,Theorem 4,cot(pi/72) tan(pi/8),9.487050319573852,Lemma 5,proved here,no record,,9.487050319573854,634303,2.05e-16,candidate
+72,9,1,Theorem 4,cot(pi/72) tan(pi/9),8.336288912240677,Lemma 5,proved here,no record,,8.336288912240677,634715,-7.81e-17,candidate
+72,12,1,Theorem 4,cot(pi/72) tan(pi/12),6.137045482333910,Lemma 5,proved here,no record,,6.137045482333911,634107,2.12e-16,candidate
+72,18,1,Theorem 4,cot(pi/72) tan(pi/18),4.038551826009432,Lemma 5,proved here,no record,,4.038551826009433,396127,1.81e-16,candidate
+72,24,1,Theorem 4,cot(pi/72) tan(pi/24),3.015337938607118,Lemma 5,proved here,no record,,3.0153379386071193,634395,2.35e-16,candidate
+72,36,1,Theorem 4,cot(pi/72) tan(pi/36),2.003819837543348,Lemma 5,proved here,no record,,2.003819837543348,634253,3.18e-16,candidate
+72,72,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,634667,4.44e-16,candidate
+73,73,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.000000000000001,428675,1.11e-15,candidate
+74,37,1,Theorem 4,cot(pi/74) tan(pi/37),2.003615536469028,Lemma 5,proved here,no record,,2.0036155364690287,636015,2.97e-16,candidate
+74,74,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.000000000000001,394705,1.11e-15,candidate
+75,3,1,Theorem 4,cot(pi/75) tan(pi/3),41.325480335762279,Lemma 5,proved here,no record,,41.32548033576226,460713,-6.00e-16,below (rounding)
+75,3,4,Theorem 6(d),cot(pi/75) (2 sqrt3),82.650960671524558,Lemma 4(f),proved here,no record,,82.65096067152464,424211,9.48e-16,candidate
+75,5,1,Theorem 4,cot(pi/75) tan(pi/5),17.334779570539006,Lemma 5,proved here,no record,,17.33477957053901,636314,2.61e-16,candidate
+75,15,1,Theorem 4,cot(pi/75) tan(pi/15),5.071445924765365,Lemma 5,proved here,no record,,5.071445924765366,383993,2.39e-16,candidate
+75,25,1,Theorem 4,cot(pi/75) tan(pi/25),3.014127658374773,Lemma 5,proved here,no record,,3.014127658374774,636387,2.95e-16,candidate
+75,75,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000013,453885,1.33e-15,candidate
+76,4,1,Theorem 4,cot(pi/76) tan(pi/4),24.177770864938772,Lemma 5,proved here,no record,,24.17777086493877,331991,-8.84e-17,candidate
+76,4,4,Theorem 6(a),cot(pi/76) (2),48.355541729877544,Lemma 4(c),proved here,no record,,48.35554172987756,348456,3.52e-16,candidate
+76,4,9,Theorem 6(a),cot(pi/76) (3),72.533312594816309,Lemma 4(i),proved here,no record,,72.53331259482731,759045,1.52e-13,candidate
+76,4,16,Theorem 6(a),cot(pi/76) (4),96.711083459755088,[We83],"cited, not read",no record,,96.71108345977159,932551,1.71e-13,candidate
+76,19,1,Theorem 4,cot(pi/76) tan(pi/19),4.034556379784554,Lemma 5,proved here,no record,,4.034556379784555,382559,1.87e-16,candidate
+76,38,1,Theorem 4,cot(pi/76) tan(pi/38),2.003427212662146,Lemma 5,proved here,no record,,2.003427212662146,346470,3.12e-16,candidate
+76,76,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,637052,4.44e-16,candidate
+77,7,1,Theorem 4,cot(pi/77) tan(pi/7),11.796776955386822,Lemma 5,proved here,no record,,11.79677695538682,450449,-1.10e-16,candidate
+77,11,1,Theorem 4,cot(pi/77) tan(pi/11),7.192750842981561,Lemma 5,proved here,no record,,7.192750842981562,391335,1.36e-16,candidate
+77,77,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000002,426214,2.22e-16,candidate
+78,3,1,Theorem 4,cot(pi/78) tan(pi/3),42.980397489647537,Lemma 5,proved here,no record,,42.98039748964753,638165,-1.43e-16,candidate
+78,3,4,Theorem 6(d),cot(pi/78) (2 sqrt3),85.960794979295073,Lemma 4(f),proved here,no record,,85.96079497929507,461713,2.23e-17,candidate
+78,6,1,Theorem 4,cot(pi/78) tan(pi/6),14.326799163215846,Lemma 5,proved here,no record,,14.326799163215847,637823,1.46e-16,candidate
+78,6,3,Theorem 6(d),cot(pi/78) (2/sqrt3),28.653598326431691,Lemma 4(e),proved here,no record,,28.65359832643171,352477,6.42e-16,candidate
+78,13,1,Theorem 4,cot(pi/78) tan(pi/13),6.116285087723688,Lemma 5,proved here,no record,,6.11628508772369,326343,3.29e-16,candidate
+78,26,1,Theorem 4,cot(pi/78) tan(pi/26),3.013055436981770,Lemma 5,proved here,no record,,3.0130554369817717,637694,4.63e-16,candidate
+78,39,1,Theorem 4,cot(pi/78) tan(pi/39),2.003253241124321,Lemma 5,proved here,no record,,2.0032532411243222,638433,4.65e-16,candidate
+78,78,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000007,638212,6.66e-16,candidate
+79,79,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000002,638594,2.22e-16,candidate
+80,4,1,Theorem 4,cot(pi/80) tan(pi/4),25.451699579357079,Lemma 5,proved here,no record,,25.451699579357072,638777,-2.66e-16,candidate
+80,4,2,Theorem 3,cot(pi/80) (1 + sqrt2/2),43.448768944643270,Lemma 4(a),proved here,no record,,43.448768944643426,638779,3.62e-15,candidate
+80,4,4,Theorem 6(a),cot(pi/80) (2),50.903399158714159,Lemma 4(c),proved here,no record,,50.903399158714286,449978,2.53e-15,candidate
+80,4,5,Theorem 3,cot(pi/80) (1 + sqrt2),61.445838309929456,Lemma 4(b),proved here,no record,,61.44583830992968,359022,3.56e-15,candidate
+80,4,9,Theorem 6(a),cot(pi/80) (3),76.355098738071234,Lemma 4(i),proved here,no record,,76.35509873808343,763604,1.60e-13,candidate
+80,4,16,Theorem 6(a),cot(pi/80) (4),101.806798317428317,[We83],"cited, not read",no record,,101.80679831744662,939664,1.80e-13,candidate
+80,5,1,Theorem 4,cot(pi/80) tan(pi/5),18.491742154419072,Lemma 5,proved here,no record,,18.49174215441907,639321,-4.04e-17,candidate
+80,8,1,Theorem 4,cot(pi/80) tan(pi/8),10.542439151215300,Lemma 5,proved here,no record,,10.5424391512153,625842,-6.64e-17,candidate
+80,10,1,Theorem 4,cot(pi/80) tan(pi/10),8.269758495935891,Lemma 5,proved here,no record,,8.269758495935893,435952,1.13e-16,candidate
+80,16,1,Theorem 4,cot(pi/80) tan(pi/16),5.062657817165762,Lemma 5,proved here,no record,,5.062657817165764,639056,3.33e-16,candidate
+80,20,1,Theorem 4,cot(pi/80) tan(pi/20),4.031153193184707,Lemma 5,proved here,no record,,4.031153193184707,638860,8.59e-17,candidate
+80,40,1,Theorem 4,cot(pi/80) tan(pi/40),2.003092198482825,Lemma 5,proved here,no record,,2.003092198482826,344650,1.61e-16,candidate
+80,80,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,375796,4.44e-16,candidate
+81,3,1,Theorem 4,cot(pi/81) tan(pi/3),44.635245698446617,Lemma 5,proved here,no record,,44.63524569844659,384957,-6.99e-16,below (rounding)
+81,3,4,Theorem 6(d),cot(pi/81) (2 sqrt3),89.270491396893235,Lemma 4(f),proved here,no record,,89.27049139689328,643135,4.15e-16,candidate
+81,9,1,Theorem 4,cot(pi/81) tan(pi/9),9.379575219387482,Lemma 5,proved here,no record,,9.379575219387482,462280,-4.81e-17,candidate
+81,27,1,Theorem 4,cot(pi/81) tan(pi/27),3.012101012240303,Lemma 5,proved here,no record,,3.0121010122403042,639796,2.59e-16,candidate
+81,81,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000007,345690,6.66e-16,candidate
+82,41,1,Theorem 4,cot(pi/82) tan(pi/41),2.002942833675346,Lemma 5,proved here,no record,,2.002942833675347,640649,3.95e-16,candidate
+82,82,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,640485,4.44e-16,candidate
+83,83,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,496149,4.44e-16,candidate
+84,3,1,Theorem 4,cot(pi/84) tan(pi/3),46.290032352049842,Lemma 5,proved here,no record,,46.290032352049806,456793,-8.17e-16,below (rounding)
+84,3,2,Theorem 6(d),cot(pi/84) (1 + sqrt3),73.015594991302308,Lemma 4(d),proved here,no record,,73.01559499130254,641587,3.13e-15,candidate
+84,3,3,Theorem 6(b),cot(pi/84) (1 + sqrt3),73.015594991302308,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,73.01559499130252,641588,2.93e-15,candidate
+84,3,4,Theorem 6(d),cot(pi/84) (2 sqrt3),92.580064704099684,Lemma 4(f),proved here,no record,,92.58006470410014,641589,4.86e-15,candidate
+84,3,5,Theorem 6(d),cot(pi/84) (2 + sqrt3),99.741157630554767,Lemma 4(g),proved here,no record,,99.74115763055514,366753,3.67e-15,candidate
+84,3,6,Theorem 6(b),cot(pi/84) (2 + sqrt3),99.741157630554767,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,99.7411576305552,771395,4.24e-15,candidate
+84,3,9,Theorem 6(d),cot(pi/84) (3 + sqrt3),126.466720269807226,[Me93],"cited, not read",no record,,126.46672026982536,771399,1.43e-13,candidate
+84,3,10,Theorem 6(b),cot(pi/84) (3 + sqrt3),126.466720269807226,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,126.46672026982536,771400,1.43e-13,candidate
+84,3,15,Theorem 6(b),cot(pi/84) (4 + sqrt3),153.192282909059685,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,153.19228290908384,948491,1.58e-13,candidate
+84,3,21,Theorem 6(b),cot(pi/84) (5 + sqrt3),179.917845548312158,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,179.91784554833725,4205474,1.39e-13,candidate
+84,3,28,Theorem 6(b),cot(pi/84) (6 + sqrt3),206.643408187564631,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,206.64340818759305,5870509,1.38e-13,candidate
+84,3,36,Theorem 6(b),cot(pi/84) (7 + sqrt3),233.368970826817076,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,233.3689708268584,4463775,1.77e-13,candidate
+84,3,45,Theorem 6(b),cot(pi/84) (8 + sqrt3),260.094533466069549,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,260.0945334661144,5339336,1.72e-13,candidate
+84,3,55,Theorem 6(b),cot(pi/84) (9 + sqrt3),286.820096105322023,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,286.8200961053704,4396281,1.69e-13,candidate
+84,3,66,Theorem 6(b),cot(pi/84) (10 + sqrt3),313.545658744574496,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,313.5456587446349,3864945,1.93e-13,candidate
+84,3,78,Theorem 6(b),cot(pi/84) (11 + sqrt3),340.271221383826912,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,340.2712213838934,3881705,1.95e-13,candidate
+84,3,91,Theorem 6(b),cot(pi/84) (12 + sqrt3),366.996784023079385,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,366.996784023152,4020818,1.98e-13,candidate
+84,3,105,Theorem 6(b),cot(pi/84) (13 + sqrt3),393.722346662331859,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,393.7223466624104,2095221,2.00e-13,candidate
+84,3,120,Theorem 6(b),cot(pi/84) (14 + sqrt3),420.447909301584332,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,420.4479093016689,2563934,2.01e-13,candidate
+84,3,136,Theorem 6(b),cot(pi/84) (15 + sqrt3),447.173471940836805,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,447.1734719409275,2960021,2.03e-13,candidate
+84,3,153,Theorem 6(b),cot(pi/84) (16 + sqrt3),473.899034580089278,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,473.89903458018597,6294710,2.04e-13,candidate
+84,3,171,Theorem 6(b),cot(pi/84) (17 + sqrt3),500.624597219341695,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,500.6245972194446,5959701,2.05e-13,candidate
+84,3,190,Theorem 6(b),cot(pi/84) (18 + sqrt3),527.350159858594225,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,697.0002877563396,10551914,3.22e-01,
+84,3,210,Theorem 6(b),cot(pi/84) (19 + sqrt3),554.075722497846641,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,733.0430963167087,10556830,3.23e-01,
+84,3,231,Theorem 6(b),cot(pi/84) (20 + sqrt3),580.801285137099057,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,580.8012851372201,9678256,2.08e-13,candidate
+84,3,253,Theorem 6(b),cot(pi/84) (21 + sqrt3),607.526847776351588,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,799.5282332246246,10548938,3.16e-01,
+84,3,276,Theorem 6(b),cot(pi/84) (22 + sqrt3),634.252410415604004,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,634.2524104157371,8726970,2.10e-13,candidate
+84,3,300,Theorem 6(b),cot(pi/84) (23 + sqrt3),660.977973054856534,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,660.9779730549956,4375395,2.10e-13,candidate
+84,3,325,Theorem 6(b),cot(pi/84) (24 + sqrt3),687.703535694108950,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,904.5099824039789,10608703,3.15e-01,
+84,3,351,Theorem 6(b),cot(pi/84) (25 + sqrt3),714.429098333361367,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,939.3575266408773,10607878,3.15e-01,
+84,3,378,Theorem 6(b),cot(pi/84) (26 + sqrt3),741.154660972613897,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,975.1519942425524,10607934,3.16e-01,
+84,3,406,Theorem 6(b),cot(pi/84) (27 + sqrt3),767.880223611866313,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,767.8802236120296,2325772,2.13e-13,candidate
+84,3,435,Theorem 6(b),cot(pi/84) (28 + sqrt3),794.605786251118843,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,1044.4583281575265,10549006,3.14e-01,
+84,3,465,Theorem 6(b),cot(pi/84) (29 + sqrt3),821.331348890371260,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,1079.5476038528743,10608781,3.14e-01,
+84,3,496,Theorem 6(b),cot(pi/84) (30 + sqrt3),848.056911529623676,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,1109.8182669757862,10552108,3.09e-01,
+84,4,1,Theorem 4,cot(pi/84) tan(pi/4),26.725562639252463,Lemma 5,proved here,no record,,26.725562639252455,640807,-2.81e-16,candidate
+84,4,4,Theorem 6(a),cot(pi/84) (2),53.451125278504925,Lemma 4(c),proved here,no record,,53.45112527850515,641201,4.24e-15,candidate
+84,4,9,Theorem 6(a),cot(pi/84) (3),80.176687917757391,Lemma 4(i),proved here,no record,,80.17668791776947,770029,1.51e-13,candidate
+84,4,16,Theorem 6(a),cot(pi/84) (4),106.902250557009850,[We83],"cited, not read",no record,,106.90225055702798,947489,1.70e-13,candidate
+84,6,1,Theorem 4,cot(pi/84) tan(pi/6),15.430010784016615,Lemma 5,proved here,no record,,15.430010784016611,641394,-2.41e-16,candidate
+84,6,2,Theorem 6(d),cot(pi/84) (1/2 + 1/sqrt3),28.792792103642846,Lemma 4(d),proved here,no record,,28.79279210364295,641397,3.57e-15,candidate
+84,6,3,Theorem 6(d),cot(pi/84) (2/sqrt3),30.860021568033229,Lemma 4(e),proved here,no record,,30.860021568033236,455465,2.19e-16,candidate
+84,6,6,Theorem 6(d),cot(pi/84) (1 + 1/sqrt3),42.155573423269075,Lemma 4(h),proved here,no record,,42.15557342327512,770329,1.43e-13,candidate
+84,6,7,Theorem 6(c),cot(pi/84) (1 + 1/sqrt3),42.155573423269075,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,42.15557342327512,770330,1.43e-13,candidate
+84,6,18,conditional,cot(pi/84) (2 + 1/sqrt3),68.881136062521534,Friedman's 'Trivial' (no proof found),unproved literature claim,no record,,68.88113606253363,947519,1.75e-13,candidate
+84,6,19,Theorem 6(c),cot(pi/84) (2 + 1/sqrt3),68.881136062521534,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,68.88113606253364,947521,1.76e-13,candidate
+84,6,37,Theorem 6(c),cot(pi/84) (3 + 1/sqrt3),95.606698701774008,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,95.60669870177622,4266769,2.32e-14,candidate
+84,6,61,Theorem 6(c),cot(pi/84) (4 + 1/sqrt3),122.332261341026467,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,122.3322613410507,3460370,1.98e-13,candidate
+84,6,91,Theorem 6(c),cot(pi/84) (5 + 1/sqrt3),149.057823980278926,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,149.0578239803092,4027961,2.03e-13,candidate
+84,6,127,Theorem 6(c),cot(pi/84) (6 + 1/sqrt3),175.783386619531399,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,175.7833866195677,2758026,2.07e-13,candidate
+84,6,169,Theorem 6(c),cot(pi/84) (7 + 1/sqrt3),202.508949258783844,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,202.5089492588262,6934721,2.09e-13,candidate
+84,6,217,Theorem 6(c),cot(pi/84) (8 + 1/sqrt3),229.234511898036317,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,229.23451189808475,7483276,2.11e-13,candidate
+84,6,271,Theorem 6(c),cot(pi/84) (9 + 1/sqrt3),255.960074537288790,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,255.96007453734322,9008820,2.13e-13,candidate
+84,6,331,Theorem 6(c),cot(pi/84) (10 + 1/sqrt3),282.685637176541263,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,282.68563717660174,8532495,2.14e-13,candidate
+84,6,397,Theorem 6(c),cot(pi/84) (11 + 1/sqrt3),309.411199815793680,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,309.41119981586024,9266159,2.15e-13,candidate
+84,6,469,Theorem 6(c),cot(pi/84) (12 + 1/sqrt3),336.136762455046153,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,336.13676245511874,7482585,2.16e-13,candidate
+84,7,1,Theorem 4,cot(pi/84) tan(pi/7),12.870352640414733,Lemma 5,proved here,no record,,12.870352640414731,470985,-1.97e-16,candidate
+84,12,1,Theorem 4,cot(pi/84) tan(pi/12),7.161092926455082,Lemma 5,proved here,no record,,7.1610929264550816,634276,-3.86e-17,candidate
+84,14,1,Theorem 4,cot(pi/84) tan(pi/14),6.099935271814568,Lemma 5,proved here,no record,,6.0999352718145685,641422,1.64e-16,candidate
+84,21,1,Theorem 4,cot(pi/84) tan(pi/21),4.028230426223200,Lemma 5,proved here,no record,,4.0282304262232005,342752,5.35e-17,candidate
+84,28,1,Theorem 4,cot(pi/84) tan(pi/28),3.011247713049146,Lemma 5,proved here,no record,,3.011247713049146,422871,-1.57e-17,candidate
+84,42,1,Theorem 4,cot(pi/84) tan(pi/42),2.002804043493140,Lemma 5,proved here,no record,,2.00280404349314,460008,2.72e-16,candidate
+84,84,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,641664,4.44e-16,candidate
+85,5,1,Theorem 4,cot(pi/85) tan(pi/5),19.648630100473952,Lemma 5,proved here,no record,,19.648630100473948,433018,-9.38e-17,candidate
+85,17,1,Theorem 4,cot(pi/85) tan(pi/17),5.055403342531448,Lemma 5,proved here,no record,,5.05540334253145,641856,5.56e-16,candidate
+85,85,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,642042,4.44e-16,candidate
+86,43,1,Theorem 4,cot(pi/86) tan(pi/43),2.002674852083048,Lemma 5,proved here,no record,,2.0026748520830484,642945,2.75e-16,candidate
+86,86,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,455422,4.44e-16,candidate
+87,3,1,Theorem 4,cot(pi/87) tan(pi/3),47.944763820575155,Lemma 5,proved here,no record,,47.94476382057515,642883,-9.83e-17,candidate
+87,3,4,Theorem 6(d),cot(pi/87) (2 sqrt3),95.889527641150309,Lemma 4(f),proved here,no record,,95.88952764216106,642888,1.05e-11,candidate
+87,29,1,Theorem 4,cot(pi/87) tan(pi/29),3.010481720766866,Lemma 5,proved here,no record,,3.0104817207668675,643228,4.47e-16,candidate
+87,87,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,643158,4.44e-16,candidate
+88,4,1,Theorem 4,cot(pi/88) tan(pi/4),27.999369000789844,Lemma 5,proved here,no record,,27.999369000789837,358155,-1.92e-16,candidate
+88,4,2,Theorem 3,cot(pi/88) (1 + sqrt2/2),47.797912690192746,Lemma 4(a),proved here,no record,,47.79791269019281,642425,1.30e-15,candidate
+88,4,4,Theorem 6(a),cot(pi/88) (2),55.998738001579689,Lemma 4(c),proved here,no record,,55.99873800157973,335816,8.23e-16,candidate
+88,4,5,Theorem 3,cot(pi/88) (1 + sqrt2),67.596456379595651,Lemma 4(b),proved here,no record,,67.59645637959584,453350,2.70e-15,candidate
+88,4,9,Theorem 6(a),cot(pi/88) (3),83.998107002369522,Lemma 4(i),proved here,no record,,83.99810700238369,774834,1.69e-13,candidate
+88,4,16,Theorem 6(a),cot(pi/88) (4),111.997476003159377,[We83],"cited, not read",no record,,111.99747600318061,954439,1.90e-13,candidate
+88,8,1,Theorem 4,cot(pi/88) tan(pi/8),11.597718378015967,Lemma 5,proved here,no record,,11.597718378015967,371802,-7.13e-18,candidate
+88,11,1,Theorem 4,cot(pi/88) tan(pi/11),8.221356524189142,Lemma 5,proved here,no record,,8.221356524189146,643745,3.56e-16,candidate
+88,22,1,Theorem 4,cot(pi/88) tan(pi/22),4.025701507869305,Lemma 5,proved here,no record,,4.0257015078693055,643700,3.00e-16,candidate
+88,44,1,Theorem 4,cot(pi/88) tan(pi/44),2.002554393692114,Lemma 5,proved here,no record,,2.0025543936921153,643425,5.20e-16,candidate
+88,88,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,643827,4.44e-16,candidate
+89,89,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000024,338896,2.44e-15,candidate
+90,3,1,Theorem 4,cot(pi/90) tan(pi/3),49.599445624420888,Lemma 5,proved here,no record,,49.59944562442087,645136,-2.27e-16,candidate
+90,3,4,Theorem 6(d),cot(pi/90) (2 sqrt3),99.198891248841775,Lemma 4(f),proved here,no record,,99.19889124884178,436945,5.97e-17,candidate
+90,5,1,Theorem 4,cot(pi/90) tan(pi/5),20.805455852771317,Lemma 5,proved here,no record,,20.805455852771313,455427,-1.98e-16,candidate
+90,6,1,Theorem 4,cot(pi/90) tan(pi/6),16.533148541473629,Lemma 5,proved here,no record,,16.533148541473626,343324,-1.55e-16,candidate
+90,6,3,Theorem 6(d),cot(pi/90) (2/sqrt3),33.066297082947258,Lemma 4(e),proved here,no record,,33.066297082947386,644469,3.93e-15,candidate
+90,9,1,Theorem 4,cot(pi/90) tan(pi/9),10.422743815889099,Lemma 5,proved here,no record,,10.422743815889099,450974,3.54e-17,candidate
+90,10,1,Theorem 4,cot(pi/90) tan(pi/10),9.304482717933505,Lemma 5,proved here,no record,,9.304482717933505,349203,3.66e-17,candidate
+90,15,1,Theorem 4,cot(pi/90) tan(pi/15),6.086823536928424,Lemma 5,proved here,no record,,6.086823536928425,645161,1.84e-16,candidate
+90,18,1,Theorem 4,cot(pi/90) tan(pi/18),5.049344080179377,Lemma 5,proved here,no record,,5.049344080179378,435585,3.78e-16,candidate
+90,30,1,Theorem 4,cot(pi/90) tan(pi/30),3.009791502175061,Lemma 5,proved here,no record,,3.0097915021750627,644557,3.98e-16,candidate
+90,45,1,Theorem 4,cot(pi/90) tan(pi/45),2.002441898081172,Lemma 5,proved here,no record,,2.0024418980811727,449946,2.79e-16,candidate
+90,90,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,645155,4.44e-16,candidate
+91,7,1,Theorem 4,cot(pi/91) tan(pi/7),13.943844311292544,Lemma 5,proved here,no record,,13.943844311292542,635351,-8.53e-17,candidate
+91,13,1,Theorem 4,cot(pi/91) tan(pi/13),7.136690377927892,Lemma 5,proved here,no record,,7.136690377927893,336379,1.06e-16,candidate
+91,91,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000009,340519,8.88e-16,candidate
+92,4,1,Theorem 4,cot(pi/92) tan(pi/4),29.273126061874155,Lemma 5,proved here,no record,,29.273126061874148,356632,-2.94e-16,candidate
+92,4,4,Theorem 6(a),cot(pi/92) (2),58.546252123748310,Lemma 4(c),proved here,no record,,58.54625212374854,645958,3.83e-15,candidate
+92,4,9,Theorem 6(a),cot(pi/92) (3),87.819378185622469,Lemma 4(i),proved here,no record,,87.81937818563416,781328,1.33e-13,candidate
+92,4,16,Theorem 6(a),cot(pi/92) (4),117.092504247496620,[We83],"cited, not read",no record,,117.09250424751419,962279,1.50e-13,candidate
+92,23,1,Theorem 4,cot(pi/92) tan(pi/23),4.023498567195009,Lemma 5,proved here,no record,,4.02349856719501,646354,1.80e-16,candidate
+92,46,1,Theorem 4,cot(pi/92) tan(pi/46),2.002336678145546,Lemma 5,proved here,no record,,2.002336678145546,646333,2.82e-16,candidate
+92,92,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,646380,4.44e-16,candidate
+93,3,1,Theorem 4,cot(pi/93) tan(pi/3),51.254082571385602,Lemma 5,proved here,no record,,51.254082571385574,384027,-6.04e-16,below (rounding)
+93,3,4,Theorem 6(d),cot(pi/93) (2 sqrt3),102.508165142771205,Lemma 4(f),proved here,no record,,102.5081651427716,721575,3.83e-15,candidate
+93,31,1,Theorem 4,cot(pi/93) tan(pi/31),3.009167369885877,Lemma 5,proved here,no record,,3.0091673698858785,646746,4.68e-16,candidate
+93,93,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000013,334821,1.33e-15,candidate
+94,47,1,Theorem 4,cot(pi/94) tan(pi/47),2.002238119369054,Lemma 5,proved here,no record,,2.0022381193690544,453549,2.85e-16,candidate
+94,94,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000009,352102,8.88e-16,candidate
+95,5,1,Theorem 4,cot(pi/95) tan(pi/5),21.962229234500366,Lemma 5,proved here,no record,,21.962229234500366,647653,-4.88e-17,candidate
+95,19,1,Theorem 4,cot(pi/95) tan(pi/19),5.044230350491733,Lemma 5,proved here,no record,,5.044230350491734,519290,1.41e-16,candidate
+95,95,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,647821,4.44e-16,candidate
+96,3,1,Theorem 4,cot(pi/96) tan(pi/3),52.908678868063717,Lemma 5,proved here,no record,,52.90867886806371,648362,-1.21e-16,candidate
+96,3,2,Theorem 6(d),cot(pi/96) (1 + sqrt3),83.455518855007767,Lemma 4(d),proved here,no record,,83.455518855008,648364,2.73e-15,candidate
+96,3,3,Theorem 6(b),cot(pi/96) (1 + sqrt3),83.455518855007767,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,83.45551885500802,648365,3.07e-15,candidate
+96,3,4,Theorem 6(d),cot(pi/96) (2 sqrt3),105.817357736127434,Lemma 4(f),proved here,no record,,105.8173577361277,350867,2.56e-15,candidate
+96,3,5,Theorem 6(d),cot(pi/96) (2 + sqrt3),114.002358841951818,Lemma 4(g),proved here,no record,,114.00235884195222,368625,3.49e-15,candidate
+96,3,6,Theorem 6(b),cot(pi/96) (2 + sqrt3),114.002358841951818,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,114.002358841965,786594,1.16e-13,candidate
+96,3,9,Theorem 6(d),cot(pi/96) (3 + sqrt3),144.549198828895868,[Me93],"cited, not read",no record,,144.54919882891565,786598,1.37e-13,candidate
+96,3,10,Theorem 6(b),cot(pi/96) (3 + sqrt3),144.549198828895868,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,144.54919882891565,786599,1.37e-13,candidate
+96,3,15,Theorem 6(b),cot(pi/96) (4 + sqrt3),175.096038815839933,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,175.0960388158663,970325,1.51e-13,candidate
+96,3,21,Theorem 6(b),cot(pi/96) (5 + sqrt3),205.642878802783969,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,205.6428788028001,5290209,7.85e-14,candidate
+96,3,28,Theorem 6(b),cot(pi/96) (6 + sqrt3),236.189718789728033,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,236.18971878972926,3416194,5.23e-15,candidate
+96,3,36,Theorem 6(b),cot(pi/96) (7 + sqrt3),266.736558776672098,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,266.7365587767105,5034393,1.44e-13,candidate
+96,3,45,Theorem 6(b),cot(pi/96) (8 + sqrt3),297.283398763616105,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,297.2833987636688,5495254,1.77e-13,candidate
+96,3,55,Theorem 6(b),cot(pi/96) (9 + sqrt3),327.830238750560170,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,327.8302387506196,4331108,1.81e-13,candidate
+96,3,66,Theorem 6(b),cot(pi/96) (10 + sqrt3),358.377078737504235,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,358.37707873757023,3533256,1.84e-13,candidate
+96,3,78,Theorem 6(b),cot(pi/96) (11 + sqrt3),388.923918724448299,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,388.9239187245209,3872047,1.87e-13,candidate
+96,3,91,Theorem 6(b),cot(pi/96) (12 + sqrt3),419.470758711392307,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,419.4707587114716,4025005,1.89e-13,candidate
+96,3,105,Theorem 6(b),cot(pi/96) (13 + sqrt3),450.017598698336371,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,450.0175986984221,2115771,1.90e-13,candidate
+96,3,120,Theorem 6(b),cot(pi/96) (14 + sqrt3),480.564438685280436,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,480.56443868537286,2404501,1.92e-13,candidate
+96,3,136,Theorem 6(b),cot(pi/96) (15 + sqrt3),511.111278672224500,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,511.11127867232346,2991883,1.94e-13,candidate
+96,3,153,Theorem 6(b),cot(pi/96) (16 + sqrt3),541.658118659168508,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,541.6581186592742,6330575,1.95e-13,candidate
+96,3,171,Theorem 6(b),cot(pi/96) (17 + sqrt3),572.204958646112573,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,572.2049586462248,5990652,1.96e-13,candidate
+96,3,190,Theorem 6(b),cot(pi/96) (18 + sqrt3),602.751798633056637,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,602.7517986331756,7369039,1.97e-13,candidate
+96,3,210,Theorem 6(b),cot(pi/96) (19 + sqrt3),633.298638620000702,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,633.2986386201262,8802170,1.98e-13,candidate
+96,3,231,Theorem 6(b),cot(pi/96) (20 + sqrt3),663.845478606944766,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,663.8454786070768,9014868,1.99e-13,candidate
+96,3,253,Theorem 6(b),cot(pi/96) (21 + sqrt3),694.392318593888831,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,694.3923185940276,8464273,2.00e-13,candidate
+96,3,276,Theorem 6(b),cot(pi/96) (22 + sqrt3),724.939158580832782,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,724.9391585809782,8925682,2.01e-13,candidate
+96,3,300,Theorem 6(b),cot(pi/96) (23 + sqrt3),755.485998567776846,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,755.4859985679287,2317549,2.01e-13,candidate
+96,3,325,Theorem 6(b),cot(pi/96) (24 + sqrt3),786.032838554720911,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,786.0328385548796,8374755,2.02e-13,candidate
+96,3,351,Theorem 6(b),cot(pi/96) (25 + sqrt3),816.579678541664975,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,816.57967854183,4853108,2.02e-13,candidate
+96,3,378,Theorem 6(b),cot(pi/96) (26 + sqrt3),847.126518528609040,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,847.1265185287807,3543760,2.03e-13,candidate
+96,3,406,Theorem 6(b),cot(pi/96) (27 + sqrt3),877.673358515553105,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,877.6733585157313,7250138,2.03e-13,candidate
+96,3,435,Theorem 6(b),cot(pi/96) (28 + sqrt3),908.220198502497169,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,908.2201985026821,3481334,2.04e-13,candidate
+96,3,465,Theorem 6(b),cot(pi/96) (29 + sqrt3),938.767038489441234,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,938.7670384896327,7393715,2.04e-13,candidate
+96,3,496,Theorem 6(b),cot(pi/96) (30 + sqrt3),969.313878476385185,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,969.3138784765835,5302908,2.04e-13,candidate
+96,4,1,Theorem 4,cot(pi/96) tan(pi/4),30.546839986944050,Lemma 5,proved here,no record,,30.546839986944047,347053,-1.32e-16,candidate
+96,4,2,Theorem 3,cot(pi/96) (1 + sqrt2/2),52.146717685532579,Lemma 4(a),proved here,no record,,52.14671768553264,356173,1.24e-15,candidate
+96,4,4,Theorem 6(a),cot(pi/96) (2),61.093679973888101,Lemma 4(c),proved here,no record,,61.09367997388835,647874,4.06e-15,candidate
+96,4,5,Theorem 3,cot(pi/96) (1 + sqrt2),73.746595384121107,Lemma 4(b),proved here,no record,,73.7465953841212,433721,1.38e-15,candidate
+96,4,9,Theorem 6(a),cot(pi/96) (3),91.640519960832151,Lemma 4(i),proved here,no record,,91.64051996084534,786057,1.44e-13,candidate
+96,4,16,Theorem 6(a),cot(pi/96) (4),122.187359947776201,[We83],"cited, not read",no record,,122.187359947796,969589,1.62e-13,candidate
+96,6,1,Theorem 4,cot(pi/96) tan(pi/6),17.636226289354571,Lemma 5,proved here,no record,,17.636226289354575,648266,1.47e-16,candidate
+96,6,2,Theorem 6(d),cot(pi/96) (1/2 + 1/sqrt3),32.909646282826600,Lemma 4(d),proved here,no record,,32.9096462828267,451291,3.09e-15,candidate
+96,6,3,Theorem 6(d),cot(pi/96) (2/sqrt3),35.272452578709142,Lemma 4(e),proved here,no record,,35.27245257870927,648268,3.57e-15,candidate
+96,6,6,Theorem 6(d),cot(pi/96) (1 + 1/sqrt3),48.183066276298625,Lemma 4(h),proved here,no record,,48.18306627630523,786738,1.37e-13,candidate
+96,6,7,Theorem 6(c),cot(pi/96) (1 + 1/sqrt3),48.183066276298625,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,48.18306627630523,786741,1.37e-13,candidate
+96,6,18,conditional,cot(pi/96) (2 + 1/sqrt3),78.729906263242668,Friedman's 'Trivial' (no proof found),unproved literature claim,no record,,78.72990626325588,969677,1.68e-13,candidate
+96,6,19,Theorem 6(c),cot(pi/96) (2 + 1/sqrt3),78.729906263242668,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,78.72990626325588,969679,1.68e-13,candidate
+96,6,37,Theorem 6(c),cot(pi/96) (3 + 1/sqrt3),109.276746250186719,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,109.27674625020656,3619357,1.81e-13,candidate
+96,6,61,Theorem 6(c),cot(pi/96) (4 + 1/sqrt3),139.823586237130769,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,139.8235862371572,3455883,1.89e-13,candidate
+96,6,91,Theorem 6(c),cot(pi/96) (5 + 1/sqrt3),170.370426224074833,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,170.37042622410786,4023300,1.94e-13,candidate
+96,6,127,Theorem 6(c),cot(pi/96) (6 + 1/sqrt3),200.917266211018870,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,200.91726621105855,2793048,1.97e-13,candidate
+96,6,169,Theorem 6(c),cot(pi/96) (7 + 1/sqrt3),231.464106197962934,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,231.4641061980092,6147749,2.00e-13,candidate
+96,6,217,Theorem 6(c),cot(pi/96) (8 + 1/sqrt3),262.010946184906970,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,262.0109461849599,3312518,2.02e-13,candidate
+96,6,271,Theorem 6(c),cot(pi/96) (9 + 1/sqrt3),292.557786171851035,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,292.5577861719105,5606349,2.03e-13,candidate
+96,6,331,Theorem 6(c),cot(pi/96) (10 + 1/sqrt3),323.104626158795099,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,323.10462615886115,7876838,2.04e-13,candidate
+96,6,397,Theorem 6(c),cot(pi/96) (11 + 1/sqrt3),353.651466145739107,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,353.6514661458118,7881023,2.06e-13,candidate
+96,6,469,Theorem 6(c),cot(pi/96) (12 + 1/sqrt3),384.198306132683172,[Ol61] (Oler's inequality),"proved here; cites Oler's inequality [FG69, read]",no record,,384.19830613276247,8911323,2.06e-13,candidate
+96,8,1,Theorem 4,cot(pi/96) tan(pi/8),12.652915410233003,Lemma 5,proved here,no record,,12.652915410233005,372683,1.18e-16,candidate
+96,12,1,Theorem 4,cot(pi/96) tan(pi/12),8.185001105824385,Lemma 5,proved here,no record,,8.185001105824387,647900,2.36e-16,candidate
+96,16,1,Theorem 4,cot(pi/96) tan(pi/16),6.076144257770642,Lemma 5,proved here,no record,,6.076144257770645,436887,3.97e-16,candidate
+96,24,1,Theorem 4,cot(pi/96) tan(pi/24),4.021567777683718,Lemma 5,proved here,no record,,4.021567777683719,390367,1.20e-16,candidate
+96,32,1,Theorem 4,cot(pi/96) tan(pi/32),3.008601138440861,Lemma 5,proved here,no record,,3.0086011384408615,648195,3.28e-16,candidate
+96,48,1,Theorem 4,cot(pi/96) tan(pi/48),2.002145670807300,Lemma 5,proved here,no record,,2.0021456708073,389080,1.92e-16,candidate
+96,96,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000009,470158,8.88e-16,candidate
+97,97,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000009,341132,8.88e-16,candidate
+98,7,1,Theorem 4,cot(pi/98) tan(pi/7),15.017269976623158,Lemma 5,proved here,no record,,15.017269976623158,363876,3.41e-17,candidate
+98,14,1,Theorem 4,cot(pi/98) tan(pi/14),7.117472020860935,Lemma 5,proved here,no record,,7.117472020860937,649105,3.43e-16,candidate
+98,49,1,Theorem 4,cot(pi/98) tan(pi/49),2.002058837351813,Lemma 5,proved here,no record,,2.002058837351813,363653,2.72e-16,candidate
+98,98,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,376652,4.44e-16,candidate
+99,3,1,Theorem 4,cot(pi/99) tan(pi/3),54.563238210976820,Lemma 5,proved here,no record,,54.563238210976806,649622,-2.72e-16,candidate
+99,3,4,Theorem 6(d),cot(pi/99) (2 sqrt3),109.126476421953640,Lemma 4(f),proved here,no record,,109.12647642195418,1658438,4.94e-15,candidate
+99,9,1,Theorem 4,cot(pi/99) tan(pi/9),11.465826814772639,Lemma 5,proved here,no record,,11.46582681477264,375454,1.02e-16,candidate
+99,11,1,Theorem 4,cot(pi/99) tan(pi/11),9.249851222169013,Lemma 5,proved here,no record,,9.249851222169015,649663,1.95e-16,candidate
+99,33,1,Theorem 4,cot(pi/99) tan(pi/33),3.008085852988596,Lemma 5,proved here,no record,,3.0080858529885974,456891,4.50e-16,candidate
+99,99,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000007,449221,6.66e-16,candidate
+100,4,1,Theorem 4,cot(pi/100) tan(pi/4),31.820515953773960,Lemma 5,proved here,no record,,31.820515953773956,307839,-5.96e-17,candidate
+100,4,4,Theorem 6(a),cot(pi/100) (2),63.641031907547919,Lemma 4(c),proved here,no record,,63.641031907547934,360866,2.75e-16,candidate
+100,4,9,Theorem 6(a),cot(pi/100) (3),95.461547861321876,Lemma 4(i),proved here,no record,,95.46154786133728,792329,1.61e-13,candidate
+100,4,16,Theorem 6(a),cot(pi/100) (4),127.282063815095839,[We83],"cited, not read",no record,,127.28206381511895,983365,1.82e-13,candidate
+100,5,1,Theorem 4,cot(pi/100) tan(pi/5),23.118958103489849,Lemma 5,proved here,no record,,23.118958103489845,307835,-1.52e-16,candidate
+100,10,1,Theorem 4,cot(pi/100) tan(pi/10),10.339112377674583,Lemma 5,proved here,no record,,10.339112377674585,307796,1.02e-16,candidate
+100,20,1,Theorem 4,cot(pi/100) tan(pi/20),5.039874610176467,Lemma 5,proved here,no record,,5.039874610176467,307691,6.50e-17,candidate
+100,25,1,Theorem 4,cot(pi/100) tan(pi/25),4.019866002274733,Lemma 5,proved here,no record,,4.019866002274735,307649,3.48e-16,candidate
+100,50,1,Theorem 4,cot(pi/100) tan(pi/50),2.001977173071142,Lemma 5,proved here,no record,,2.001977173071143,307317,3.79e-16,candidate
+100,100,1,Theorem 4,1,1.000000000000000,Lemma 5,proved here,no record,,1.0000000000000004,301629,4.44e-16,candidate

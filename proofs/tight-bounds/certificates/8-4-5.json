@@ -1,0 +1,15 @@
+{
+  "claim": "Five regular octagons of side 1 pack in a square of side 3 + 2*sqrt(2), the smallest possible.",
+  "problem": { "N": 8, "M": 4, "P": 5 },
+  "field": { "sqrt": 2 },
+  "size": ["3", "2"],
+  "container": { "cx": ["0", "0"], "cy": ["0", "0"], "phi_over_pi": "0" },
+  "pieces": [
+    { "x": ["0", "0"], "y": ["0", "0"], "theta_over_pi": "1/8" },
+    { "x": ["1", "1/2"], "y": ["1", "1/2"], "theta_over_pi": "1/8" },
+    { "x": ["-1", "-1/2"], "y": ["1", "1/2"], "theta_over_pi": "1/8" },
+    { "x": ["-1", "-1/2"], "y": ["-1", "-1/2"], "theta_over_pi": "1/8" },
+    { "x": ["1", "1/2"], "y": ["-1", "-1/2"], "theta_over_pi": "1/8" }
+  ],
+  "bound": { "cot_n": 8, "disk": ["1", "1"] }
+}

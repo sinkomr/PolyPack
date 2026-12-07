@@ -1,0 +1,36 @@
+{
+ "literature_best_known_checked": 2818,
+ "literature_candidates": [
+  {
+   "N": 8,
+   "M": 4,
+   "P": 2,
+   "display": "4.12132+",
+   "citation": "s = 2 + 3\u221a2/2 = 4.12132+ Found by Jonathan Viquerat in May 2026.",
+   "bound_lo": 4.12132034355964,
+   "bound_hi": 4.121320343559645,
+   "rule": "inscribed disk",
+   "ingredient": "proven 0/4/2",
+   "rel_gap": 1.2048672808808248e-05
+  },
+  {
+   "N": 8,
+   "M": 4,
+   "P": 5,
+   "display": "5.82842+",
+   "citation": "s = 3 + 2\u221a2 = 5.82842+ Found by Jonathan Viquerat in May 2026.",
+   "bound_lo": 5.828427124746187,
+   "bound_hi": 5.8284271247461925,
+   "rule": "inscribed disk",
+   "ingredient": "proven 0/4/5",
+   "rel_gap": 7.356230573902008e-06
+  }
+ ],
+ "literature_below": [],
+ "literature_all_statuses_below": [],
+ "site_pairs": 9801,
+ "site_entries_checked": 4900200,
+ "site_candidates": 994,
+ "site_below": 15,
+ "exact_disk_values_checked": 39
+}

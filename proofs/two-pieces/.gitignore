@@ -1,0 +1,2 @@
+# bytecode caches written when the Python checks run
+__pycache__/

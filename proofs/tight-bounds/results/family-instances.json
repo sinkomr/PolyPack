@@ -1,0 +1,7394 @@
+[
+{
+"family": "sq_2",
+"group": "Theorem 3: two in a square",
+"lower_bound": "Lemma 4(a)",
+"N": 8,
+"M": 4,
+"P": 2,
+"D": "1 + sqrt2/2",
+"D_value": [
+"1",
+"1/2",
+2
+]
+},
+{
+"family": "sq_2",
+"group": "Theorem 3: two in a square",
+"lower_bound": "Lemma 4(a)",
+"N": 16,
+"M": 4,
+"P": 2,
+"D": "1 + sqrt2/2",
+"D_value": [
+"1",
+"1/2",
+2
+]
+},
+{
+"family": "sq_2",
+"group": "Theorem 3: two in a square",
+"lower_bound": "Lemma 4(a)",
+"N": 24,
+"M": 4,
+"P": 2,
+"D": "1 + sqrt2/2",
+"D_value": [
+"1",
+"1/2",
+2
+]
+},
+{
+"family": "sq_2",
+"group": "Theorem 3: two in a square",
+"lower_bound": "Lemma 4(a)",
+"N": 32,
+"M": 4,
+"P": 2,
+"D": "1 + sqrt2/2",
+"D_value": [
+"1",
+"1/2",
+2
+]
+},
+{
+"family": "sq_2",
+"group": "Theorem 3: two in a square",
+"lower_bound": "Lemma 4(a)",
+"N": 40,
+"M": 4,
+"P": 2,
+"D": "1 + sqrt2/2",
+"D_value": [
+"1",
+"1/2",
+2
+]
+},
+{
+"family": "sq_2",
+"group": "Theorem 3: two in a square",
+"lower_bound": "Lemma 4(a)",
+"N": 48,
+"M": 4,
+"P": 2,
+"D": "1 + sqrt2/2",
+"D_value": [
+"1",
+"1/2",
+2
+]
+},
+{
+"family": "sq_2",
+"group": "Theorem 3: two in a square",
+"lower_bound": "Lemma 4(a)",
+"N": 56,
+"M": 4,
+"P": 2,
+"D": "1 + sqrt2/2",
+"D_value": [
+"1",
+"1/2",
+2
+]
+},
+{
+"family": "sq_2",
+"group": "Theorem 3: two in a square",
+"lower_bound": "Lemma 4(a)",
+"N": 64,
+"M": 4,
+"P": 2,
+"D": "1 + sqrt2/2",
+"D_value": [
+"1",
+"1/2",
+2
+]
+},
+{
+"family": "sq_2",
+"group": "Theorem 3: two in a square",
+"lower_bound": "Lemma 4(a)",
+"N": 72,
+"M": 4,
+"P": 2,
+"D": "1 + sqrt2/2",
+"D_value": [
+"1",
+"1/2",
+2
+]
+},
+{
+"family": "sq_2",
+"group": "Theorem 3: two in a square",
+"lower_bound": "Lemma 4(a)",
+"N": 80,
+"M": 4,
+"P": 2,
+"D": "1 + sqrt2/2",
+"D_value": [
+"1",
+"1/2",
+2
+]
+},
+{
+"family": "sq_2",
+"group": "Theorem 3: two in a square",
+"lower_bound": "Lemma 4(a)",
+"N": 88,
+"M": 4,
+"P": 2,
+"D": "1 + sqrt2/2",
+"D_value": [
+"1",
+"1/2",
+2
+]
+},
+{
+"family": "sq_2",
+"group": "Theorem 3: two in a square",
+"lower_bound": "Lemma 4(a)",
+"N": 96,
+"M": 4,
+"P": 2,
+"D": "1 + sqrt2/2",
+"D_value": [
+"1",
+"1/2",
+2
+]
+},
+{
+"family": "sq_5",
+"group": "Theorem 3: five in a square",
+"lower_bound": "Lemma 4(b)",
+"N": 8,
+"M": 4,
+"P": 5,
+"D": "1 + sqrt2",
+"D_value": [
+"1",
+"1",
+2
+]
+},
+{
+"family": "sq_5",
+"group": "Theorem 3: five in a square",
+"lower_bound": "Lemma 4(b)",
+"N": 16,
+"M": 4,
+"P": 5,
+"D": "1 + sqrt2",
+"D_value": [
+"1",
+"1",
+2
+]
+},
+{
+"family": "sq_5",
+"group": "Theorem 3: five in a square",
+"lower_bound": "Lemma 4(b)",
+"N": 24,
+"M": 4,
+"P": 5,
+"D": "1 + sqrt2",
+"D_value": [
+"1",
+"1",
+2
+]
+},
+{
+"family": "sq_5",
+"group": "Theorem 3: five in a square",
+"lower_bound": "Lemma 4(b)",
+"N": 32,
+"M": 4,
+"P": 5,
+"D": "1 + sqrt2",
+"D_value": [
+"1",
+"1",
+2
+]
+},
+{
+"family": "sq_5",
+"group": "Theorem 3: five in a square",
+"lower_bound": "Lemma 4(b)",
+"N": 40,
+"M": 4,
+"P": 5,
+"D": "1 + sqrt2",
+"D_value": [
+"1",
+"1",
+2
+]
+},
+{
+"family": "sq_5",
+"group": "Theorem 3: five in a square",
+"lower_bound": "Lemma 4(b)",
+"N": 48,
+"M": 4,
+"P": 5,
+"D": "1 + sqrt2",
+"D_value": [
+"1",
+"1",
+2
+]
+},
+{
+"family": "sq_5",
+"group": "Theorem 3: five in a square",
+"lower_bound": "Lemma 4(b)",
+"N": 56,
+"M": 4,
+"P": 5,
+"D": "1 + sqrt2",
+"D_value": [
+"1",
+"1",
+2
+]
+},
+{
+"family": "sq_5",
+"group": "Theorem 3: five in a square",
+"lower_bound": "Lemma 4(b)",
+"N": 64,
+"M": 4,
+"P": 5,
+"D": "1 + sqrt2",
+"D_value": [
+"1",
+"1",
+2
+]
+},
+{
+"family": "sq_5",
+"group": "Theorem 3: five in a square",
+"lower_bound": "Lemma 4(b)",
+"N": 72,
+"M": 4,
+"P": 5,
+"D": "1 + sqrt2",
+"D_value": [
+"1",
+"1",
+2
+]
+},
+{
+"family": "sq_5",
+"group": "Theorem 3: five in a square",
+"lower_bound": "Lemma 4(b)",
+"N": 80,
+"M": 4,
+"P": 5,
+"D": "1 + sqrt2",
+"D_value": [
+"1",
+"1",
+2
+]
+},
+{
+"family": "sq_5",
+"group": "Theorem 3: five in a square",
+"lower_bound": "Lemma 4(b)",
+"N": 88,
+"M": 4,
+"P": 5,
+"D": "1 + sqrt2",
+"D_value": [
+"1",
+"1",
+2
+]
+},
+{
+"family": "sq_5",
+"group": "Theorem 3: five in a square",
+"lower_bound": "Lemma 4(b)",
+"N": 96,
+"M": 4,
+"P": 5,
+"D": "1 + sqrt2",
+"D_value": [
+"1",
+"1",
+2
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 8,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 12,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 16,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 20,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 24,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 28,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 32,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 36,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 40,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 44,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 48,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 52,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 56,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 60,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 64,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 68,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 72,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 76,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 80,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 84,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 88,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 92,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 96,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_2",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(c)",
+"N": 100,
+"M": 4,
+"P": 4,
+"D": "2",
+"D_value": [
+"2",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 8,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 12,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 16,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 20,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 24,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 28,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 32,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 36,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 40,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 44,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 48,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 52,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 56,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 60,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 64,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 68,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 72,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 76,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 80,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 84,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 88,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 92,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 96,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_3",
+"group": "Theorem 6(a): grids",
+"lower_bound": "Lemma 4(i)",
+"N": 100,
+"M": 4,
+"P": 9,
+"D": "3",
+"D_value": [
+"3",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 8,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 12,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 16,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 20,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 24,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 28,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 32,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 36,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 40,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 44,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 48,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 52,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 56,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 60,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 64,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 68,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 72,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 76,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 80,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 84,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 88,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 92,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 96,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "grid_4",
+"group": "Theorem 6(a): grids",
+"lower_bound": "[We83]",
+"N": 100,
+"M": 4,
+"P": 16,
+"D": "4",
+"D_value": [
+"4",
+"0",
+3
+]
+},
+{
+"family": "T_2",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 3,
+"D": "1 + sqrt3",
+"D_value": [
+"1",
+"1",
+3
+]
+},
+{
+"family": "T_2",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 3,
+"D": "1 + sqrt3",
+"D_value": [
+"1",
+"1",
+3
+]
+},
+{
+"family": "T_2",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 3,
+"D": "1 + sqrt3",
+"D_value": [
+"1",
+"1",
+3
+]
+},
+{
+"family": "T_2",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 3,
+"D": "1 + sqrt3",
+"D_value": [
+"1",
+"1",
+3
+]
+},
+{
+"family": "T_2",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 3,
+"D": "1 + sqrt3",
+"D_value": [
+"1",
+"1",
+3
+]
+},
+{
+"family": "T_2",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 3,
+"D": "1 + sqrt3",
+"D_value": [
+"1",
+"1",
+3
+]
+},
+{
+"family": "T_2",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 3,
+"D": "1 + sqrt3",
+"D_value": [
+"1",
+"1",
+3
+]
+},
+{
+"family": "T_2",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 3,
+"D": "1 + sqrt3",
+"D_value": [
+"1",
+"1",
+3
+]
+},
+{
+"family": "T_3",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 6,
+"D": "2 + sqrt3",
+"D_value": [
+"2",
+"1",
+3
+]
+},
+{
+"family": "T_3",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 6,
+"D": "2 + sqrt3",
+"D_value": [
+"2",
+"1",
+3
+]
+},
+{
+"family": "T_3",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 6,
+"D": "2 + sqrt3",
+"D_value": [
+"2",
+"1",
+3
+]
+},
+{
+"family": "T_3",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 6,
+"D": "2 + sqrt3",
+"D_value": [
+"2",
+"1",
+3
+]
+},
+{
+"family": "T_3",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 6,
+"D": "2 + sqrt3",
+"D_value": [
+"2",
+"1",
+3
+]
+},
+{
+"family": "T_3",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 6,
+"D": "2 + sqrt3",
+"D_value": [
+"2",
+"1",
+3
+]
+},
+{
+"family": "T_3",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 6,
+"D": "2 + sqrt3",
+"D_value": [
+"2",
+"1",
+3
+]
+},
+{
+"family": "T_3",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 6,
+"D": "2 + sqrt3",
+"D_value": [
+"2",
+"1",
+3
+]
+},
+{
+"family": "T_4",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 10,
+"D": "3 + sqrt3",
+"D_value": [
+"3",
+"1",
+3
+]
+},
+{
+"family": "T_4",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 10,
+"D": "3 + sqrt3",
+"D_value": [
+"3",
+"1",
+3
+]
+},
+{
+"family": "T_4",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 10,
+"D": "3 + sqrt3",
+"D_value": [
+"3",
+"1",
+3
+]
+},
+{
+"family": "T_4",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 10,
+"D": "3 + sqrt3",
+"D_value": [
+"3",
+"1",
+3
+]
+},
+{
+"family": "T_4",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 10,
+"D": "3 + sqrt3",
+"D_value": [
+"3",
+"1",
+3
+]
+},
+{
+"family": "T_4",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 10,
+"D": "3 + sqrt3",
+"D_value": [
+"3",
+"1",
+3
+]
+},
+{
+"family": "T_4",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 10,
+"D": "3 + sqrt3",
+"D_value": [
+"3",
+"1",
+3
+]
+},
+{
+"family": "T_4",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 10,
+"D": "3 + sqrt3",
+"D_value": [
+"3",
+"1",
+3
+]
+},
+{
+"family": "T_5",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 15,
+"D": "4 + sqrt3",
+"D_value": [
+"4",
+"1",
+3
+]
+},
+{
+"family": "T_5",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 15,
+"D": "4 + sqrt3",
+"D_value": [
+"4",
+"1",
+3
+]
+},
+{
+"family": "T_5",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 15,
+"D": "4 + sqrt3",
+"D_value": [
+"4",
+"1",
+3
+]
+},
+{
+"family": "T_5",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 15,
+"D": "4 + sqrt3",
+"D_value": [
+"4",
+"1",
+3
+]
+},
+{
+"family": "T_5",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 15,
+"D": "4 + sqrt3",
+"D_value": [
+"4",
+"1",
+3
+]
+},
+{
+"family": "T_5",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 15,
+"D": "4 + sqrt3",
+"D_value": [
+"4",
+"1",
+3
+]
+},
+{
+"family": "T_5",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 15,
+"D": "4 + sqrt3",
+"D_value": [
+"4",
+"1",
+3
+]
+},
+{
+"family": "T_5",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 15,
+"D": "4 + sqrt3",
+"D_value": [
+"4",
+"1",
+3
+]
+},
+{
+"family": "T_6",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 21,
+"D": "5 + sqrt3",
+"D_value": [
+"5",
+"1",
+3
+]
+},
+{
+"family": "T_6",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 21,
+"D": "5 + sqrt3",
+"D_value": [
+"5",
+"1",
+3
+]
+},
+{
+"family": "T_6",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 21,
+"D": "5 + sqrt3",
+"D_value": [
+"5",
+"1",
+3
+]
+},
+{
+"family": "T_6",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 21,
+"D": "5 + sqrt3",
+"D_value": [
+"5",
+"1",
+3
+]
+},
+{
+"family": "T_6",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 21,
+"D": "5 + sqrt3",
+"D_value": [
+"5",
+"1",
+3
+]
+},
+{
+"family": "T_6",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 21,
+"D": "5 + sqrt3",
+"D_value": [
+"5",
+"1",
+3
+]
+},
+{
+"family": "T_6",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 21,
+"D": "5 + sqrt3",
+"D_value": [
+"5",
+"1",
+3
+]
+},
+{
+"family": "T_6",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 21,
+"D": "5 + sqrt3",
+"D_value": [
+"5",
+"1",
+3
+]
+},
+{
+"family": "T_7",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 28,
+"D": "6 + sqrt3",
+"D_value": [
+"6",
+"1",
+3
+]
+},
+{
+"family": "T_7",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 28,
+"D": "6 + sqrt3",
+"D_value": [
+"6",
+"1",
+3
+]
+},
+{
+"family": "T_7",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 28,
+"D": "6 + sqrt3",
+"D_value": [
+"6",
+"1",
+3
+]
+},
+{
+"family": "T_7",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 28,
+"D": "6 + sqrt3",
+"D_value": [
+"6",
+"1",
+3
+]
+},
+{
+"family": "T_7",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 28,
+"D": "6 + sqrt3",
+"D_value": [
+"6",
+"1",
+3
+]
+},
+{
+"family": "T_7",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 28,
+"D": "6 + sqrt3",
+"D_value": [
+"6",
+"1",
+3
+]
+},
+{
+"family": "T_7",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 28,
+"D": "6 + sqrt3",
+"D_value": [
+"6",
+"1",
+3
+]
+},
+{
+"family": "T_7",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 28,
+"D": "6 + sqrt3",
+"D_value": [
+"6",
+"1",
+3
+]
+},
+{
+"family": "T_8",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 36,
+"D": "7 + sqrt3",
+"D_value": [
+"7",
+"1",
+3
+]
+},
+{
+"family": "T_8",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 36,
+"D": "7 + sqrt3",
+"D_value": [
+"7",
+"1",
+3
+]
+},
+{
+"family": "T_8",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 36,
+"D": "7 + sqrt3",
+"D_value": [
+"7",
+"1",
+3
+]
+},
+{
+"family": "T_8",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 36,
+"D": "7 + sqrt3",
+"D_value": [
+"7",
+"1",
+3
+]
+},
+{
+"family": "T_8",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 36,
+"D": "7 + sqrt3",
+"D_value": [
+"7",
+"1",
+3
+]
+},
+{
+"family": "T_8",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 36,
+"D": "7 + sqrt3",
+"D_value": [
+"7",
+"1",
+3
+]
+},
+{
+"family": "T_8",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 36,
+"D": "7 + sqrt3",
+"D_value": [
+"7",
+"1",
+3
+]
+},
+{
+"family": "T_8",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 36,
+"D": "7 + sqrt3",
+"D_value": [
+"7",
+"1",
+3
+]
+},
+{
+"family": "T_9",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 45,
+"D": "8 + sqrt3",
+"D_value": [
+"8",
+"1",
+3
+]
+},
+{
+"family": "T_9",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 45,
+"D": "8 + sqrt3",
+"D_value": [
+"8",
+"1",
+3
+]
+},
+{
+"family": "T_9",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 45,
+"D": "8 + sqrt3",
+"D_value": [
+"8",
+"1",
+3
+]
+},
+{
+"family": "T_9",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 45,
+"D": "8 + sqrt3",
+"D_value": [
+"8",
+"1",
+3
+]
+},
+{
+"family": "T_9",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 45,
+"D": "8 + sqrt3",
+"D_value": [
+"8",
+"1",
+3
+]
+},
+{
+"family": "T_9",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 45,
+"D": "8 + sqrt3",
+"D_value": [
+"8",
+"1",
+3
+]
+},
+{
+"family": "T_9",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 45,
+"D": "8 + sqrt3",
+"D_value": [
+"8",
+"1",
+3
+]
+},
+{
+"family": "T_9",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 45,
+"D": "8 + sqrt3",
+"D_value": [
+"8",
+"1",
+3
+]
+},
+{
+"family": "T_10",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 55,
+"D": "9 + sqrt3",
+"D_value": [
+"9",
+"1",
+3
+]
+},
+{
+"family": "T_10",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 55,
+"D": "9 + sqrt3",
+"D_value": [
+"9",
+"1",
+3
+]
+},
+{
+"family": "T_10",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 55,
+"D": "9 + sqrt3",
+"D_value": [
+"9",
+"1",
+3
+]
+},
+{
+"family": "T_10",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 55,
+"D": "9 + sqrt3",
+"D_value": [
+"9",
+"1",
+3
+]
+},
+{
+"family": "T_10",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 55,
+"D": "9 + sqrt3",
+"D_value": [
+"9",
+"1",
+3
+]
+},
+{
+"family": "T_10",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 55,
+"D": "9 + sqrt3",
+"D_value": [
+"9",
+"1",
+3
+]
+},
+{
+"family": "T_10",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 55,
+"D": "9 + sqrt3",
+"D_value": [
+"9",
+"1",
+3
+]
+},
+{
+"family": "T_10",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 55,
+"D": "9 + sqrt3",
+"D_value": [
+"9",
+"1",
+3
+]
+},
+{
+"family": "T_11",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 66,
+"D": "10 + sqrt3",
+"D_value": [
+"10",
+"1",
+3
+]
+},
+{
+"family": "T_11",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 66,
+"D": "10 + sqrt3",
+"D_value": [
+"10",
+"1",
+3
+]
+},
+{
+"family": "T_11",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 66,
+"D": "10 + sqrt3",
+"D_value": [
+"10",
+"1",
+3
+]
+},
+{
+"family": "T_11",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 66,
+"D": "10 + sqrt3",
+"D_value": [
+"10",
+"1",
+3
+]
+},
+{
+"family": "T_11",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 66,
+"D": "10 + sqrt3",
+"D_value": [
+"10",
+"1",
+3
+]
+},
+{
+"family": "T_11",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 66,
+"D": "10 + sqrt3",
+"D_value": [
+"10",
+"1",
+3
+]
+},
+{
+"family": "T_11",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 66,
+"D": "10 + sqrt3",
+"D_value": [
+"10",
+"1",
+3
+]
+},
+{
+"family": "T_11",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 66,
+"D": "10 + sqrt3",
+"D_value": [
+"10",
+"1",
+3
+]
+},
+{
+"family": "T_12",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 78,
+"D": "11 + sqrt3",
+"D_value": [
+"11",
+"1",
+3
+]
+},
+{
+"family": "T_12",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 78,
+"D": "11 + sqrt3",
+"D_value": [
+"11",
+"1",
+3
+]
+},
+{
+"family": "T_12",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 78,
+"D": "11 + sqrt3",
+"D_value": [
+"11",
+"1",
+3
+]
+},
+{
+"family": "T_12",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 78,
+"D": "11 + sqrt3",
+"D_value": [
+"11",
+"1",
+3
+]
+},
+{
+"family": "T_12",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 78,
+"D": "11 + sqrt3",
+"D_value": [
+"11",
+"1",
+3
+]
+},
+{
+"family": "T_12",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 78,
+"D": "11 + sqrt3",
+"D_value": [
+"11",
+"1",
+3
+]
+},
+{
+"family": "T_12",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 78,
+"D": "11 + sqrt3",
+"D_value": [
+"11",
+"1",
+3
+]
+},
+{
+"family": "T_12",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 78,
+"D": "11 + sqrt3",
+"D_value": [
+"11",
+"1",
+3
+]
+},
+{
+"family": "T_13",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 91,
+"D": "12 + sqrt3",
+"D_value": [
+"12",
+"1",
+3
+]
+},
+{
+"family": "T_13",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 91,
+"D": "12 + sqrt3",
+"D_value": [
+"12",
+"1",
+3
+]
+},
+{
+"family": "T_13",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 91,
+"D": "12 + sqrt3",
+"D_value": [
+"12",
+"1",
+3
+]
+},
+{
+"family": "T_13",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 91,
+"D": "12 + sqrt3",
+"D_value": [
+"12",
+"1",
+3
+]
+},
+{
+"family": "T_13",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 91,
+"D": "12 + sqrt3",
+"D_value": [
+"12",
+"1",
+3
+]
+},
+{
+"family": "T_13",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 91,
+"D": "12 + sqrt3",
+"D_value": [
+"12",
+"1",
+3
+]
+},
+{
+"family": "T_13",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 91,
+"D": "12 + sqrt3",
+"D_value": [
+"12",
+"1",
+3
+]
+},
+{
+"family": "T_13",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 91,
+"D": "12 + sqrt3",
+"D_value": [
+"12",
+"1",
+3
+]
+},
+{
+"family": "T_14",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 105,
+"D": "13 + sqrt3",
+"D_value": [
+"13",
+"1",
+3
+]
+},
+{
+"family": "T_14",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 105,
+"D": "13 + sqrt3",
+"D_value": [
+"13",
+"1",
+3
+]
+},
+{
+"family": "T_14",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 105,
+"D": "13 + sqrt3",
+"D_value": [
+"13",
+"1",
+3
+]
+},
+{
+"family": "T_14",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 105,
+"D": "13 + sqrt3",
+"D_value": [
+"13",
+"1",
+3
+]
+},
+{
+"family": "T_14",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 105,
+"D": "13 + sqrt3",
+"D_value": [
+"13",
+"1",
+3
+]
+},
+{
+"family": "T_14",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 105,
+"D": "13 + sqrt3",
+"D_value": [
+"13",
+"1",
+3
+]
+},
+{
+"family": "T_14",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 105,
+"D": "13 + sqrt3",
+"D_value": [
+"13",
+"1",
+3
+]
+},
+{
+"family": "T_14",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 105,
+"D": "13 + sqrt3",
+"D_value": [
+"13",
+"1",
+3
+]
+},
+{
+"family": "T_15",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 120,
+"D": "14 + sqrt3",
+"D_value": [
+"14",
+"1",
+3
+]
+},
+{
+"family": "T_15",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 120,
+"D": "14 + sqrt3",
+"D_value": [
+"14",
+"1",
+3
+]
+},
+{
+"family": "T_15",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 120,
+"D": "14 + sqrt3",
+"D_value": [
+"14",
+"1",
+3
+]
+},
+{
+"family": "T_15",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 120,
+"D": "14 + sqrt3",
+"D_value": [
+"14",
+"1",
+3
+]
+},
+{
+"family": "T_15",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 120,
+"D": "14 + sqrt3",
+"D_value": [
+"14",
+"1",
+3
+]
+},
+{
+"family": "T_15",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 120,
+"D": "14 + sqrt3",
+"D_value": [
+"14",
+"1",
+3
+]
+},
+{
+"family": "T_15",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 120,
+"D": "14 + sqrt3",
+"D_value": [
+"14",
+"1",
+3
+]
+},
+{
+"family": "T_15",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 120,
+"D": "14 + sqrt3",
+"D_value": [
+"14",
+"1",
+3
+]
+},
+{
+"family": "T_16",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 136,
+"D": "15 + sqrt3",
+"D_value": [
+"15",
+"1",
+3
+]
+},
+{
+"family": "T_16",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 136,
+"D": "15 + sqrt3",
+"D_value": [
+"15",
+"1",
+3
+]
+},
+{
+"family": "T_16",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 136,
+"D": "15 + sqrt3",
+"D_value": [
+"15",
+"1",
+3
+]
+},
+{
+"family": "T_16",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 136,
+"D": "15 + sqrt3",
+"D_value": [
+"15",
+"1",
+3
+]
+},
+{
+"family": "T_16",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 136,
+"D": "15 + sqrt3",
+"D_value": [
+"15",
+"1",
+3
+]
+},
+{
+"family": "T_16",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 136,
+"D": "15 + sqrt3",
+"D_value": [
+"15",
+"1",
+3
+]
+},
+{
+"family": "T_16",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 136,
+"D": "15 + sqrt3",
+"D_value": [
+"15",
+"1",
+3
+]
+},
+{
+"family": "T_16",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 136,
+"D": "15 + sqrt3",
+"D_value": [
+"15",
+"1",
+3
+]
+},
+{
+"family": "T_17",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 153,
+"D": "16 + sqrt3",
+"D_value": [
+"16",
+"1",
+3
+]
+},
+{
+"family": "T_17",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 153,
+"D": "16 + sqrt3",
+"D_value": [
+"16",
+"1",
+3
+]
+},
+{
+"family": "T_17",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 153,
+"D": "16 + sqrt3",
+"D_value": [
+"16",
+"1",
+3
+]
+},
+{
+"family": "T_17",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 153,
+"D": "16 + sqrt3",
+"D_value": [
+"16",
+"1",
+3
+]
+},
+{
+"family": "T_17",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 153,
+"D": "16 + sqrt3",
+"D_value": [
+"16",
+"1",
+3
+]
+},
+{
+"family": "T_17",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 153,
+"D": "16 + sqrt3",
+"D_value": [
+"16",
+"1",
+3
+]
+},
+{
+"family": "T_17",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 153,
+"D": "16 + sqrt3",
+"D_value": [
+"16",
+"1",
+3
+]
+},
+{
+"family": "T_17",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 153,
+"D": "16 + sqrt3",
+"D_value": [
+"16",
+"1",
+3
+]
+},
+{
+"family": "T_18",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 171,
+"D": "17 + sqrt3",
+"D_value": [
+"17",
+"1",
+3
+]
+},
+{
+"family": "T_18",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 171,
+"D": "17 + sqrt3",
+"D_value": [
+"17",
+"1",
+3
+]
+},
+{
+"family": "T_18",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 171,
+"D": "17 + sqrt3",
+"D_value": [
+"17",
+"1",
+3
+]
+},
+{
+"family": "T_18",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 171,
+"D": "17 + sqrt3",
+"D_value": [
+"17",
+"1",
+3
+]
+},
+{
+"family": "T_18",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 171,
+"D": "17 + sqrt3",
+"D_value": [
+"17",
+"1",
+3
+]
+},
+{
+"family": "T_18",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 171,
+"D": "17 + sqrt3",
+"D_value": [
+"17",
+"1",
+3
+]
+},
+{
+"family": "T_18",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 171,
+"D": "17 + sqrt3",
+"D_value": [
+"17",
+"1",
+3
+]
+},
+{
+"family": "T_18",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 171,
+"D": "17 + sqrt3",
+"D_value": [
+"17",
+"1",
+3
+]
+},
+{
+"family": "T_19",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 190,
+"D": "18 + sqrt3",
+"D_value": [
+"18",
+"1",
+3
+]
+},
+{
+"family": "T_19",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 190,
+"D": "18 + sqrt3",
+"D_value": [
+"18",
+"1",
+3
+]
+},
+{
+"family": "T_19",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 190,
+"D": "18 + sqrt3",
+"D_value": [
+"18",
+"1",
+3
+]
+},
+{
+"family": "T_19",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 190,
+"D": "18 + sqrt3",
+"D_value": [
+"18",
+"1",
+3
+]
+},
+{
+"family": "T_19",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 190,
+"D": "18 + sqrt3",
+"D_value": [
+"18",
+"1",
+3
+]
+},
+{
+"family": "T_19",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 190,
+"D": "18 + sqrt3",
+"D_value": [
+"18",
+"1",
+3
+]
+},
+{
+"family": "T_19",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 190,
+"D": "18 + sqrt3",
+"D_value": [
+"18",
+"1",
+3
+]
+},
+{
+"family": "T_19",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 190,
+"D": "18 + sqrt3",
+"D_value": [
+"18",
+"1",
+3
+]
+},
+{
+"family": "T_20",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 210,
+"D": "19 + sqrt3",
+"D_value": [
+"19",
+"1",
+3
+]
+},
+{
+"family": "T_20",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 210,
+"D": "19 + sqrt3",
+"D_value": [
+"19",
+"1",
+3
+]
+},
+{
+"family": "T_20",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 210,
+"D": "19 + sqrt3",
+"D_value": [
+"19",
+"1",
+3
+]
+},
+{
+"family": "T_20",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 210,
+"D": "19 + sqrt3",
+"D_value": [
+"19",
+"1",
+3
+]
+},
+{
+"family": "T_20",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 210,
+"D": "19 + sqrt3",
+"D_value": [
+"19",
+"1",
+3
+]
+},
+{
+"family": "T_20",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 210,
+"D": "19 + sqrt3",
+"D_value": [
+"19",
+"1",
+3
+]
+},
+{
+"family": "T_20",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 210,
+"D": "19 + sqrt3",
+"D_value": [
+"19",
+"1",
+3
+]
+},
+{
+"family": "T_20",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 210,
+"D": "19 + sqrt3",
+"D_value": [
+"19",
+"1",
+3
+]
+},
+{
+"family": "T_21",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 231,
+"D": "20 + sqrt3",
+"D_value": [
+"20",
+"1",
+3
+]
+},
+{
+"family": "T_21",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 231,
+"D": "20 + sqrt3",
+"D_value": [
+"20",
+"1",
+3
+]
+},
+{
+"family": "T_21",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 231,
+"D": "20 + sqrt3",
+"D_value": [
+"20",
+"1",
+3
+]
+},
+{
+"family": "T_21",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 231,
+"D": "20 + sqrt3",
+"D_value": [
+"20",
+"1",
+3
+]
+},
+{
+"family": "T_21",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 231,
+"D": "20 + sqrt3",
+"D_value": [
+"20",
+"1",
+3
+]
+},
+{
+"family": "T_21",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 231,
+"D": "20 + sqrt3",
+"D_value": [
+"20",
+"1",
+3
+]
+},
+{
+"family": "T_21",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 231,
+"D": "20 + sqrt3",
+"D_value": [
+"20",
+"1",
+3
+]
+},
+{
+"family": "T_21",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 231,
+"D": "20 + sqrt3",
+"D_value": [
+"20",
+"1",
+3
+]
+},
+{
+"family": "T_22",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 253,
+"D": "21 + sqrt3",
+"D_value": [
+"21",
+"1",
+3
+]
+},
+{
+"family": "T_22",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 253,
+"D": "21 + sqrt3",
+"D_value": [
+"21",
+"1",
+3
+]
+},
+{
+"family": "T_22",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 253,
+"D": "21 + sqrt3",
+"D_value": [
+"21",
+"1",
+3
+]
+},
+{
+"family": "T_22",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 253,
+"D": "21 + sqrt3",
+"D_value": [
+"21",
+"1",
+3
+]
+},
+{
+"family": "T_22",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 253,
+"D": "21 + sqrt3",
+"D_value": [
+"21",
+"1",
+3
+]
+},
+{
+"family": "T_22",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 253,
+"D": "21 + sqrt3",
+"D_value": [
+"21",
+"1",
+3
+]
+},
+{
+"family": "T_22",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 253,
+"D": "21 + sqrt3",
+"D_value": [
+"21",
+"1",
+3
+]
+},
+{
+"family": "T_22",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 253,
+"D": "21 + sqrt3",
+"D_value": [
+"21",
+"1",
+3
+]
+},
+{
+"family": "T_23",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 276,
+"D": "22 + sqrt3",
+"D_value": [
+"22",
+"1",
+3
+]
+},
+{
+"family": "T_23",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 276,
+"D": "22 + sqrt3",
+"D_value": [
+"22",
+"1",
+3
+]
+},
+{
+"family": "T_23",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 276,
+"D": "22 + sqrt3",
+"D_value": [
+"22",
+"1",
+3
+]
+},
+{
+"family": "T_23",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 276,
+"D": "22 + sqrt3",
+"D_value": [
+"22",
+"1",
+3
+]
+},
+{
+"family": "T_23",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 276,
+"D": "22 + sqrt3",
+"D_value": [
+"22",
+"1",
+3
+]
+},
+{
+"family": "T_23",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 276,
+"D": "22 + sqrt3",
+"D_value": [
+"22",
+"1",
+3
+]
+},
+{
+"family": "T_23",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 276,
+"D": "22 + sqrt3",
+"D_value": [
+"22",
+"1",
+3
+]
+},
+{
+"family": "T_23",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 276,
+"D": "22 + sqrt3",
+"D_value": [
+"22",
+"1",
+3
+]
+},
+{
+"family": "T_24",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 300,
+"D": "23 + sqrt3",
+"D_value": [
+"23",
+"1",
+3
+]
+},
+{
+"family": "T_24",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 300,
+"D": "23 + sqrt3",
+"D_value": [
+"23",
+"1",
+3
+]
+},
+{
+"family": "T_24",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 300,
+"D": "23 + sqrt3",
+"D_value": [
+"23",
+"1",
+3
+]
+},
+{
+"family": "T_24",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 300,
+"D": "23 + sqrt3",
+"D_value": [
+"23",
+"1",
+3
+]
+},
+{
+"family": "T_24",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 300,
+"D": "23 + sqrt3",
+"D_value": [
+"23",
+"1",
+3
+]
+},
+{
+"family": "T_24",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 300,
+"D": "23 + sqrt3",
+"D_value": [
+"23",
+"1",
+3
+]
+},
+{
+"family": "T_24",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 300,
+"D": "23 + sqrt3",
+"D_value": [
+"23",
+"1",
+3
+]
+},
+{
+"family": "T_24",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 300,
+"D": "23 + sqrt3",
+"D_value": [
+"23",
+"1",
+3
+]
+},
+{
+"family": "T_25",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 325,
+"D": "24 + sqrt3",
+"D_value": [
+"24",
+"1",
+3
+]
+},
+{
+"family": "T_25",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 325,
+"D": "24 + sqrt3",
+"D_value": [
+"24",
+"1",
+3
+]
+},
+{
+"family": "T_25",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 325,
+"D": "24 + sqrt3",
+"D_value": [
+"24",
+"1",
+3
+]
+},
+{
+"family": "T_25",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 325,
+"D": "24 + sqrt3",
+"D_value": [
+"24",
+"1",
+3
+]
+},
+{
+"family": "T_25",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 325,
+"D": "24 + sqrt3",
+"D_value": [
+"24",
+"1",
+3
+]
+},
+{
+"family": "T_25",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 325,
+"D": "24 + sqrt3",
+"D_value": [
+"24",
+"1",
+3
+]
+},
+{
+"family": "T_25",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 325,
+"D": "24 + sqrt3",
+"D_value": [
+"24",
+"1",
+3
+]
+},
+{
+"family": "T_25",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 325,
+"D": "24 + sqrt3",
+"D_value": [
+"24",
+"1",
+3
+]
+},
+{
+"family": "T_26",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 351,
+"D": "25 + sqrt3",
+"D_value": [
+"25",
+"1",
+3
+]
+},
+{
+"family": "T_26",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 351,
+"D": "25 + sqrt3",
+"D_value": [
+"25",
+"1",
+3
+]
+},
+{
+"family": "T_26",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 351,
+"D": "25 + sqrt3",
+"D_value": [
+"25",
+"1",
+3
+]
+},
+{
+"family": "T_26",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 351,
+"D": "25 + sqrt3",
+"D_value": [
+"25",
+"1",
+3
+]
+},
+{
+"family": "T_26",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 351,
+"D": "25 + sqrt3",
+"D_value": [
+"25",
+"1",
+3
+]
+},
+{
+"family": "T_26",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 351,
+"D": "25 + sqrt3",
+"D_value": [
+"25",
+"1",
+3
+]
+},
+{
+"family": "T_26",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 351,
+"D": "25 + sqrt3",
+"D_value": [
+"25",
+"1",
+3
+]
+},
+{
+"family": "T_26",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 351,
+"D": "25 + sqrt3",
+"D_value": [
+"25",
+"1",
+3
+]
+},
+{
+"family": "T_27",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 378,
+"D": "26 + sqrt3",
+"D_value": [
+"26",
+"1",
+3
+]
+},
+{
+"family": "T_27",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 378,
+"D": "26 + sqrt3",
+"D_value": [
+"26",
+"1",
+3
+]
+},
+{
+"family": "T_27",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 378,
+"D": "26 + sqrt3",
+"D_value": [
+"26",
+"1",
+3
+]
+},
+{
+"family": "T_27",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 378,
+"D": "26 + sqrt3",
+"D_value": [
+"26",
+"1",
+3
+]
+},
+{
+"family": "T_27",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 378,
+"D": "26 + sqrt3",
+"D_value": [
+"26",
+"1",
+3
+]
+},
+{
+"family": "T_27",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 378,
+"D": "26 + sqrt3",
+"D_value": [
+"26",
+"1",
+3
+]
+},
+{
+"family": "T_27",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 378,
+"D": "26 + sqrt3",
+"D_value": [
+"26",
+"1",
+3
+]
+},
+{
+"family": "T_27",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 378,
+"D": "26 + sqrt3",
+"D_value": [
+"26",
+"1",
+3
+]
+},
+{
+"family": "T_28",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 406,
+"D": "27 + sqrt3",
+"D_value": [
+"27",
+"1",
+3
+]
+},
+{
+"family": "T_28",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 406,
+"D": "27 + sqrt3",
+"D_value": [
+"27",
+"1",
+3
+]
+},
+{
+"family": "T_28",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 406,
+"D": "27 + sqrt3",
+"D_value": [
+"27",
+"1",
+3
+]
+},
+{
+"family": "T_28",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 406,
+"D": "27 + sqrt3",
+"D_value": [
+"27",
+"1",
+3
+]
+},
+{
+"family": "T_28",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 406,
+"D": "27 + sqrt3",
+"D_value": [
+"27",
+"1",
+3
+]
+},
+{
+"family": "T_28",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 406,
+"D": "27 + sqrt3",
+"D_value": [
+"27",
+"1",
+3
+]
+},
+{
+"family": "T_28",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 406,
+"D": "27 + sqrt3",
+"D_value": [
+"27",
+"1",
+3
+]
+},
+{
+"family": "T_28",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 406,
+"D": "27 + sqrt3",
+"D_value": [
+"27",
+"1",
+3
+]
+},
+{
+"family": "T_29",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 435,
+"D": "28 + sqrt3",
+"D_value": [
+"28",
+"1",
+3
+]
+},
+{
+"family": "T_29",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 435,
+"D": "28 + sqrt3",
+"D_value": [
+"28",
+"1",
+3
+]
+},
+{
+"family": "T_29",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 435,
+"D": "28 + sqrt3",
+"D_value": [
+"28",
+"1",
+3
+]
+},
+{
+"family": "T_29",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 435,
+"D": "28 + sqrt3",
+"D_value": [
+"28",
+"1",
+3
+]
+},
+{
+"family": "T_29",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 435,
+"D": "28 + sqrt3",
+"D_value": [
+"28",
+"1",
+3
+]
+},
+{
+"family": "T_29",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 435,
+"D": "28 + sqrt3",
+"D_value": [
+"28",
+"1",
+3
+]
+},
+{
+"family": "T_29",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 435,
+"D": "28 + sqrt3",
+"D_value": [
+"28",
+"1",
+3
+]
+},
+{
+"family": "T_29",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 435,
+"D": "28 + sqrt3",
+"D_value": [
+"28",
+"1",
+3
+]
+},
+{
+"family": "T_30",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 465,
+"D": "29 + sqrt3",
+"D_value": [
+"29",
+"1",
+3
+]
+},
+{
+"family": "T_30",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 465,
+"D": "29 + sqrt3",
+"D_value": [
+"29",
+"1",
+3
+]
+},
+{
+"family": "T_30",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 465,
+"D": "29 + sqrt3",
+"D_value": [
+"29",
+"1",
+3
+]
+},
+{
+"family": "T_30",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 465,
+"D": "29 + sqrt3",
+"D_value": [
+"29",
+"1",
+3
+]
+},
+{
+"family": "T_30",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 465,
+"D": "29 + sqrt3",
+"D_value": [
+"29",
+"1",
+3
+]
+},
+{
+"family": "T_30",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 465,
+"D": "29 + sqrt3",
+"D_value": [
+"29",
+"1",
+3
+]
+},
+{
+"family": "T_30",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 465,
+"D": "29 + sqrt3",
+"D_value": [
+"29",
+"1",
+3
+]
+},
+{
+"family": "T_30",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 465,
+"D": "29 + sqrt3",
+"D_value": [
+"29",
+"1",
+3
+]
+},
+{
+"family": "T_31",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 3,
+"P": 496,
+"D": "30 + sqrt3",
+"D_value": [
+"30",
+"1",
+3
+]
+},
+{
+"family": "T_31",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 3,
+"P": 496,
+"D": "30 + sqrt3",
+"D_value": [
+"30",
+"1",
+3
+]
+},
+{
+"family": "T_31",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 3,
+"P": 496,
+"D": "30 + sqrt3",
+"D_value": [
+"30",
+"1",
+3
+]
+},
+{
+"family": "T_31",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 3,
+"P": 496,
+"D": "30 + sqrt3",
+"D_value": [
+"30",
+"1",
+3
+]
+},
+{
+"family": "T_31",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 3,
+"P": 496,
+"D": "30 + sqrt3",
+"D_value": [
+"30",
+"1",
+3
+]
+},
+{
+"family": "T_31",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 3,
+"P": 496,
+"D": "30 + sqrt3",
+"D_value": [
+"30",
+"1",
+3
+]
+},
+{
+"family": "T_31",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 3,
+"P": 496,
+"D": "30 + sqrt3",
+"D_value": [
+"30",
+"1",
+3
+]
+},
+{
+"family": "T_31",
+"group": "Theorem 6(b): triangular numbers in a triangle",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 3,
+"P": 496,
+"D": "30 + sqrt3",
+"D_value": [
+"30",
+"1",
+3
+]
+},
+{
+"family": "H_1",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 6,
+"P": 7,
+"D": "1 + 1/sqrt3",
+"D_value": [
+"1",
+"1/3",
+3
+]
+},
+{
+"family": "H_1",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 6,
+"P": 7,
+"D": "1 + 1/sqrt3",
+"D_value": [
+"1",
+"1/3",
+3
+]
+},
+{
+"family": "H_1",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 6,
+"P": 7,
+"D": "1 + 1/sqrt3",
+"D_value": [
+"1",
+"1/3",
+3
+]
+},
+{
+"family": "H_1",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 6,
+"P": 7,
+"D": "1 + 1/sqrt3",
+"D_value": [
+"1",
+"1/3",
+3
+]
+},
+{
+"family": "H_1",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 6,
+"P": 7,
+"D": "1 + 1/sqrt3",
+"D_value": [
+"1",
+"1/3",
+3
+]
+},
+{
+"family": "H_1",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 6,
+"P": 7,
+"D": "1 + 1/sqrt3",
+"D_value": [
+"1",
+"1/3",
+3
+]
+},
+{
+"family": "H_1",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 6,
+"P": 7,
+"D": "1 + 1/sqrt3",
+"D_value": [
+"1",
+"1/3",
+3
+]
+},
+{
+"family": "H_1",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 6,
+"P": 7,
+"D": "1 + 1/sqrt3",
+"D_value": [
+"1",
+"1/3",
+3
+]
+},
+{
+"family": "H_2",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 6,
+"P": 19,
+"D": "2 + 1/sqrt3",
+"D_value": [
+"2",
+"1/3",
+3
+]
+},
+{
+"family": "H_2",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 6,
+"P": 19,
+"D": "2 + 1/sqrt3",
+"D_value": [
+"2",
+"1/3",
+3
+]
+},
+{
+"family": "H_2",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 6,
+"P": 19,
+"D": "2 + 1/sqrt3",
+"D_value": [
+"2",
+"1/3",
+3
+]
+},
+{
+"family": "H_2",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 6,
+"P": 19,
+"D": "2 + 1/sqrt3",
+"D_value": [
+"2",
+"1/3",
+3
+]
+},
+{
+"family": "H_2",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 6,
+"P": 19,
+"D": "2 + 1/sqrt3",
+"D_value": [
+"2",
+"1/3",
+3
+]
+},
+{
+"family": "H_2",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 6,
+"P": 19,
+"D": "2 + 1/sqrt3",
+"D_value": [
+"2",
+"1/3",
+3
+]
+},
+{
+"family": "H_2",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 6,
+"P": 19,
+"D": "2 + 1/sqrt3",
+"D_value": [
+"2",
+"1/3",
+3
+]
+},
+{
+"family": "H_2",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 6,
+"P": 19,
+"D": "2 + 1/sqrt3",
+"D_value": [
+"2",
+"1/3",
+3
+]
+},
+{
+"family": "H_3",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 6,
+"P": 37,
+"D": "3 + 1/sqrt3",
+"D_value": [
+"3",
+"1/3",
+3
+]
+},
+{
+"family": "H_3",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 6,
+"P": 37,
+"D": "3 + 1/sqrt3",
+"D_value": [
+"3",
+"1/3",
+3
+]
+},
+{
+"family": "H_3",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 6,
+"P": 37,
+"D": "3 + 1/sqrt3",
+"D_value": [
+"3",
+"1/3",
+3
+]
+},
+{
+"family": "H_3",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 6,
+"P": 37,
+"D": "3 + 1/sqrt3",
+"D_value": [
+"3",
+"1/3",
+3
+]
+},
+{
+"family": "H_3",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 6,
+"P": 37,
+"D": "3 + 1/sqrt3",
+"D_value": [
+"3",
+"1/3",
+3
+]
+},
+{
+"family": "H_3",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 6,
+"P": 37,
+"D": "3 + 1/sqrt3",
+"D_value": [
+"3",
+"1/3",
+3
+]
+},
+{
+"family": "H_3",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 6,
+"P": 37,
+"D": "3 + 1/sqrt3",
+"D_value": [
+"3",
+"1/3",
+3
+]
+},
+{
+"family": "H_3",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 6,
+"P": 37,
+"D": "3 + 1/sqrt3",
+"D_value": [
+"3",
+"1/3",
+3
+]
+},
+{
+"family": "H_4",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 6,
+"P": 61,
+"D": "4 + 1/sqrt3",
+"D_value": [
+"4",
+"1/3",
+3
+]
+},
+{
+"family": "H_4",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 6,
+"P": 61,
+"D": "4 + 1/sqrt3",
+"D_value": [
+"4",
+"1/3",
+3
+]
+},
+{
+"family": "H_4",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 6,
+"P": 61,
+"D": "4 + 1/sqrt3",
+"D_value": [
+"4",
+"1/3",
+3
+]
+},
+{
+"family": "H_4",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 6,
+"P": 61,
+"D": "4 + 1/sqrt3",
+"D_value": [
+"4",
+"1/3",
+3
+]
+},
+{
+"family": "H_4",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 6,
+"P": 61,
+"D": "4 + 1/sqrt3",
+"D_value": [
+"4",
+"1/3",
+3
+]
+},
+{
+"family": "H_4",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 6,
+"P": 61,
+"D": "4 + 1/sqrt3",
+"D_value": [
+"4",
+"1/3",
+3
+]
+},
+{
+"family": "H_4",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 6,
+"P": 61,
+"D": "4 + 1/sqrt3",
+"D_value": [
+"4",
+"1/3",
+3
+]
+},
+{
+"family": "H_4",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 6,
+"P": 61,
+"D": "4 + 1/sqrt3",
+"D_value": [
+"4",
+"1/3",
+3
+]
+},
+{
+"family": "H_5",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 6,
+"P": 91,
+"D": "5 + 1/sqrt3",
+"D_value": [
+"5",
+"1/3",
+3
+]
+},
+{
+"family": "H_5",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 6,
+"P": 91,
+"D": "5 + 1/sqrt3",
+"D_value": [
+"5",
+"1/3",
+3
+]
+},
+{
+"family": "H_5",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 6,
+"P": 91,
+"D": "5 + 1/sqrt3",
+"D_value": [
+"5",
+"1/3",
+3
+]
+},
+{
+"family": "H_5",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 6,
+"P": 91,
+"D": "5 + 1/sqrt3",
+"D_value": [
+"5",
+"1/3",
+3
+]
+},
+{
+"family": "H_5",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 6,
+"P": 91,
+"D": "5 + 1/sqrt3",
+"D_value": [
+"5",
+"1/3",
+3
+]
+},
+{
+"family": "H_5",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 6,
+"P": 91,
+"D": "5 + 1/sqrt3",
+"D_value": [
+"5",
+"1/3",
+3
+]
+},
+{
+"family": "H_5",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 6,
+"P": 91,
+"D": "5 + 1/sqrt3",
+"D_value": [
+"5",
+"1/3",
+3
+]
+},
+{
+"family": "H_5",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 6,
+"P": 91,
+"D": "5 + 1/sqrt3",
+"D_value": [
+"5",
+"1/3",
+3
+]
+},
+{
+"family": "H_6",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 6,
+"P": 127,
+"D": "6 + 1/sqrt3",
+"D_value": [
+"6",
+"1/3",
+3
+]
+},
+{
+"family": "H_6",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 6,
+"P": 127,
+"D": "6 + 1/sqrt3",
+"D_value": [
+"6",
+"1/3",
+3
+]
+},
+{
+"family": "H_6",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 6,
+"P": 127,
+"D": "6 + 1/sqrt3",
+"D_value": [
+"6",
+"1/3",
+3
+]
+},
+{
+"family": "H_6",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 6,
+"P": 127,
+"D": "6 + 1/sqrt3",
+"D_value": [
+"6",
+"1/3",
+3
+]
+},
+{
+"family": "H_6",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 6,
+"P": 127,
+"D": "6 + 1/sqrt3",
+"D_value": [
+"6",
+"1/3",
+3
+]
+},
+{
+"family": "H_6",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 6,
+"P": 127,
+"D": "6 + 1/sqrt3",
+"D_value": [
+"6",
+"1/3",
+3
+]
+},
+{
+"family": "H_6",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 6,
+"P": 127,
+"D": "6 + 1/sqrt3",
+"D_value": [
+"6",
+"1/3",
+3
+]
+},
+{
+"family": "H_6",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 6,
+"P": 127,
+"D": "6 + 1/sqrt3",
+"D_value": [
+"6",
+"1/3",
+3
+]
+},
+{
+"family": "H_7",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 6,
+"P": 169,
+"D": "7 + 1/sqrt3",
+"D_value": [
+"7",
+"1/3",
+3
+]
+},
+{
+"family": "H_7",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 6,
+"P": 169,
+"D": "7 + 1/sqrt3",
+"D_value": [
+"7",
+"1/3",
+3
+]
+},
+{
+"family": "H_7",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 6,
+"P": 169,
+"D": "7 + 1/sqrt3",
+"D_value": [
+"7",
+"1/3",
+3
+]
+},
+{
+"family": "H_7",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 6,
+"P": 169,
+"D": "7 + 1/sqrt3",
+"D_value": [
+"7",
+"1/3",
+3
+]
+},
+{
+"family": "H_7",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 6,
+"P": 169,
+"D": "7 + 1/sqrt3",
+"D_value": [
+"7",
+"1/3",
+3
+]
+},
+{
+"family": "H_7",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 6,
+"P": 169,
+"D": "7 + 1/sqrt3",
+"D_value": [
+"7",
+"1/3",
+3
+]
+},
+{
+"family": "H_7",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 6,
+"P": 169,
+"D": "7 + 1/sqrt3",
+"D_value": [
+"7",
+"1/3",
+3
+]
+},
+{
+"family": "H_7",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 6,
+"P": 169,
+"D": "7 + 1/sqrt3",
+"D_value": [
+"7",
+"1/3",
+3
+]
+},
+{
+"family": "H_8",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 6,
+"P": 217,
+"D": "8 + 1/sqrt3",
+"D_value": [
+"8",
+"1/3",
+3
+]
+},
+{
+"family": "H_8",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 6,
+"P": 217,
+"D": "8 + 1/sqrt3",
+"D_value": [
+"8",
+"1/3",
+3
+]
+},
+{
+"family": "H_8",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 6,
+"P": 217,
+"D": "8 + 1/sqrt3",
+"D_value": [
+"8",
+"1/3",
+3
+]
+},
+{
+"family": "H_8",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 6,
+"P": 217,
+"D": "8 + 1/sqrt3",
+"D_value": [
+"8",
+"1/3",
+3
+]
+},
+{
+"family": "H_8",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 6,
+"P": 217,
+"D": "8 + 1/sqrt3",
+"D_value": [
+"8",
+"1/3",
+3
+]
+},
+{
+"family": "H_8",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 6,
+"P": 217,
+"D": "8 + 1/sqrt3",
+"D_value": [
+"8",
+"1/3",
+3
+]
+},
+{
+"family": "H_8",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 6,
+"P": 217,
+"D": "8 + 1/sqrt3",
+"D_value": [
+"8",
+"1/3",
+3
+]
+},
+{
+"family": "H_8",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 6,
+"P": 217,
+"D": "8 + 1/sqrt3",
+"D_value": [
+"8",
+"1/3",
+3
+]
+},
+{
+"family": "H_9",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 6,
+"P": 271,
+"D": "9 + 1/sqrt3",
+"D_value": [
+"9",
+"1/3",
+3
+]
+},
+{
+"family": "H_9",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 6,
+"P": 271,
+"D": "9 + 1/sqrt3",
+"D_value": [
+"9",
+"1/3",
+3
+]
+},
+{
+"family": "H_9",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 6,
+"P": 271,
+"D": "9 + 1/sqrt3",
+"D_value": [
+"9",
+"1/3",
+3
+]
+},
+{
+"family": "H_9",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 6,
+"P": 271,
+"D": "9 + 1/sqrt3",
+"D_value": [
+"9",
+"1/3",
+3
+]
+},
+{
+"family": "H_9",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 6,
+"P": 271,
+"D": "9 + 1/sqrt3",
+"D_value": [
+"9",
+"1/3",
+3
+]
+},
+{
+"family": "H_9",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 6,
+"P": 271,
+"D": "9 + 1/sqrt3",
+"D_value": [
+"9",
+"1/3",
+3
+]
+},
+{
+"family": "H_9",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 6,
+"P": 271,
+"D": "9 + 1/sqrt3",
+"D_value": [
+"9",
+"1/3",
+3
+]
+},
+{
+"family": "H_9",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 6,
+"P": 271,
+"D": "9 + 1/sqrt3",
+"D_value": [
+"9",
+"1/3",
+3
+]
+},
+{
+"family": "H_10",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 6,
+"P": 331,
+"D": "10 + 1/sqrt3",
+"D_value": [
+"10",
+"1/3",
+3
+]
+},
+{
+"family": "H_10",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 6,
+"P": 331,
+"D": "10 + 1/sqrt3",
+"D_value": [
+"10",
+"1/3",
+3
+]
+},
+{
+"family": "H_10",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 6,
+"P": 331,
+"D": "10 + 1/sqrt3",
+"D_value": [
+"10",
+"1/3",
+3
+]
+},
+{
+"family": "H_10",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 6,
+"P": 331,
+"D": "10 + 1/sqrt3",
+"D_value": [
+"10",
+"1/3",
+3
+]
+},
+{
+"family": "H_10",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 6,
+"P": 331,
+"D": "10 + 1/sqrt3",
+"D_value": [
+"10",
+"1/3",
+3
+]
+},
+{
+"family": "H_10",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 6,
+"P": 331,
+"D": "10 + 1/sqrt3",
+"D_value": [
+"10",
+"1/3",
+3
+]
+},
+{
+"family": "H_10",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 6,
+"P": 331,
+"D": "10 + 1/sqrt3",
+"D_value": [
+"10",
+"1/3",
+3
+]
+},
+{
+"family": "H_10",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 6,
+"P": 331,
+"D": "10 + 1/sqrt3",
+"D_value": [
+"10",
+"1/3",
+3
+]
+},
+{
+"family": "H_11",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 6,
+"P": 397,
+"D": "11 + 1/sqrt3",
+"D_value": [
+"11",
+"1/3",
+3
+]
+},
+{
+"family": "H_11",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 6,
+"P": 397,
+"D": "11 + 1/sqrt3",
+"D_value": [
+"11",
+"1/3",
+3
+]
+},
+{
+"family": "H_11",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 6,
+"P": 397,
+"D": "11 + 1/sqrt3",
+"D_value": [
+"11",
+"1/3",
+3
+]
+},
+{
+"family": "H_11",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 6,
+"P": 397,
+"D": "11 + 1/sqrt3",
+"D_value": [
+"11",
+"1/3",
+3
+]
+},
+{
+"family": "H_11",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 6,
+"P": 397,
+"D": "11 + 1/sqrt3",
+"D_value": [
+"11",
+"1/3",
+3
+]
+},
+{
+"family": "H_11",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 6,
+"P": 397,
+"D": "11 + 1/sqrt3",
+"D_value": [
+"11",
+"1/3",
+3
+]
+},
+{
+"family": "H_11",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 6,
+"P": 397,
+"D": "11 + 1/sqrt3",
+"D_value": [
+"11",
+"1/3",
+3
+]
+},
+{
+"family": "H_11",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 6,
+"P": 397,
+"D": "11 + 1/sqrt3",
+"D_value": [
+"11",
+"1/3",
+3
+]
+},
+{
+"family": "H_12",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 12,
+"M": 6,
+"P": 469,
+"D": "12 + 1/sqrt3",
+"D_value": [
+"12",
+"1/3",
+3
+]
+},
+{
+"family": "H_12",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 24,
+"M": 6,
+"P": 469,
+"D": "12 + 1/sqrt3",
+"D_value": [
+"12",
+"1/3",
+3
+]
+},
+{
+"family": "H_12",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 36,
+"M": 6,
+"P": 469,
+"D": "12 + 1/sqrt3",
+"D_value": [
+"12",
+"1/3",
+3
+]
+},
+{
+"family": "H_12",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 48,
+"M": 6,
+"P": 469,
+"D": "12 + 1/sqrt3",
+"D_value": [
+"12",
+"1/3",
+3
+]
+},
+{
+"family": "H_12",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 60,
+"M": 6,
+"P": 469,
+"D": "12 + 1/sqrt3",
+"D_value": [
+"12",
+"1/3",
+3
+]
+},
+{
+"family": "H_12",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 72,
+"M": 6,
+"P": 469,
+"D": "12 + 1/sqrt3",
+"D_value": [
+"12",
+"1/3",
+3
+]
+},
+{
+"family": "H_12",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 84,
+"M": 6,
+"P": 469,
+"D": "12 + 1/sqrt3",
+"D_value": [
+"12",
+"1/3",
+3
+]
+},
+{
+"family": "H_12",
+"group": "Theorem 6(c): centred hexagonal numbers in a hexagon",
+"lower_bound": "[Ol61] (Oler's inequality)",
+"N": 96,
+"M": 6,
+"P": 469,
+"D": "12 + 1/sqrt3",
+"D_value": [
+"12",
+"1/3",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 6,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 9,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 12,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 15,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 18,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 21,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 24,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 27,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 30,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 33,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 36,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 39,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 42,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 45,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 48,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 51,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 54,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 57,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 60,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 63,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 66,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 69,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 72,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 75,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 78,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 81,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 84,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 87,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 90,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 93,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 96,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "tri_4",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(f)",
+"N": 99,
+"M": 3,
+"P": 4,
+"D": "2 sqrt3",
+"D_value": [
+"0",
+"2",
+3
+]
+},
+{
+"family": "hex_2",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(d)",
+"N": 12,
+"M": 6,
+"P": 2,
+"D": "1/2 + 1/sqrt3",
+"D_value": [
+"1/2",
+"1/3",
+3
+]
+},
+{
+"family": "hex_2",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(d)",
+"N": 24,
+"M": 6,
+"P": 2,
+"D": "1/2 + 1/sqrt3",
+"D_value": [
+"1/2",
+"1/3",
+3
+]
+},
+{
+"family": "hex_2",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(d)",
+"N": 36,
+"M": 6,
+"P": 2,
+"D": "1/2 + 1/sqrt3",
+"D_value": [
+"1/2",
+"1/3",
+3
+]
+},
+{
+"family": "hex_2",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(d)",
+"N": 48,
+"M": 6,
+"P": 2,
+"D": "1/2 + 1/sqrt3",
+"D_value": [
+"1/2",
+"1/3",
+3
+]
+},
+{
+"family": "hex_2",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(d)",
+"N": 60,
+"M": 6,
+"P": 2,
+"D": "1/2 + 1/sqrt3",
+"D_value": [
+"1/2",
+"1/3",
+3
+]
+},
+{
+"family": "hex_2",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(d)",
+"N": 72,
+"M": 6,
+"P": 2,
+"D": "1/2 + 1/sqrt3",
+"D_value": [
+"1/2",
+"1/3",
+3
+]
+},
+{
+"family": "hex_2",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(d)",
+"N": 84,
+"M": 6,
+"P": 2,
+"D": "1/2 + 1/sqrt3",
+"D_value": [
+"1/2",
+"1/3",
+3
+]
+},
+{
+"family": "hex_2",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(d)",
+"N": 96,
+"M": 6,
+"P": 2,
+"D": "1/2 + 1/sqrt3",
+"D_value": [
+"1/2",
+"1/3",
+3
+]
+},
+{
+"family": "hex_3",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(e)",
+"N": 6,
+"M": 6,
+"P": 3,
+"D": "2/sqrt3",
+"D_value": [
+"0",
+"2/3",
+3
+]
+},
+{
+"family": "hex_3",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(e)",
+"N": 12,
+"M": 6,
+"P": 3,
+"D": "2/sqrt3",
+"D_value": [
+"0",
+"2/3",
+3
+]
+},
+{
+"family": "hex_3",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(e)",
+"N": 18,
+"M": 6,
+"P": 3,
+"D": "2/sqrt3",
+"D_value": [
+"0",
+"2/3",
+3
+]
+},
+{
+"family": "hex_3",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(e)",
+"N": 24,
+"M": 6,
+"P": 3,
+"D": "2/sqrt3",
+"D_value": [
+"0",
+"2/3",
+3
+]
+},
+{
+"family": "hex_3",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(e)",
+"N": 30,
+"M": 6,
+"P": 3,
+"D": "2/sqrt3",
+"D_value": [
+"0",
+"2/3",
+3
+]
+},
+{
+"family": "hex_3",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(e)",
+"N": 36,
+"M": 6,
+"P": 3,
+"D": "2/sqrt3",
+"D_value": [
+"0",
+"2/3",
+3
+]
+},
+{
+"family": "hex_3",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(e)",
+"N": 42,
+"M": 6,
+"P": 3,
+"D": "2/sqrt3",
+"D_value": [
+"0",
+"2/3",
+3
+]
+},
+{
+"family": "hex_3",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(e)",
+"N": 48,
+"M": 6,
+"P": 3,
+"D": "2/sqrt3",
+"D_value": [
+"0",
+"2/3",
+3
+]
+},
+{
+"family": "hex_3",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(e)",
+"N": 54,
+"M": 6,
+"P": 3,
+"D": "2/sqrt3",
+"D_value": [
+"0",
+"2/3",
+3
+]
+},
+{
+"family": "hex_3",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(e)",
+"N": 60,
+"M": 6,
+"P": 3,
+"D": "2/sqrt3",
+"D_value": [
+"0",
+"2/3",
+3
+]
+},
+{
+"family": "hex_3",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(e)",
+"N": 66,
+"M": 6,
+"P": 3,
+"D": "2/sqrt3",
+"D_value": [
+"0",
+"2/3",
+3
+]
+},
+{
+"family": "hex_3",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(e)",
+"N": 72,
+"M": 6,
+"P": 3,
+"D": "2/sqrt3",
+"D_value": [
+"0",
+"2/3",
+3
+]
+},
+{
+"family": "hex_3",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(e)",
+"N": 78,
+"M": 6,
+"P": 3,
+"D": "2/sqrt3",
+"D_value": [
+"0",
+"2/3",
+3
+]
+},
+{
+"family": "hex_3",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(e)",
+"N": 84,
+"M": 6,
+"P": 3,
+"D": "2/sqrt3",
+"D_value": [
+"0",
+"2/3",
+3
+]
+},
+{
+"family": "hex_3",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(e)",
+"N": 90,
+"M": 6,
+"P": 3,
+"D": "2/sqrt3",
+"D_value": [
+"0",
+"2/3",
+3
+]
+},
+{
+"family": "hex_3",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(e)",
+"N": 96,
+"M": 6,
+"P": 3,
+"D": "2/sqrt3",
+"D_value": [
+"0",
+"2/3",
+3
+]
+},
+{
+"family": "T_2 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(d)",
+"N": 12,
+"M": 3,
+"P": 2,
+"D": "1 + sqrt3",
+"D_value": [
+"1",
+"1",
+3
+]
+},
+{
+"family": "T_2 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(d)",
+"N": 24,
+"M": 3,
+"P": 2,
+"D": "1 + sqrt3",
+"D_value": [
+"1",
+"1",
+3
+]
+},
+{
+"family": "T_2 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(d)",
+"N": 36,
+"M": 3,
+"P": 2,
+"D": "1 + sqrt3",
+"D_value": [
+"1",
+"1",
+3
+]
+},
+{
+"family": "T_2 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(d)",
+"N": 48,
+"M": 3,
+"P": 2,
+"D": "1 + sqrt3",
+"D_value": [
+"1",
+"1",
+3
+]
+},
+{
+"family": "T_2 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(d)",
+"N": 60,
+"M": 3,
+"P": 2,
+"D": "1 + sqrt3",
+"D_value": [
+"1",
+"1",
+3
+]
+},
+{
+"family": "T_2 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(d)",
+"N": 72,
+"M": 3,
+"P": 2,
+"D": "1 + sqrt3",
+"D_value": [
+"1",
+"1",
+3
+]
+},
+{
+"family": "T_2 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(d)",
+"N": 84,
+"M": 3,
+"P": 2,
+"D": "1 + sqrt3",
+"D_value": [
+"1",
+"1",
+3
+]
+},
+{
+"family": "T_2 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(d)",
+"N": 96,
+"M": 3,
+"P": 2,
+"D": "1 + sqrt3",
+"D_value": [
+"1",
+"1",
+3
+]
+},
+{
+"family": "T_3 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(g)",
+"N": 12,
+"M": 3,
+"P": 5,
+"D": "2 + sqrt3",
+"D_value": [
+"2",
+"1",
+3
+]
+},
+{
+"family": "T_3 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(g)",
+"N": 24,
+"M": 3,
+"P": 5,
+"D": "2 + sqrt3",
+"D_value": [
+"2",
+"1",
+3
+]
+},
+{
+"family": "T_3 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(g)",
+"N": 36,
+"M": 3,
+"P": 5,
+"D": "2 + sqrt3",
+"D_value": [
+"2",
+"1",
+3
+]
+},
+{
+"family": "T_3 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(g)",
+"N": 48,
+"M": 3,
+"P": 5,
+"D": "2 + sqrt3",
+"D_value": [
+"2",
+"1",
+3
+]
+},
+{
+"family": "T_3 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(g)",
+"N": 60,
+"M": 3,
+"P": 5,
+"D": "2 + sqrt3",
+"D_value": [
+"2",
+"1",
+3
+]
+},
+{
+"family": "T_3 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(g)",
+"N": 72,
+"M": 3,
+"P": 5,
+"D": "2 + sqrt3",
+"D_value": [
+"2",
+"1",
+3
+]
+},
+{
+"family": "T_3 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(g)",
+"N": 84,
+"M": 3,
+"P": 5,
+"D": "2 + sqrt3",
+"D_value": [
+"2",
+"1",
+3
+]
+},
+{
+"family": "T_3 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(g)",
+"N": 96,
+"M": 3,
+"P": 5,
+"D": "2 + sqrt3",
+"D_value": [
+"2",
+"1",
+3
+]
+},
+{
+"family": "T_4 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "[Me93]",
+"N": 12,
+"M": 3,
+"P": 9,
+"D": "3 + sqrt3",
+"D_value": [
+"3",
+"1",
+3
+]
+},
+{
+"family": "T_4 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "[Me93]",
+"N": 24,
+"M": 3,
+"P": 9,
+"D": "3 + sqrt3",
+"D_value": [
+"3",
+"1",
+3
+]
+},
+{
+"family": "T_4 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "[Me93]",
+"N": 36,
+"M": 3,
+"P": 9,
+"D": "3 + sqrt3",
+"D_value": [
+"3",
+"1",
+3
+]
+},
+{
+"family": "T_4 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "[Me93]",
+"N": 48,
+"M": 3,
+"P": 9,
+"D": "3 + sqrt3",
+"D_value": [
+"3",
+"1",
+3
+]
+},
+{
+"family": "T_4 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "[Me93]",
+"N": 60,
+"M": 3,
+"P": 9,
+"D": "3 + sqrt3",
+"D_value": [
+"3",
+"1",
+3
+]
+},
+{
+"family": "T_4 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "[Me93]",
+"N": 72,
+"M": 3,
+"P": 9,
+"D": "3 + sqrt3",
+"D_value": [
+"3",
+"1",
+3
+]
+},
+{
+"family": "T_4 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "[Me93]",
+"N": 84,
+"M": 3,
+"P": 9,
+"D": "3 + sqrt3",
+"D_value": [
+"3",
+"1",
+3
+]
+},
+{
+"family": "T_4 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "[Me93]",
+"N": 96,
+"M": 3,
+"P": 9,
+"D": "3 + sqrt3",
+"D_value": [
+"3",
+"1",
+3
+]
+},
+{
+"family": "H_1 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(h)",
+"N": 12,
+"M": 6,
+"P": 6,
+"D": "1 + 1/sqrt3",
+"D_value": [
+"1",
+"1/3",
+3
+]
+},
+{
+"family": "H_1 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(h)",
+"N": 24,
+"M": 6,
+"P": 6,
+"D": "1 + 1/sqrt3",
+"D_value": [
+"1",
+"1/3",
+3
+]
+},
+{
+"family": "H_1 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(h)",
+"N": 36,
+"M": 6,
+"P": 6,
+"D": "1 + 1/sqrt3",
+"D_value": [
+"1",
+"1/3",
+3
+]
+},
+{
+"family": "H_1 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(h)",
+"N": 48,
+"M": 6,
+"P": 6,
+"D": "1 + 1/sqrt3",
+"D_value": [
+"1",
+"1/3",
+3
+]
+},
+{
+"family": "H_1 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(h)",
+"N": 60,
+"M": 6,
+"P": 6,
+"D": "1 + 1/sqrt3",
+"D_value": [
+"1",
+"1/3",
+3
+]
+},
+{
+"family": "H_1 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(h)",
+"N": 72,
+"M": 6,
+"P": 6,
+"D": "1 + 1/sqrt3",
+"D_value": [
+"1",
+"1/3",
+3
+]
+},
+{
+"family": "H_1 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(h)",
+"N": 84,
+"M": 6,
+"P": 6,
+"D": "1 + 1/sqrt3",
+"D_value": [
+"1",
+"1/3",
+3
+]
+},
+{
+"family": "H_1 - 1",
+"group": "Theorem 6(d): small cases",
+"lower_bound": "Lemma 4(h)",
+"N": 96,
+"M": 6,
+"P": 6,
+"D": "1 + 1/sqrt3",
+"D_value": [
+"1",
+"1/3",
+3
+]
+},
+{
+"family": "H_2 - 1",
+"group": "Conditional: the disk value is Friedman's 'Trivial', no proof found",
+"lower_bound": "Friedman's 'Trivial' (no proof found)",
+"N": 12,
+"M": 6,
+"P": 18,
+"D": "2 + 1/sqrt3",
+"D_value": [
+"2",
+"1/3",
+3
+]
+},
+{
+"family": "H_2 - 1",
+"group": "Conditional: the disk value is Friedman's 'Trivial', no proof found",
+"lower_bound": "Friedman's 'Trivial' (no proof found)",
+"N": 24,
+"M": 6,
+"P": 18,
+"D": "2 + 1/sqrt3",
+"D_value": [
+"2",
+"1/3",
+3
+]
+},
+{
+"family": "H_2 - 1",
+"group": "Conditional: the disk value is Friedman's 'Trivial', no proof found",
+"lower_bound": "Friedman's 'Trivial' (no proof found)",
+"N": 36,
+"M": 6,
+"P": 18,
+"D": "2 + 1/sqrt3",
+"D_value": [
+"2",
+"1/3",
+3
+]
+},
+{
+"family": "H_2 - 1",
+"group": "Conditional: the disk value is Friedman's 'Trivial', no proof found",
+"lower_bound": "Friedman's 'Trivial' (no proof found)",
+"N": 48,
+"M": 6,
+"P": 18,
+"D": "2 + 1/sqrt3",
+"D_value": [
+"2",
+"1/3",
+3
+]
+},
+{
+"family": "H_2 - 1",
+"group": "Conditional: the disk value is Friedman's 'Trivial', no proof found",
+"lower_bound": "Friedman's 'Trivial' (no proof found)",
+"N": 60,
+"M": 6,
+"P": 18,
+"D": "2 + 1/sqrt3",
+"D_value": [
+"2",
+"1/3",
+3
+]
+},
+{
+"family": "H_2 - 1",
+"group": "Conditional: the disk value is Friedman's 'Trivial', no proof found",
+"lower_bound": "Friedman's 'Trivial' (no proof found)",
+"N": 72,
+"M": 6,
+"P": 18,
+"D": "2 + 1/sqrt3",
+"D_value": [
+"2",
+"1/3",
+3
+]
+},
+{
+"family": "H_2 - 1",
+"group": "Conditional: the disk value is Friedman's 'Trivial', no proof found",
+"lower_bound": "Friedman's 'Trivial' (no proof found)",
+"N": 84,
+"M": 6,
+"P": 18,
+"D": "2 + 1/sqrt3",
+"D_value": [
+"2",
+"1/3",
+3
+]
+},
+{
+"family": "H_2 - 1",
+"group": "Conditional: the disk value is Friedman's 'Trivial', no proof found",
+"lower_bound": "Friedman's 'Trivial' (no proof found)",
+"N": 96,
+"M": 6,
+"P": 18,
+"D": "2 + 1/sqrt3",
+"D_value": [
+"2",
+"1/3",
+3
+]
+}
+]
