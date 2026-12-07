@@ -245,10 +245,10 @@ node polypack-volunteer.mjs --name "your name" --dimensions boundary --only-dime
   - the method's resolved parameters as `method_params`, when they fit the server's 4096-byte limit;
   - `software: "polypack-volunteer/<version>"`.
 - **What the provenance does not hold.** It describes the last job only. Many jobs start from a packing: the leader's or the published one ("warm"), the engine's own best so far ("iterate"), or the best for a final "polish". Their entries record that last job's method, seed and budget but not its starting packing, so they cannot be replayed from their provenance alone.
-- **On the board.** The entry shows your name and "PolyPack optimizer". The full record is at `GET /api/submissions/{id}`. [EST] `apps/server/src/docs.ts`.
+- **On the board.** The entry shows your name and "PolyPack optimizer". The full record is at `GET /api/submissions/{id}`. [EST] the API page, `native/server/data/docs.json`.
 - **Older servers.** A server from before 2026-10-22 refuses `software` with optimizer entries and answers 400 with `software needs found_with "external"`. On exactly that answer the client sends the packing once more without `software`.
-- **No score is trusted.** The server checks every packing and computes its score itself. [EST] `apps/server/src/docs.ts`.
-- **Your address.** Your IP address reaches the server as with any web request. The server limits each address to 120 submissions a minute. [EST] `apps/server/src/docs.ts`.
+- **No score is trusted.** The server checks every packing and computes its score itself. [EST] the API page, `native/server/data/docs.json`.
+- **Your address.** Your IP address reaches the server as with any web request. The server limits each address to 120 submissions a minute. [EST] the API page, `native/server/data/docs.json`.
 
 How it treats the server's answers:
 
@@ -307,7 +307,7 @@ Until version 0.3.0 (2026-10-29) the client took its problems from the server's 
 
 ## The unit change
 
-Since 2026-10-27 disk pieces (`N = 0`) and ball pieces have diameter 1 (they had radius 1), and a circle or ball container is scored by its diameter (it was scored by its radius); the API's `conventions.version` is 2. Version 0.2.0 and later of the client work in these units and send `units: "diameter"` with every submission. [EST] `apps/server/src/docs.ts`.
+Since 2026-10-27 disk pieces (`N = 0`) and ball pieces have diameter 1 (they had radius 1), and a circle or ball container is scored by its diameter (it was scored by its radius); the API's `conventions.version` is 2. Version 0.2.0 and later of the client work in these units and send `units: "diameter"` with every submission. [EST] the API page, `native/server/data/docs.json`.
 
 - **Older clients.** The server answers clients older than 0.3.0 with 426 (see [The end of the work list](#the-end-of-the-work-list)); before that it answered `polypack-volunteer/0.1.x` so on the problems of the change. A submission to such a problem without `units` is answered 426 as well, so a packing of the old units can never be taken for a new one.
 - **Your state directory.** Files written before 0.2.0 are in the old units. At the first start with 0.2.0 the client converts them exactly (every factor is a power of two): the `best/N-M-P.json` of disks and of polygons in a circle (scores and the `x`, `y` of disks), the `best/spaces/` files of the other kinds, and the scores in `history.jsonl`; then it writes `state.json`. A saved configuration it cannot convert (a curved disk problem at a curvature other than 0, whose problem has no equivalent at the same curvature, or a file it cannot read) is moved to `best-old-units/`, not deleted. `memory.json` has no lengths and is kept.

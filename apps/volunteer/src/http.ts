@@ -28,7 +28,7 @@ export const RATE_LIMIT_RETRIES = 3;
 export const MAX_BACKOFF_MS = 60_000;
 /**
  * Submissions the client sends at most within SUBMISSION_WINDOW_MS: the server's limit per address, 120 a minute
- * (apps/server/src/limits.ts). 6 until 0.3.1, when a client sent a few an hour; since problems are drawn at random most
+ * (native/server/src/limits.rs). 6 until 0.3.1, when a client sent a few an hour; since problems are drawn at random most
  * searches end in a first entry, and 6 a minute held the threads back. The window is a second longer than the
  * server's, so that a request that travels faster than the one before it cannot bring a 121st into one of its windows.
  */

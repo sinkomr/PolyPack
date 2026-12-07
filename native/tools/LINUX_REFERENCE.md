@@ -1,5 +1,9 @@
 # The reference is Node 24 on Linux x86-64
 
+The TypeScript server was retired in December 2026 (the image now holds the Rust server alone), and
+its answers were recorded on that platform (`native/tools/serverdiff/golden`). The rule below
+stands for every other record of what the TypeScript says.
+
 The Rust ports in `native/` must give the numbers of the TypeScript server **as it runs in production**:
 `node:24-slim` on linux/amd64 (the repository's `Dockerfile`). Anything that records what "the TypeScript
 says" (a comparison's reference, a crate's fixtures under `tests/fixtures/`, a table or a hash of computed

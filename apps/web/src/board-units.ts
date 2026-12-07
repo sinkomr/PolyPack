@@ -4,7 +4,7 @@ import { PackingConfig, parseConfig } from "@polypack/geometry";
  * Units of what the main board saves (localStorage), exports and shares. Before 2026-10-27 disks had radius 1, so a board
  * with disk pieces (N = 0) saved then has its centres twice as far apart as the same board now. A board's container is
  * derived from its pieces, so the centres are all there is to convert: x and y of disk pieces times 1/2 (exact in
- * binary64; polygon pieces, with side 1 in both, are unchanged). The same factors as apps/server/src/units-migration.ts.
+ * binary64; polygon pieces, with side 1 in both, are unchanged). The same factors as the server used (test-support/units-migration.ts).
  */
 export const BOARD_UNITS = "diameter";
 

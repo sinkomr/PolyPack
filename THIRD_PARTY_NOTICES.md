@@ -347,8 +347,8 @@ Nothing was taken from glibc: V8 can be built to use glibc's sine and cosine
 
 ## List of Dirty, Naughty, Obscene, and Otherwise Bad Words
 
-The `words` of `native/server/data/names.json`, which both servers use to refuse
-names (`apps/server/src/name-filter.ts`, `native/server/src/name_filter.rs`), are
+The `words` of `native/server/data/names.json`, which the server uses to refuse
+names (`native/server/src/name_filter.rs`), are
 the English list of LDNOOBW, file `en` at commit
 `5faf2ba42d7b1c0977169ec3611df25a3c08eb13`
 (<https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words>),

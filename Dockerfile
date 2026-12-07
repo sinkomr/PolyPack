@@ -1,7 +1,7 @@
 # PolyPack as one container with the Rust server (native/server), which also serves the built
-# website. This is the image that is deployed (fly.toml builds ./Dockerfile). Dockerfile.node builds
-# the Node server it replaced, which reads the same database: docs/DEPLOY_FLY.md, "The Rust
-# server", says how to return to it. deploy/fly/image-smoke.sh builds and tries this image.
+# website. This is the image that is deployed (fly.toml builds ./Dockerfile); docs/DEPLOY_FLY.md,
+# "The server", says how to return to an earlier release. deploy/fly/image-smoke.sh builds and tries
+# this image.
 #
 # Three stages: the server is compiled, the website is built, and the last stage holds only the
 # binary, the website and the record files the server reads. No Node runs in the deployed image: the
@@ -32,7 +32,6 @@ RUN cargo build --release --locked -p polypack-server
 FROM node:24-slim AS web
 WORKDIR /app
 COPY package.json package-lock.json ./
-COPY apps/server/package.json apps/server/
 COPY apps/web/package.json apps/web/
 COPY apps/volunteer/package.json apps/volunteer/
 COPY packages/geometry/package.json packages/geometry/

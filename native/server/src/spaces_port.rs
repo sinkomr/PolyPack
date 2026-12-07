@@ -284,11 +284,11 @@ impl SpacesPort for LoadedSpaces {
 mod tests {
     use super::*;
 
-    /// data/spaces_docs.json is what native/tools/app-docs.mts writes from `@polypack/spaces`: the
+    /// data/spaces_docs.json is what native/tools/spaces-docs.mts writes from `@polypack/spaces`: the
     /// values that the Rust package's own constants must equal.
     #[test]
     fn the_packages_constants_are_the_sources() {
-        let written: SpacesDocs = serde_json::from_str(include_str!("../data/spaces_docs.json")).expect("data/spaces_docs.json is what native/tools/app-docs.mts writes");
+        let written: SpacesDocs = serde_json::from_str(include_str!("../data/spaces_docs.json")).expect("data/spaces_docs.json is what native/tools/spaces-docs.mts writes");
         assert_eq!(SpacesDocs::of_the_package(), written);
     }
 }

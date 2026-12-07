@@ -9,10 +9,10 @@
 //! | node:sqlite, as the store uses it | `db`             |
 //! | JSON.parse and JSON.stringify of stored text | `json` |
 //!
-//! The Rust server opens the TypeScript server's database file in place, and either server can
-//! take the file over from the other at any time: same schema text, same statements, same row
-//! encodings, same `meta` markers, same migrations in place. `native/tools/store-ref.mts`,
-//! `examples/storediff.rs` and `native/tools/store-compare.mjs` check this.
+//! The Rust server opened the TypeScript server's database file in place (same schema text, same
+//! statements, same row encodings, same `meta` markers, same migrations in place), as a comparison
+//! of the two stores checked until the TypeScript server was retired; the answers it recorded
+//! remain as the tests' fixtures (tests/fixtures.rs).
 
 pub mod db;
 pub mod error;

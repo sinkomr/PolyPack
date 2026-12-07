@@ -7,8 +7,9 @@
 //!    not be shorter (a small configuration);
 //!  - BLOB, the packed form (written since 2026-12-02, see pack_config): the UTF-8 bytes of the same
 //!    text compressed without loss, to about 39 % on the entries sampled on 2026-12-02 [CALC].
-//! Both are read and give back the same text. Existing rows are packed by
-//! apps/server/scripts/configs-pack.mjs, which also undoes it for a server from before this form.
+//! Both are read and give back the same text. Existing rows are packed by the server's background
+//! migration (SqliteStore::migrate_configs), and `polypack-server configs-unpack` undoes it for a
+//! server from before this form.
 use super::db::JsVal;
 use super::error::{Result, StoreError};
 use super::pieces::{crc32, frame_length};

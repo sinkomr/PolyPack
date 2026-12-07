@@ -1,61 +1,106 @@
 # serverdiff: the differential HTTP harness
 
-This directory holds the test that decides whether another PolyPack server behaves as the
-TypeScript server in `apps/server/` does. It sends the same requests to both servers over real
-HTTP, and compares everything they answer, write to their database and write to their log.
-`native/PORTING.md` says what "the same" means: numbers computed with sine and cosine may differ in
-their last digits, and everything else is identical.
+This directory holds the test that decides whether the Rust server (`native/server`) still behaves
+as the TypeScript server it was ported from. That server (`apps/server/`) was retired in
+December 2026; its answers to every scenario were recorded before it went, and are kept in
+`golden/` ("Golden files", below). The harness sends the scenarios' requests to the server under
+test over real HTTP, and compares everything it answers, writes to its database and writes to its
+log with the recorded ones. `native/PORTING.md` says what "the same" means: numbers computed with
+sine and cosine may differ in their last digits, and everything else is identical.
 
 ```
-node --import tsx native/tools/serverdiff/run.mts --out SCRATCH_DIR \
-     --ref  "node --import tsx native/tools/serverdiff/ref-server.mts" \
-     --cand "native/target/release/polypack-server"
+node --import tsx native/tools/serverdiff/run.mts --golden native/tools/serverdiff/golden \
+     --out SCRATCH_DIR --cand native/target/release/polypack-server
 ```
 
-`--ref` is the default shown, so `--out` and `--cand` are enough. The command writes the scenarios
-to `SCRATCH_DIR/scenarios/`, replays each against both servers (`SCRATCH_DIR/a/` holds the
-reference's transcripts, `SCRATCH_DIR/b/` the candidate's), compares them, prints every difference
-with its step, and exits 0 only when there is none. `SCRATCH_DIR` must be outside the repository.
+The command replays each golden scenario against the candidate (`SCRATCH_DIR/b/` holds its
+transcripts), compares them with the golden ones, prints every difference with its step, and exits
+0 only when there is none. `SCRATCH_DIR` must be outside the repository. Without `--golden`,
+`--ref COMMAND --cand COMMAND` compares two servers that both run (two builds of the Rust server,
+say), over freshly generated scenarios.
 
 | file | what it is |
 | --- | --- |
-| `ref-server.mts` | the TypeScript server started from an options file: the reference |
-| `run.mts` | scenarios, both runs, the comparison, in one command |
-| `prove.mts` | the proofs that the harness itself is sound (below) |
-| `coverage.mts` | line and block coverage of `apps/server/src/` from the reference's runs |
+| `run.mts` | the scenarios, the runs, the comparison, in one command |
+| `golden/` | the scenarios and the TypeScript server's transcripts, recorded (below) |
 | `lib/runner.mts` | replays one scenario against one server and writes a transcript |
 | `lib/compare.mts` | compares two transcripts |
 | `lib/http.mts` | the HTTP client: nothing added to a request, nothing done to an answer |
-| `lib/test-clock.mts`, `lib/mutants.mts` | the reference's test clock; its deliberate defects |
 | `scenarios/*.mts` | the scenarios, written as code that emits JSON lines |
 | `fixtures/` | a small literature file and a small static site |
 
-Options of `run.mts`: `--self` (the candidate is the reference again), `--only REGEX`,
-`--skip REGEX`, `--quick` (without the scenario that waits two minutes), `--bulk N` (real entries
-per bulk scenario, 1500 by default; 0 leaves the bulk scenarios out), `--jobs J` (scenarios at
-once, 4 by default), `--reuse-ref`, `--mutant NAME`, `--coverage`, `--list`.
+Options of `run.mts`: `--only REGEX`, `--skip REGEX`, `--quick` (without the scenario that waits
+two minutes), `--bulk N` (real entries per bulk scenario, 1500 by default; 0 leaves the bulk
+scenarios out), `--jobs J` (scenarios at once, 4 by default), `--list`, and with `--golden DIR`
+also `--record` or `--check-scenarios` ("Golden files").
 
 The bulk scenarios and some others replay the site's leading entries from a nightly snapshot that is
 not in the repository. `SERVERDIFF_SNAP` names the directory of `n-*.json.gz` (polygon boards) and
 `SERVERDIFF_SPACESNAP` that of `space-*.json.gz`; without them those scenarios are shorter or left
-out, and the inventory that `run.mts` prints says what ran. The first run draws its sample of
-boards from all of `n-*.json.gz` (about a minute) and keeps it in `SCRATCH_DIR/cache/`.
+out, and the inventory that `run.mts` prints says what ran. The golden files are CI's set, without
+them: 31 scenarios and 3,972 transcript records. The first run that uses the snapshot draws its
+sample of boards from all of `n-*.json.gz` (about a minute) and keeps it in `SCRATCH_DIR/cache/`.
 
-With both set, the suite is 33 scenarios and 10,808 steps (33 of them added with the hardening of
-the Rust server, after the results below were taken), and one comparison of two servers takes
+While the TypeScript server ran, with both set, the suite was 33 scenarios and 10,808 steps (33 of them added with the hardening of
+the Rust server, after the results below were taken), and one comparison of two servers took
 about six minutes with `--jobs 7` (four and a half with `--quick`): the longest scenarios are
 `minute` (125 s a run) and `snapshot` (70 s a run, most of it waiting for builds).
+
+## Golden files
+
+The TypeScript server was the reference this harness ran. Its answers are kept in `golden/`: the scenarios exactly as the generators write them (`golden/scenarios/`), the
+reference's transcripts (`golden/transcripts/`) and the area of each scenario for the inventory
+(`golden/areas.json`). Files may be stored gzipped (`NAME.gz`); the harness reads either form. The
+golden files were recorded from the TypeScript reference under Node 24 on Linux x86-64, in CI's configuration: no
+`SERVERDIFF_SNAP` or `SERVERDIFF_SPACESNAP`, the default `--bulk`, every scenario including the one
+that waits two minutes. The comparison is the one above, with the same tolerances.
+
+Compare a candidate with the golden files (this is what CI runs; it needs no reference and no Node
+server code, and exits 0 only when nothing differs):
+
+```
+node --import tsx native/tools/serverdiff/run.mts --golden native/tools/serverdiff/golden \
+     --out SCRATCH_DIR --cand native/target/release/polypack-server
+```
+
+`--only`, `--skip` and `--jobs` work as before; `--quick` leaves out `minute`. Check that the
+scenario generators still produce exactly the committed scenarios (CI runs this too; it needs no
+`--out`), so that the scenario code and the golden files cannot drift apart:
+
+```
+node --import tsx native/tools/serverdiff/run.mts --golden native/tools/serverdiff/golden --check-scenarios
+```
+
+The golden files were recorded on Linux x86-64 (CI's runner), as production runs. On a Mac, whose
+disk ignores the case of file names, `static-files` differs in one place: `GET /INDEX.HTML` finds
+`index.html` there and answers 200 where Linux answers 404. Every other scenario compares the same.
+
+Record the golden files again only after an intentional, reviewed change of behaviour, and say in the
+commit why each changed transcript changed. `--record` runs the server named by `--ref` alone, over
+the generated scenarios, and replaces the directory (with `--only` or `--skip` it replaces just those
+scenarios). It refuses to record a run with an error or a warning. Use Node 24 and the same
+configuration as CI, or the seeded outcomes can differ:
+
+```
+node --import tsx native/tools/serverdiff/run.mts --golden native/tools/serverdiff/golden --record \
+     --out SCRATCH_DIR --ref "native/target/release/polypack-server" [--gzip]
+```
+
+Name the Rust server as `--ref`, and read the diff of the transcripts before committing it: from
+then on the recorded answers are the Rust server's own, reviewed. The generators
+read two things of the repository, `native/server/data/docs.json` (the list of solver methods of
+the API page) and the problem data of `@polypack/spaces`; `scenarios/units.mts` is the scenarios' own
+copy of the units gate's test of which space problems are affected.
 
 ## The contract of a server under test
 
 A server is testable when it does the following. The Rust server is started as `polypack-server`;
-the reference is `ref-server.mts`, and where this text is silent, what the reference does is the
-contract.
+where this text is silent, what the golden transcripts record is the contract.
 
 ### Start, readiness, stop
 
 - The runner starts the server with the repository root as its working directory and these
-  environment variables, with the meaning they have in `apps/server/src/node.ts`: `PORT`,
+  environment variables, with the meaning they have in `native/server/src/node.rs`: `PORT`,
   `HOST` (always `127.0.0.1`), `DATABASE_PATH`, and per scenario `ADMIN_TOKEN`, `SUBMIT_KEY`,
   `TRUST_PROXY`, `CLIENT_IP_HEADER`, `PIECES_MIGRATION_BATCH`, `PIECES_MIGRATION_PAUSE_MS`,
   `SNAPSHOT_DIR`, `SNAPSHOT_HOUR`, `OVERLOAD_DELAY_MS`. `PATH` and `HOME` are passed through;
@@ -299,9 +344,11 @@ are not the server's to choose.
 Nothing else is normalised. In particular ids, ranks, scores, fingerprints, ETags, the text of every
 message, and the order of log lines outside such a burst are compared as they are.
 
-## Soundness
+## Soundness (while the TypeScript server ran)
 
-`prove.mts --out DIR` runs, with the TypeScript server alone:
+The harness was proved sound against the TypeScript server, before it was retired, with
+`prove.mts --out DIR` (in the repository's history with `ref-server.mts`, `coverage.mts` and
+`lib/mutants.mts`), which ran:
 
 - **(a)** every scenario twice on fresh databases: the comparator must find the two transcripts
   identical. A difference means a scenario that is not deterministic or a missing normalisation; it

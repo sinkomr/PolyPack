@@ -8,11 +8,11 @@ Labels used throughout the documentation: **[EST]** established with a source, *
 
 | Layer | Choice | Why |
 |---|---|---|
-| Language | TypeScript everywhere | One geometry implementation shared by browser and server, so client and server scores cannot drift. |
+| Language | TypeScript in the browser and the packages; Rust in the server (`native/`) | The TypeScript geometry runs in the browser and the JS volunteer client. The server's Rust ports of it are held to the TypeScript bit for bit (`native/PORTING.md`), so client and server scores cannot drift. |
 | Shared geometry | `packages/geometry`, pure TypeScript, no DOM or Node APIs | Runs unchanged in the browser, in Node and in a Cloudflare Worker. Pure functions, ready for the optimizers in `packages/solver`. |
 | Frontend | Vite + plain TypeScript + Canvas 2D (`apps/web`) | No UI framework to learn or upgrade. Canvas keeps dragging smooth at P = 100. |
-| Backend | Hono (`apps/server`) | The same route code runs on Node, Cloudflare Workers and other runtimes, so the hosting choice stays open. |
-| Database | SQLite behind a small `Store` interface | Locally: Node's built-in `node:sqlite`, no native build. Hosted: the same SQL runs on Cloudflare D1, or on a disk volume at Fly.io. |
+| Backend | Rust (`native/server`, axum) | Ported from the first server, in TypeScript (Hono), which was retired in December 2026: the geometry checks run on every core. |
+| Database | SQLite (bundled with the server) | One file on a disk volume at Fly.io, or on the hosting Mac. |
 | Live updates | Server-sent events, with 10 s polling as fallback | SSE needs no extra library. Polling covers hosts where a long-lived connection is not available. |
 | Tests | Vitest + fast-check (unit, property), Playwright (end to end) | |
 | CI | GitHub Actions, typecheck and tests on every push | |

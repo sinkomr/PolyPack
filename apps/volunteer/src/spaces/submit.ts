@@ -67,7 +67,7 @@ export function decideSpaceSubmission(a: {
   return { submit: true, reason: "better than the problem's best" };
 }
 
-/** The longest `method` text of a space submission (apps/server SPACE_METHOD_LENGTH). */
+/** The longest `method` text of a space submission (native/server/src/spaces.rs SPACE_METHOD_LENGTH). */
 export const SPACE_METHOD_LENGTH = 80;
 
 /** The body of POST /api/spaces/submit. */

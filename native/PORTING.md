@@ -1,5 +1,11 @@
 # Porting the server's validators to Rust
 
+The TypeScript server (`apps/server`) was retired in December 2026, once this port had replaced it;
+`git log -- apps/server` finds its sources, which the port's comments name. Its answers are kept as
+recorded transcripts (`native/tools/serverdiff/golden`) and its tests run against the Rust server
+(`native/server/http-tests`). The rules below still hold for every port of TypeScript in
+`packages/`, which stays the reference for the geometry.
+
 The Rust server must behave as the TypeScript server does: the same requests accepted and refused,
 the same verdicts, the same messages. This file holds the rules every port in `native/` follows, and
 how a port is compared with its TypeScript source. The TypeScript in `packages/` stays the

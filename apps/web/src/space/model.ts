@@ -154,7 +154,7 @@ export const ruleOf = (p: LoadedSpaceProblem): SpaceRule => ({
 
 /**
  * True when the server queues the check of an entry of this problem (nD in nD: by the size of the check, as the server
- * decides it; apps/server/src/spaces.ts). A queued check runs when its turn comes, one at a time, so the answer can take
+ * decides it; native/server/src/spaces.rs). A queued check runs when its turn comes, one at a time, so the answer can take
  * a few seconds; a full queue answers 503 and keeps nothing.
  */
 export const isQueuedCheck = (p: SearchProblem): boolean =>

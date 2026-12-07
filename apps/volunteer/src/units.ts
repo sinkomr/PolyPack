@@ -3,7 +3,7 @@
  * DIAMETER 1 (they had radius 1), and a circle container (M = 0) and a ball container are scored by their DIAMETER (they were
  * scored by their radius). A problem of the change is the old one scaled by 1/2 and, where the container went from radius to
  * diameter, its score then doubled; every factor is a power of two, so a conversion is exact. The server holds the same rules
- * for its database (apps/server/src/units-migration.ts; a test compares the two).
+ * for its database (test-support/units-migration.ts holds its factors; a test compares the two).
  */
 import { type SpaceName, isSpaceName, parseSpaceId } from "@polypack/spaces";
 

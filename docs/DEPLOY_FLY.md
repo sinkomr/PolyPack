@@ -1,6 +1,6 @@
 # Deploying PolyPack on Fly.io
 
-PolyPack is one process (the Rust server, see "The Rust server" below) that serves the built website and the API and keeps its data in one SQLite file. On [Fly.io](https://fly.io) it runs as a single small machine with a 1 GB volume for the database. The repository's `Dockerfile` and `fly.toml` describe that set-up; no Docker is needed on your own computer, because Fly builds the image.
+PolyPack is one process (the Rust server, see "The server" below) that serves the built website and the API and keeps its data in one SQLite file. On [Fly.io](https://fly.io) it runs as a single small machine with a 1 GB volume for the database. The repository's `Dockerfile` and `fly.toml` describe that set-up; no Docker is needed on your own computer, because Fly builds the image.
 
 Fly.io has no free tier and asks for a payment card. See <https://fly.io/docs/about/pricing/> for current prices of a `shared-cpu-2x` machine with 2 GB (the size `fly.toml` sets since 2026-11-19; it had 1 GB from 2026-10-31, until the server was killed for want of memory, and was a `shared-cpu-1x` with 512 MB before) and of volume storage.
 
@@ -79,7 +79,7 @@ Every night at 11:00 UTC (`SNAPSHOT_HOUR`) the server writes the snapshot's mani
 
 Until 2026-11-07 (format 2) the server stored the files, 3.3 GB of gzipped coordinates next to a 6.9 GB database, growing by about a third of all new data, and filled the volume. Now the build reads only the leaders of each pair and space (no entry and no coordinates, one pair at a time, yielding to requests in between), so it takes seconds, and the manifest says when it has finished (`completed_at` equal to `generated_at`); the mirror waits for that. A file whose leaders are unchanged keeps its fingerprint and `as_of`, which is how the mirror skips it (it stores the `x-snapshot-fingerprint` header of the bytes it downloaded). **On start-up and after each build the server deletes every `*.json.gz` and `*.tmp` file in `SNAPSHOT_DIR`**, a hundred at a time, and logs how many files and bytes: the first start after the change frees the old files at once. When the manifest is missing, unfinished (a deploy cut the build short), of another format or more than a day old, the build starts 5 minutes after the server starts; until then `/api/snapshot` answers 404 for a manifest of format 2.
 
-A download generates its file: it reads the leaders of the pair, then their entries about 1,000 pieces at a time, letting the event loop in after each step, and gzips them in zlib's own threads. A full pair (P from 1 to 500, 125,250 pieces) took about 0.45 s and made a 3.4 MB file, with a longest event-loop gap of 10 to 15 ms (measured 2026-11-07 on a Linux sandbox, `apps/server/test/snapshot.test.ts`) [CALC]. At most two files are generated at once, the others wait in order, and one address may fetch 20,000 files an hour (`SNAPSHOT_FILES_PER_HOUR`; the mirror's first run fetches at most 9,801 pairs and the space files, one at a time), and HEAD generates nothing. The mirror fetches every pair of each piece shape in which a fingerprint changed, since a piece shape is one file in the release.
+A download generates its file: it reads the leaders of the pair, then their entries about 1,000 pieces at a time, letting the event loop in after each step, and gzips them in zlib's own threads. A full pair (P from 1 to 500, 125,250 pieces) took about 0.45 s and made a 3.4 MB file, with a longest event-loop gap of 10 to 15 ms (measured 2026-11-07 on a Linux sandbox with the TypeScript server, `apps/server/test/snapshot.test.ts`) [CALC]. At most two files are generated at once, the others wait in order, and one address may fetch 20,000 files an hour (`SNAPSHOT_FILES_PER_HOUR`; the mirror's first run fetches at most 9,801 pairs and the space files, one at a time), and HEAD generates nothing. The mirror fetches every pair of each piece shape in which a fingerprint changed, since a piece shape is one file in the release.
 
 ## Looking after it
 
@@ -92,7 +92,7 @@ fly volumes snapshots list <volume id>
 
 The server logs one line per submission, with its status, problem and time, in all and for the geometry check (`[submit] 200 4/4/11 1.32 ms, verification 0.87 ms`; never a name or an address). In every minute with a submission or an open live-update stream it adds one line with the counts by status, the percentiles of verification time, the leader changes, the open streams and the longest event-loop delay (`[load] last minute: …`). `fly logs | grep '\[load\]'` follows the load.
 
-Each address may cause 2 s of verification a minute (`VERIFY_MS_PER_MINUTE` in `apps/server/src/limits.ts`); IPv6 addresses count by their /64. While the event loop lags by more than 250 ms, submissions are answered 503 with `Retry-After`. The setting `OVERLOAD_DELAY_MS` changes that threshold, and `0` switches the refusal off.
+Each address may cause 4 s of verification a minute (`VERIFY_MS_PER_MINUTE` in `native/server/src/limits.rs`); IPv6 addresses count by their /64. While the event loop lags by more than 250 ms, submissions are answered 503 with `Retry-After`. The setting `OVERLOAD_DELAY_MS` changes that threshold, and `0` switches the refusal off.
 
 Fly takes a daily snapshot of the volume and keeps it for a few days; see <https://fly.io/docs/volumes/snapshots/>. The volume lives on one server, so the snapshots are the only copy on Fly.
 
@@ -142,7 +142,9 @@ The server writes to the copy it runs on, so give it one that is not kept.
 
 ## The unit change (2026-10-27)
 
-Disk and ball pieces now have diameter 1 (they had radius 1), and circle and ball containers are scored by their diameter (they were scored by their radius). Every stored entry of an affected problem is the old one scaled by a power of two, so the conversion is exact and reversible. The classes and factors are listed at the top of `apps/server/src/units-migration.ts`; in short, 2D disks in a polygon halve score and pieces, disks in a circle keep their score and halve their pieces, polygons in a circle double their score, and the spaces' disk and ball entries convert the same way (curved disks at K other than 0 have no equivalent and are set aside in `space_entries_units_archive`, which the reverse restores).
+This was done once, in October 2026, and is kept as the record of how. `scripts/units-migrate.ts`, named below, ran the TypeScript server's conversion and was removed with that server in December 2026 (`git log -- scripts/units-migrate.ts` finds it); the Rust server still converts an old database at start-up.
+
+Disk and ball pieces now have diameter 1 (they had radius 1), and circle and ball containers are scored by their diameter (they were scored by their radius). Every stored entry of an affected problem is the old one scaled by a power of two, so the conversion is exact and reversible. The classes and factors are listed at the top of `native/server/src/store/units_migration.rs`; in short, 2D disks in a polygon halve score and pieces, disks in a circle keep their score and halve their pieces, polygons in a circle double their score, and the spaces' disk and ball entries convert the same way (curved disks at K other than 0 have no equivalent and are set aside in `space_entries_units_archive`, which the reverse restores).
 
 The server converts by itself at start-up: one `BEGIN IMMEDIATE` transaction, before it listens, that rewrites the scores, pieces, `literature_value`, `strict_check.certifiedSize` and the spaces' `config` of the affected rows and sets `meta.units_epoch = 2` in the same transaction. A crash leaves all old or all new, a second start does nothing, and a new database starts at 2. Leaders and ranks are read from the rows, so they are consistent as soon as it commits. The log says `units: converted to diameter units in N ms` with the counts. On the 1.3 GB backup of 2026-10-27 (182,480 rows, 18,548 of them affected) it took about 0.8 s [CALC].
 
@@ -179,6 +181,8 @@ Take a backup (`./deploy/fly/backup-to-mac.sh`) before deploying this version. *
 
 ### How much it frees
 
+(Measured with `scripts/measure-storage.ts`, which used the TypeScript server's store and was removed with it in December 2026.)
+
 On a synthetic copy (`npx tsx scripts/measure-storage.ts --problems 3000`: 9,000 rows, three entries per problem, P from 50 to 500, 74.5 bytes of JSON per piece) [CALC]:
 
 | | rows | in use | per original row |
@@ -211,7 +215,7 @@ It refuses to start before the migrations (of the pieces and, since 2026-12-02, 
 
 ## Packed pieces (2026-11-14)
 
-The pieces of an entry are stored compressed ("packed") when that is shorter: the x, y and angle values are grouped (every x, then every y, then every angle) and compressed with zstd at level 3. Every number comes back bit for bit, and nothing that reads the site changes: the API, the live updates and the snapshot are made from the unpacked numbers. `apps/server/src/pieces.ts` describes the stored form; both servers write the same bytes.
+The pieces of an entry are stored compressed ("packed") when that is shorter: the x, y and angle values are grouped (every x, then every y, then every angle) and compressed with zstd at level 3. Every number comes back bit for bit, and nothing that reads the site changes: the API, the live updates and the snapshot are made from the unpacked numbers. `native/server/src/store/pieces.rs` describes the stored form; both servers wrote the same bytes.
 
 **What it saves** [CALC]. On a copy of the live database of 2026-11-08 (1,807,576 entries), converted by the Rust server on a Mac:
 
@@ -246,7 +250,7 @@ It needs the room that packing saved, so check `disk_free_mb` of `db-space` firs
 
 On 2026-12-02 the volume (then 40 GB) was full: a 35 GB database and a 4 GB write-ahead log. The polygon entries were packed already (above), but the configurations of the space entries were still stored as JSON text, about 33 kB per 3D-in-3D entry. The volume was extended to 60 GB (`fly volumes extend`, without a restart), and two changes followed.
 
-**Configurations packed.** The `config` of a space entry is now stored compressed when that is shorter: the UTF-8 bytes of the same JSON text in one zstd frame at level 3, behind a tag byte, their length and their CRC-32 (`apps/server/src/space-config.ts`; both servers write the same bytes). It reads back as the same text, character for character, so nothing that reads the site changes. On 191 entries sampled from every space on 2026-12-02 the packed form is 38.7% of the text [CALC]: 35.6% for 3D in 3D, which holds most of the bytes, 24% to 49% for the others. Turning the numbers into doubles before compressing gave 32.3%, not worth a second encoding of every space's configuration. A small configuration that packing would not shorten stays text.
+**Configurations packed.** The `config` of a space entry is now stored compressed when that is shorter: the UTF-8 bytes of the same JSON text in one zstd frame at level 3, behind a tag byte, their length and their CRC-32 (`native/server/src/store/space_config.rs`; both servers wrote the same bytes). It reads back as the same text, character for character, so nothing that reads the site changes. On 191 entries sampled from every space on 2026-12-02 the packed form is 38.7% of the text [CALC]: 35.6% for 3D in 3D, which holds most of the bytes, 24% to 49% for the others. Turning the numbers into doubles before compressing gave 32.3%, not worth a second encoding of every space's configuration. A small configuration that packing would not shorten stays text.
 
 **The migration.** New entries are packed as they arrive. Existing ones are packed by the same background run as the pieces, right after them: `[configs]` lines in the log, the same pace and the same two settings (`PIECES_MIGRATION_BATCH`, 0 switching both off, and `PIECES_MIGRATION_PAUSE_MS`), its progress under `configs_packed_cursor` and `configs_packed` in the `meta` table, and `configs_migration` in the report of `db-space`. It runs inside the server because the server does not wait for another writer (its `busy_timeout` is 0): a separate script packing rows while the site runs would make submissions fail. Pages freed by the shorter rows are reused for new entries, so the file stops growing until they are used up; `--vacuum` gives them back to the disk once both migrations are complete (see [Checking and reclaiming the space](#checking-and-reclaiming-the-space)).
 
@@ -260,25 +264,17 @@ fly ssh console -C "/app/polypack-server configs-unpack --write"
 
 It needs the room that packing saved, so check `disk_free_mb` of `db-space` first, and run it as described for the pieces above (from the current image, with the migration switched off, just before the older server is deployed). The units conversion of 2026-10-27 and its rollback tools read configurations as text only; unpack them first before running those tools again.
 
-## The Rust server
+## The server
 
-The deployed server is `native/server`: the server of `apps/server` written in Rust, with the same routes, answers, database and log lines, and the geometry checks running on every core instead of one thread. `native/PORTING.md` says what "the same" means and lists the few differences that are meant. `Dockerfile` builds its image; the image holds no Node: the tools above that run on the machine are subcommands of the server's binary (`db-space`, `pieces-unpack`, `configs-unpack` and `backup-dump`, which `backup-to-mac.sh` runs). They read the database file beside the running server, as the scripts they replaced did (`apps/server/scripts/` and `deploy/fly/backup-dump.cjs` are gone), and `polypack-server` with no subcommand is the server. `Dockerfile.node` builds the Node server it replaced.
+The deployed server is `native/server`, written in Rust; its geometry checks run on every core. It replaced a server written in TypeScript (`apps/server`, retired in December 2026), with the same routes, answers, database and log lines: `native/PORTING.md` says what "the same" meant and lists the few differences that were meant. `Dockerfile` builds its image, which holds no Node: the operator's tools are subcommands of the server's binary (above).
 
-The TypeScript server stays the reference: CI runs both servers through the same requests and fails on any difference (`native/tools/serverdiff`, job `rust`), so a change to `apps/server` or to a validator in `packages/` needs the same change in `native/`. CI also builds the image and tries it before a deploy (`deploy/fly/image-smoke.sh`, job `image`).
-
-Both servers read and write the same database file, and either can take over from the other at any time: the schema, the row encodings and the migrations are the same (checked by handing one file back and forth between the two, `native/tools/store-diff.sh`). So going back to the Node server needs no conversion.
+CI holds the server to the answers the TypeScript server gave: `native/tools/serverdiff` replays its scenarios against the Rust server and fails on any difference from the recorded transcripts (job `rust`), and the TypeScript server's own tests run against it (`native/server/http-tests`). A change of behaviour that is meant is recorded anew (`native/tools/serverdiff/README.md`, "Golden files"). CI also builds the image and tries it before a deploy (`deploy/fly/image-smoke.sh`, job `image`).
 
 After a deployment, `fly logs` shows eight `[spaces]` lines (one per family's catalogue), then `PolyPack server on http://localhost:8080 (...)`, and `https://polypack.fly.dev/api/health` answers `{"ok":true}`.
 
-To go back to the Node server at once, from a checkout of the repository:
+To go back to an earlier release, `fly releases --image` lists the earlier images, and `fly deploy --image <one of them>` starts one without building. The next merge to `main` deploys `Dockerfile` again. A release from before 2026-12-02 cannot read packed configurations, and one from before 2026-11-14 cannot read packed pieces: unpack them first (above).
 
-```sh
-fly deploy --dockerfile Dockerfile.node
-```
-
-`fly releases --image` lists the earlier images, and `fly deploy --image <one of them>` starts one without building. The next merge to `main` deploys `Dockerfile` again, so to stay on the Node server swap the two files in a pull request (`git mv Dockerfile Dockerfile.rust`, `git mv Dockerfile.node Dockerfile`).
-
-What differs for the operator: the Rust server must start in `/app` (the image sets it); it uses one thread per core for the checks, so the minute's `[load]` line reports, in the words "event loop delay up to N ms", the longest wait of a submission for a free core; submissions are refused with 503 only when every core is busy, not when one thread runs late; and on a deploy it finishes the answers under way before it stops, for at most two seconds.
+For the operator: the server must start in `/app` (the image sets it); it uses one thread per core for the checks, so the minute's `[load]` line reports, in the words "event loop delay up to N ms", the longest wait of a submission for a free core; submissions are refused with 503 only when every core is busy; and on a deploy it finishes the answers under way before it stops, for at most two seconds.
 
 ## Your own domain
 

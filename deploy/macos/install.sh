@@ -1,6 +1,6 @@
 #!/bin/zsh
 # One-time setup on the Mac that hosts PolyPack: writes the settings file with a random admin token,
-# builds the site, and registers two launchd jobs (the server, restarted if it dies and started at
+# builds the site and the server, and registers two launchd jobs (the server, restarted if it dies and started at
 # boot; the nightly database backup). Safe to run again after `git pull`.
 set -eu
 REPO="${0:A:h:h:h}"
@@ -24,6 +24,9 @@ fi
 cd "$REPO"
 npm ci
 npm run build
+# the server (native/server); Homebrew's cargo, as launchd's PATH would not find it either
+export PATH="/usr/local/bin:/opt/homebrew/bin:$PATH"
+cargo build --release --manifest-path native/Cargo.toml -p polypack-server
 
 job() {
   local label="$1" body="$2" plist="/Library/LaunchDaemons/$1.plist"

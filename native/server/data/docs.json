@@ -1,5 +1,5 @@
 {
- "source": "apps/server/src/docs.ts",
+ "source": "the texts of the API page, which native/server/src/docs.rs renders; written from the TypeScript server's docs.ts until it was retired, edited here since",
  "templates": {
   "PYTHON": [
    {

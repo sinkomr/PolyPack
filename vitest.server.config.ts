@@ -1,12 +1,11 @@
 import { defineConfig } from "vitest/config";
+import { SERVER_TESTS } from "./test-support/groups.mjs";
 
-// The tests that need the built Rust server (native/target/release/polypack-server): the backup stream
-// of its `backup-dump` rebuilt by deploy/fly/backup-rebuild.mjs. Build it first:
-// `cargo build --release -p polypack-server` in native/. CI runs this in the `rust` job.
+// The tests that start the Rust server (test-support/rust-server.ts): build it first with
+// `cargo build --release -p polypack-server` in native/, then `npm run test:server`.
 export default defineConfig({
   test: {
-    include: ["scripts/test/backup-stream.test.ts"],
-    exclude: ["**/node_modules/**"],
+    include: SERVER_TESTS,
     testTimeout: 180000,
   },
 });

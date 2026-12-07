@@ -148,8 +148,8 @@ function storeMethod(kind: SearchKind, method: string): void {
 /** The first letter in upper case (a server's or a thread's reason starts a sentence here). */
 const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
-/** The longest method text the server takes (apps/server/src/spaces.ts SPACE_METHOD_LENGTH). */
-const METHOD_MAX = 80;
+/** The longest method text the server takes (native/server/src/spaces.rs SPACE_METHOD_LENGTH). */
+export const METHOD_MAX = 80;
 
 const count = (n: number, one: string, many: string) => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
 

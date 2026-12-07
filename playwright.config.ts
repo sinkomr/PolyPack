@@ -1,8 +1,24 @@
 import { defineConfig, devices } from "@playwright/test";
 const production = process.env.POLYPACK_E2E_PRODUCTION === "1";
-// POLYPACK_E2E_SERVER=rust runs the same tests against the Rust server (native/server), built
-// beforehand with `cargo build --release -p polypack-server` in native/. It reads the same settings.
-const rustServer = process.env.POLYPACK_E2E_SERVER === "rust";
+// The server is the Rust server (native/server), built beforehand with
+// `cargo build --release -p polypack-server` in native/.
+//
+// Tighter's tests (e2e/tighter*.spec.ts, test-support/groups.mjs) run with the others unless
+// POLYPACK_E2E_TIGHTER says otherwise: "skip" leaves them out, "only" runs them alone. CI runs them
+// only when a change touches Tighter's files (scripts/tighter-files.mjs).
+const tighterMode = process.env.POLYPACK_E2E_TIGHTER ?? "all";
+if (!["all", "skip", "only"].includes(tighterMode)) throw new Error(`POLYPACK_E2E_TIGHTER=${tighterMode}: use skip or only`);
+const TIGHTER = /[\\/]tighter[^\\/]*\.spec\.ts$/;
+const NOT_TIGHTER = /[\\/](?!tighter)[^\\/]*\.spec\.ts$/;
+const MOBILE = /mobile/;
+/** A project's tests: those its own pattern takes, narrowed by POLYPACK_E2E_TIGHTER. */
+const select = (own: { testMatch?: RegExp; testIgnore?: RegExp }) => ({
+  ...(own.testMatch ? { testMatch: own.testMatch } : tighterMode === "only" ? { testMatch: TIGHTER } : {}),
+  testIgnore: [
+    ...(own.testIgnore ? [own.testIgnore] : []),
+    ...(tighterMode === "skip" ? [TIGHTER] : tighterMode === "only" ? [NOT_TIGHTER] : []),
+  ],
+});
 
 // The end-to-end tests run against their own server (in-memory database) and web dev server,
 // on ports that do not clash with `npm run dev`.
@@ -14,12 +30,12 @@ export default defineConfig({
   reporter: [["list"]],
   use: { baseURL: "http://localhost:5174" },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"] }, testIgnore: /mobile/ },
-    { name: "phone", use: { ...devices["Pixel 7"] }, testMatch: /mobile/ },
+    { name: "desktop", use: { ...devices["Desktop Chrome"] }, ...select({ testIgnore: MOBILE }) },
+    { name: "phone", use: { ...devices["Pixel 7"] }, ...select({ testMatch: MOBILE }) },
   ],
   webServer: [
     {
-      command: rustServer ? "native/target/release/polypack-server" : "npx tsx apps/server/src/node.ts",
+      command: "native/target/release/polypack-server",
       env: {
         PORT: "8788",
         DATABASE_PATH: ":memory:",

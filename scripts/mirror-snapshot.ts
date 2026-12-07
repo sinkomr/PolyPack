@@ -1,6 +1,6 @@
 /**
  * Mirrors the site's records snapshot (GET /api/snapshot, a manifest the server builds every night; see
- * apps/server/src/snapshot.ts) into the GitHub release "records": one gzipped JSON file per piece
+ * native/server/src/snapshot.rs) into the GitHub release "records": one gzipped JSON file per piece
  * shape N ("n-{N}.json.gz", holding the site's file of every pair N-M as it is), one per space
  * ("space-{space}.json.gz": every kind of problem but flat polygons), and manifest.json listing them
  * with their SHA-256. Run every week by deploy/fly/mirror-from-backup.sh, after the Mac's backup, against

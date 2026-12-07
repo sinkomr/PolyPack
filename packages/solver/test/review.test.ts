@@ -10,8 +10,7 @@ import { resolve } from "node:path";
 import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { boundingRadius, evaluate, parseConfig, type PackingConfig } from "@polypack/geometry";
-import { createApp } from "../../../apps/server/src/app";
-import { SqliteStore } from "../../../apps/server/src/sqlite-store";
+import { SqliteStore, createApp } from "../../../test-support/rust-server";
 import { MethodRegistry, polish, registry, run, runPipeline, seededRandom, type MethodContext } from "../src";
 
 afterEach(() => {

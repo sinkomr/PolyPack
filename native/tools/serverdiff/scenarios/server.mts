@@ -1,6 +1,6 @@
 // Scenarios of the server around the entries: the live stream, the limits, the snapshot, the units
 // gate and old clients, static files, databases of older versions, and the entry point's settings.
-import { spaceAffected } from "../../../../apps/server/src/units-gate.ts";
+import { spaceAffected } from "./units.mts";
 import { AUTH, Pose, Scenario, disks, grid, row, squares } from "./dsl.mts";
 import { SPACE_NAMES, SiteEntry } from "./data.mts";
 import { NOLIMIT } from "./flat.mts";

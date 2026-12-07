@@ -3,7 +3,7 @@
 // records, and the site's leading entries of the nightly snapshot where it is at hand.
 import { getProblem, latticeStart } from "@polypack/polyhedra";
 import { acceptsSubmissions } from "@polypack/spaces";
-import { spaceAffected } from "../../../../apps/server/src/units-gate.ts";
+import { spaceAffected } from "./units.mts";
 import { AUTH, Scenario, rng } from "./dsl.mts";
 import { NOLIMIT } from "./flat.mts";
 import { Record_, recordById, SPACE_NAMES, SiteEntry, SpaceName, index, piecesKey, researchRecords, scaled, siteEntries } from "./data.mts";

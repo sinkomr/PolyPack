@@ -1,4 +1,7 @@
-//! The PolyPack server in Rust, ported from apps/server (TypeScript).
+//! The PolyPack server in Rust, ported from apps/server (TypeScript). That server was retired in
+//! December 2026 (`git log -- apps/server` finds its sources, which the comments here name); its
+//! recorded answers (native/tools/serverdiff/golden) and its tests (native/server/http-tests) hold
+//! this server to it.
 //!
 //! | source (apps/server/src)   | module                                              |
 //! |----------------------------|-----------------------------------------------------|

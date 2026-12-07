@@ -10,7 +10,7 @@ primary_region = 'sjc'
 [env]
   CLIENT_IP_HEADER = 'fly-client-ip'
   # the records snapshot's manifest, served at /api/snapshot; its files are generated on request
-  # (apps/server/src/snapshot.ts)
+  # (native/server/src/snapshot.rs)
   SNAPSHOT_DIR = '/data/snapshot'
 
 [[mounts]]
