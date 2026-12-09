@@ -362,6 +362,18 @@ impl Stmt<'_> {
         Ok(out)
     }
 
+    /// `statement.iterate(...params)`: each row in turn, none kept once `f` has returned, so that
+    /// a read of many rows holds one at a time.
+    pub fn each(&mut self, params: &[Param<'_>], mut f: impl FnMut(&Row) -> Result<()>) -> Result<()> {
+        self.bind(params)?;
+        let names = self.names();
+        let mut rows = self.st.raw_query();
+        while let Some(r) = rows.next()? {
+            f(&Self::row(&names, r)?)?;
+        }
+        Ok(())
+    }
+
     /// `statement.run(...params)`.
     pub fn run(&mut self, params: &[Param<'_>]) -> Result<RunResult> {
         self.bind(params)?;
