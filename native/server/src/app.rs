@@ -330,6 +330,11 @@ pub struct SpaceMove {
 
 /// Most changes the queue holds; beyond them the counts are made again from the start.
 pub const SPACE_MOVES_MAX: usize = 100_000;
+/// How often the server takes the queued changes of space entries without a request of
+/// /api/holders (App::take_space_turn). Space submissions alone fill the queue: at some thousands
+/// a minute it reaches SPACE_MOVES_MAX within the hour, and the next view would count every
+/// problem again, which takes many minutes on the live server.
+pub const SPACE_MOVES_TAKE_MS: u64 = 5_000;
 
 impl SpaceMoves {
     /// Whether a change must be queued (read its leaders before and after it). With the store's lock held.
@@ -1358,6 +1363,24 @@ impl App {
             }
         }
         Ok(())
+    }
+
+    /// Takes the changes of space entries queued since the last turn, in a turn of its own, so
+    /// that the queue does not wait for a request of /api/holders (SPACE_MOVES_TAKE_MS). Nothing
+    /// to take: no turn.
+    pub fn take_space_turn(&self) {
+        let waiting = !self.space_moves.queue.lock().unwrap_or_else(|e| e.into_inner()).is_empty();
+        if !waiting && !self.space_moves.lost.load(Ordering::SeqCst) {
+            return;
+        }
+        let mut state = self.state();
+        let state = &mut *state;
+        self.take_space_moves(state, &self.store());
+    }
+
+    /// The changes of space entries queued and not yet taken.
+    pub fn space_moves_queued(&self) -> usize {
+        self.space_moves.queue.lock().unwrap_or_else(|e| e.into_inner()).len()
     }
 
     /// app.ts: holdersAnswer.
