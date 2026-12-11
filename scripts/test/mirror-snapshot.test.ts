@@ -1,5 +1,7 @@
+import { createServer, type Server } from "node:http";
+import type { AddressInfo } from "node:net";
 import { gunzipSync, gzipSync } from "node:zlib";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import {
   type Asset,
   LAYOUT,
@@ -13,6 +15,7 @@ import {
   checkManifest,
   checkRelease,
   countRecords,
+  download,
   fetchFile,
   pieceFile,
   pieceFileBytes,
@@ -365,20 +368,25 @@ describe("mirroring the snapshot, one file per piece shape", () => {
 });
 
 describe("fetching a file from the site", () => {
-  afterEach(() => vi.unstubAllGlobals());
   const gz = gzipSync('{"format":3,"N":4,"M":4,"records":[\n{"P":2},\n{"P":3}\n]}\n');
   const ok = (fp = hash("a")) => new Response(gz, { status: 200, headers: { "x-snapshot-fingerprint": fp } });
-  const answers = (...rs: Response[]) => {
+  /** A stand-in for the site giving these answers in turn (an Error is a failed request), and the URLs asked. */
+  const answers = (...rs: (Response | Error)[]) => {
     const calls: string[] = [];
-    vi.stubGlobal("fetch", async (url: string) => (calls.push(url), rs.shift()!));
-    return calls;
+    const get = async (url: string) => {
+      calls.push(url);
+      const r = rs.shift()!;
+      if (r instanceof Error) throw r;
+      return r;
+    };
+    return { calls, get };
   };
   const waits: number[] = [];
   const wait = async (ms: number) => void waits.push(ms);
 
   it("takes the bytes the site returns and the fingerprint of the response, and counts them itself", async () => {
-    const calls = answers(ok(hash("b")));
-    const got = await fetchFile("4-4.json.gz", wait);
+    const { calls, get } = answers(ok(hash("b")));
+    const got = await fetchFile("4-4.json.gz", wait, get);
     expect(calls).toEqual(["https://polypack.fly.dev/api/snapshot/4-4.json.gz"]);
     expect(got).toMatchObject({ fingerprint: hash("b"), records: 2, pieces: 5 });
     expect(got!.bytes.equals(gz)).toBe(true);
@@ -387,24 +395,85 @@ describe("fetching a file from the site", () => {
   it("tries again after a refusal for the rate or a server error, and gives up after four tries", async () => {
     waits.length = 0;
     const limited = new Response("{}", { status: 429, headers: { "retry-after": "60" } });
-    const calls = answers(limited, new Response("{}", { status: 503 }), ok());
-    expect(await fetchFile("4-4.json.gz", wait)).not.toBeNull();
-    expect(calls).toHaveLength(3);
+    const site = answers(limited, new Response("{}", { status: 503 }), ok());
+    expect(await fetchFile("4-4.json.gz", wait, site.get)).not.toBeNull();
+    expect(site.calls).toHaveLength(3);
     expect(waits).toEqual([60_000, 10_000]);
     const always = answers(...Array.from({ length: 4 }, () => new Response("{}", { status: 500 })));
-    expect(await fetchFile("4-4.json.gz", wait)).toBeNull();
-    expect(always).toHaveLength(4);
+    expect(await fetchFile("4-4.json.gz", wait, always.get)).toBeNull();
+    expect(always.calls).toHaveLength(4);
+  });
+
+  it("leaves out a file larger than a release may hold, without reading it or trying again", async () => {
+    let cancelled = false;
+    const body = new ReadableStream({ cancel: () => void (cancelled = true) });
+    const huge = new Response(body, { status: 200, headers: { "content-length": String(12e9), "x-snapshot-fingerprint": hash("a") } });
+    const site = answers(huge, ok());
+    expect(await fetchFile("space-polyhedra.json.gz", wait, site.get)).toBeNull();
+    expect(site.calls).toHaveLength(1);
+    expect(cancelled).toBe(true);
+  });
+
+  it("tries again after a request that failed or got no answer", async () => {
+    const failed = new TypeError("fetch failed", { cause: { code: "UND_ERR_HEADERS_TIMEOUT" } });
+    const site = answers(failed, new Error("no answer for 3600 s"), ok());
+    expect(await fetchFile("4-4.json.gz", wait, site.get)).not.toBeNull();
+    expect(site.calls).toHaveLength(3);
   });
 
   it("does not try again when the file is gone or what comes is not a snapshot file", async () => {
     const gone = answers(new Response("{}", { status: 404 }), ok());
-    expect(await fetchFile("4-4.json.gz", wait)).toBeNull();
-    expect(gone).toHaveLength(1);
+    expect(await fetchFile("4-4.json.gz", wait, gone.get)).toBeNull();
+    expect(gone.calls).toHaveLength(1);
     const bare = answers(new Response(gz, { status: 200 }), ok());
-    expect(await fetchFile("4-4.json.gz", wait)).toBeNull();
-    expect(bare).toHaveLength(1);
+    expect(await fetchFile("4-4.json.gz", wait, bare.get)).toBeNull();
+    expect(bare.calls).toHaveLength(1);
     const junk = answers(new Response("junk", { status: 200, headers: { "x-snapshot-fingerprint": hash("a") } }), ok());
-    expect(await fetchFile("4-4.json.gz", wait)).toBeNull();
-    expect(junk).toHaveLength(1);
+    expect(await fetchFile("4-4.json.gz", wait, junk.get)).toBeNull();
+    expect(junk.calls).toHaveLength(1);
+  });
+});
+
+describe("reading a file over HTTP", () => {
+  let server: Server | undefined;
+  afterEach(() => new Promise<void>((done) => (server ? server.close(() => done()) : done())));
+  /** A server that answers every request after `delay` ms with `status`, these bytes and headers; its address. */
+  const serve = (delay: number, status: number, body: Buffer, headers: Record<string, string> = {}) =>
+    new Promise<string>((ready) => {
+      server = createServer((_req, res) => {
+        const t = setTimeout(() => res.writeHead(status, headers).end(body), delay);
+        res.on("close", () => clearTimeout(t));
+      }).listen(0, "127.0.0.1", () => ready(`http://127.0.0.1:${(server!.address() as AddressInfo).port}/f`));
+    });
+  const gz = gzipSync("{}");
+
+  it("gives the status, headers and bytes as sent, still gzipped, however long the server took within the limit", async () => {
+    const url = await serve(300, 200, gz, { "content-type": "application/gzip", "x-snapshot-fingerprint": hash("c") });
+    const r = await download(url, 2000);
+    expect(r.status).toBe(200);
+    expect(r.headers.get("x-snapshot-fingerprint")).toBe(hash("c"));
+    expect(Buffer.from(await r.arrayBuffer()).equals(gz)).toBe(true);
+  });
+
+  it("gives other statuses as they are, with or without a body", async () => {
+    const url = await serve(0, 429, Buffer.from("{}"), { "retry-after": "60" });
+    const r = await download(url, 2000);
+    expect([r.status, r.headers.get("retry-after"), await r.text()]).toEqual([429, "60", "{}"]);
+  });
+
+  it("gives up when no answer comes within the limit", async () => {
+    const url = await serve(5000, 200, gz);
+    await expect(download(url, 200)).rejects.toThrow(/no answer for 0.2 s/);
+  });
+
+  it("gives up when the body stops coming for longer than the limit", async () => {
+    const url = await new Promise<string>((ready) => {
+      server = createServer((_req, res) => {
+        res.writeHead(200, { "content-length": "10" }).write("12345");
+      }).listen(0, "127.0.0.1", () => ready(`http://127.0.0.1:${(server!.address() as AddressInfo).port}/f`));
+    });
+    const r = await download(url, 200);
+    expect(r.status).toBe(200);
+    await expect(r.arrayBuffer()).rejects.toThrow();
   });
 });
