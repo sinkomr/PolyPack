@@ -22,7 +22,8 @@
 // every stored packing gives the stored value. An entry with "supersedes" replaces a held value that
 // lies below the proven side (a withdrawn claim): it applies only while the held value is that one.
 // The file may also list "not_proven" problems, which stay best_known whatever a refreshed source
-// page says.
+// page says. An entry marked "new" (data/sources/polypack-proofs.json) is for a problem that no
+// other source gives a value for: it becomes that problem's record.
 //
 // data/sources/constructed.json is not a literature source: it holds coordinates that PolyPack's
 // solver constructed for records without any (scripts/construct-coordinates.ts). They are
@@ -49,6 +50,8 @@ const groups = new Map<string, LiteratureRecord[]>();
 const gaps = new Map<string, LiteratureRecord[]>();
 type Proof = LiteratureRecord & {
   supersedes?: { value: number; display: string; accessed: string; conversion_note: string };
+  /** A problem that no source gives a value for; the proof entry becomes its record. */
+  new?: boolean;
 };
 const proofs: { records: Proof[]; not_proven?: { N: number; M: number; P: number; why: string }[] }[] = [];
 for (const file of readdirSync("data/sources")
@@ -140,52 +143,6 @@ for (const [k, list] of groups) {
     }
   }
   merged.set(k, winner);
-}
-
-// ---------- statuses set by a proof source [CALC] ----------
-for (const { records: proved, not_proven } of proofs) {
-  for (const p of proved) {
-    const r = merged.get(key(p));
-    if (!r) throw new Error(`${key(p)}: proof source for a problem without a record`);
-    if (p.supersedes && r.value === p.supersedes.value && r.display === p.supersedes.display) {
-      // the held value is a withdrawn claim below the proven side: the proven value replaces it
-      if (p.value < r.value) throw new Error(`${key(p)}: proven value ${p.value} is below the held ${r.display}`);
-      r.value = p.value;
-      r.display = p.display;
-      r.display_precision = p.display_precision;
-      r.accessed = p.supersedes.accessed;
-      r.conversion_note = `${r.conversion_note} ${p.supersedes.conversion_note}`;
-      r.citation = p.citation;
-      r.note = p.note;
-    } else {
-      // the held value is printed truncated ("+"), so the proven value lies in [value, value + 10^-precision]
-      const gap = p.value - r.value;
-      if (gap < -1e-9 || gap > tolerance(r) + 1e-9) {
-        throw new Error(`${key(p)}: proven value ${p.value} does not match the held value ${r.display} (${r.value})`);
-      }
-      r.citation = [r.citation, p.citation].filter(Boolean).join(" ");
-      r.note = [r.note, p.note].filter(Boolean).join(" ");
-    }
-    r.status = p.status;
-    if (p.pieces && !r.pieces) {
-      // the packing must give the stored value, as the checks at the end require of every record
-      const e = evaluate({ N: p.N, M: p.M, P: p.P, pieces: p.pieces, container_phi: p.container_phi ?? 0 });
-      if (!e.valid || Math.abs(e.score! - r.value) > Math.max(1e-8, 2 * tolerance(r))) {
-        throw new Error(`${key(p)}: the proof source's packing gives ${e.valid ? e.score : e.reasons.join("; ")}, not ${r.display}`);
-      }
-      r.pieces = p.pieces;
-      r.container_phi = p.container_phi;
-      r.coordinates_note = p.coordinates_note;
-    }
-  }
-  for (const n of not_proven ?? []) {
-    const r = merged.get(key(n));
-    if (r && r.status !== "best_known") {
-      report.push(`${key(n)}: ${n.why} Status ${r.status} set back to best_known`);
-      r.status = "best_known";
-      r.note = n.why;
-    }
-  }
 }
 
 // ---------- entries derived here [CALC] ----------
@@ -322,6 +279,63 @@ for (let k = 1; k * k <= 500; k++) {
   derive(5, 6, 2, r + R, "best_known", why("a hexagon", "1.53879+", r + R), pair);
   const octagon = 2 * Math.sin(Math.PI / 8) * (r + R);
   derive(5, 8, 2, octagon, "best_known", why("an octagon", "1.17774+", octagon), pair, Math.PI / 8);
+}
+
+// ---------- statuses set by a proof source [CALC] ----------
+// After the derived entries, so that a proof may set the status of an entry derived here (5/6/2).
+for (const { records: proved, not_proven } of proofs) {
+  for (const p of proved) {
+    const r = merged.get(key(p));
+    if (!r) {
+      // a problem no source gives a value for: an entry marked "new" becomes its record, with the
+      // proven value (its own packing, if any, is checked with every record at the end)
+      if (!p.new) throw new Error(`${key(p)}: proof source for a problem without a record`);
+      const { new: _, supersedes: __, ...record } = p;
+      merged.set(key(p), record);
+      continue;
+    }
+    if (p.new) throw new Error(`${key(p)}: proof entry marked "new" for a problem that has a record`);
+    if (p.supersedes && r.value === p.supersedes.value && r.display === p.supersedes.display) {
+      // the held value is a withdrawn claim below the proven side: the proven value replaces it
+      if (p.value < r.value) throw new Error(`${key(p)}: proven value ${p.value} is below the held ${r.display}`);
+      r.value = p.value;
+      r.display = p.display;
+      r.display_precision = p.display_precision;
+      r.accessed = p.supersedes.accessed;
+      r.conversion_note = `${r.conversion_note} ${p.supersedes.conversion_note}`;
+      r.citation = p.citation;
+      r.note = p.note;
+    } else {
+      // the held value is printed truncated ("+"), so the proven value lies in [value, value + 10^-precision];
+      // a held value from a packing may also lie a little above the proven one (a packing that is
+      // optimal only to its printed digits), which is allowed to the same precision
+      const gap = p.value - r.value;
+      if (gap < -tolerance(r) - 1e-9 || gap > tolerance(r) + 1e-9) {
+        throw new Error(`${key(p)}: proven value ${p.value} does not match the held value ${r.display} (${r.value})`);
+      }
+      r.citation = [r.citation, p.citation].filter(Boolean).join(" ");
+      r.note = [r.note, p.note].filter(Boolean).join(" ");
+    }
+    r.status = p.status;
+    if (p.pieces && !r.pieces) {
+      // the packing must give the stored value, as the checks at the end require of every record
+      const e = evaluate({ N: p.N, M: p.M, P: p.P, pieces: p.pieces, container_phi: p.container_phi ?? 0 });
+      if (!e.valid || Math.abs(e.score! - r.value) > Math.max(1e-8, 2 * tolerance(r))) {
+        throw new Error(`${key(p)}: the proof source's packing gives ${e.valid ? e.score : e.reasons.join("; ")}, not ${r.display}`);
+      }
+      r.pieces = p.pieces;
+      r.container_phi = p.container_phi;
+      r.coordinates_note = p.coordinates_note;
+    }
+  }
+  for (const n of not_proven ?? []) {
+    const r = merged.get(key(n));
+    if (r && r.status !== "best_known") {
+      report.push(`${key(n)}: ${n.why} Status ${r.status} set back to best_known`);
+      r.status = "best_known";
+      r.note = n.why;
+    }
+  }
 }
 
 // ---------- coordinates constructed here [CALC] ----------

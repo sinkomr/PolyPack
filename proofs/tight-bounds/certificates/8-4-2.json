@@ -1,0 +1,12 @@
+{
+  "claim": "Two regular octagons of side 1 pack in a square of side 2 + 3*sqrt(2)/2, the smallest possible.",
+  "problem": { "N": 8, "M": 4, "P": 2 },
+  "field": { "sqrt": 2 },
+  "size": ["2", "3/2"],
+  "container": { "cx": ["0", "0"], "cy": ["0", "0"], "phi_over_pi": "0" },
+  "pieces": [
+    { "x": ["-1/2", "-1/4"], "y": ["-1/2", "-1/4"], "theta_over_pi": "1/8" },
+    { "x": ["1/2", "1/4"], "y": ["1/2", "1/4"], "theta_over_pi": "1/8" }
+  ],
+  "bound": { "cot_n": 8, "disk": ["1", "1/2"] }
+}

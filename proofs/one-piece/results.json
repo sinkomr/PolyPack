@@ -1,0 +1,5702 @@
+{
+ "checker": "check_one_piece.py",
+ "results": [
+  {
+   "N": 3,
+   "M": 7,
+   "P": 1,
+   "role": "listed",
+   "page_closed_forms_checked": true,
+   "certificate_formula_rho": "(sin(4pi/7) cos(pi/21) + sin(4pi/7) cos(pi/7) + sin(6pi/7) cos(pi/21)) / (sin(4pi/7) + sin(4pi/7) + sin(6pi/7))",
+   "endpoint_margin_score_units": 0.005985184594784704,
+   "score_lower_30": "0.529881184343824353025045722045",
+   "score_upper_30": "0.529881184343824353025045722046",
+   "score_float": 0.5298811843438244,
+   "rho_star_30": "0.952896080290606543502367831283",
+   "rho_star_upper_30": "0.952896080290606543502367831284",
+   "weights_float": [
+    0.9749279121818236,
+    0.9749279121818236,
+    0.4338837391175581
+   ],
+   "a_float": [
+    0.9888308262251285,
+    0.9009688679024191,
+    0.9888308262251285
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.033275500540196165,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.20701924612299294,
+   "min_other_slack_floor4": "0.2070",
+   "center_x_exactly_zero": true,
+   "published_case": "inner triangle (Dilworth-Mane Eq. (5.1))",
+   "published_formula": "cos(pi/7) (cos(pi/21) + cos(pi/21-pi/3)) / (cos(pi/7) + cos(pi/21-pi/3))",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_84), degree 24",
+   "site_snapshot_minus_optimum": -5.3025045722045e-17
+  },
+  {
+   "N": 4,
+   "M": 7,
+   "P": 1,
+   "role": "listed",
+   "page_closed_forms_checked": true,
+   "certificate_formula_rho": "(sin(6pi/7) cos(pi/28) + sin(4pi/7) cos(pi/28) + sin(4pi/7) cos(3pi/28)) / (sin(6pi/7) + sin(4pi/7) + sin(4pi/7))",
+   "endpoint_margin_score_units": 0.004194471894663216,
+   "score_lower_30": "0.662887574968743421577071960556",
+   "score_upper_30": "0.662887574968743421577071960557",
+   "score_float": 0.6628875749687434,
+   "rho_star_30": "0.973332649019949755668964864563",
+   "rho_star_upper_30": "0.973332649019949755668964864564",
+   "weights_float": [
+    0.4338837391175581,
+    0.9749279121818236,
+    0.9749279121818236
+   ],
+   "a_float": [
+    0.9937122098932426,
+    0.9937122098932426,
+    0.9438833303083676
+   ],
+   "theta_star": "pi/28",
+   "site_pose": {
+    "x": -0.01807022766152061,
+    "y": 0.014410525691109398,
+    "theta": 0.1121997376282069,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.11933506872652963,
+   "min_other_slack_floor4": "0.1193",
+   "center_x_exactly_zero": false,
+   "published_case": "inner square (Dilworth-Mane Eqs. (7.2)-(7.4), Prop. 7.3)",
+   "published_formula": "cos(pi/m)/rho_aa",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_112), degree 48",
+   "site_snapshot_minus_optimum": -2.1577071960556e-17
+  },
+  {
+   "N": 5,
+   "M": 7,
+   "P": 1,
+   "role": "listed",
+   "page_closed_forms_checked": true,
+   "certificate_formula_rho": "(sin(6pi/7) cos(3pi/35) + sin(6pi/7) cos(pi/35) + sin(2pi/7) cos(pi/35)) / (sin(6pi/7) + sin(6pi/7) + sin(2pi/7))",
+   "endpoint_margin_score_units": 0.0032703927696321107,
+   "score_lower_30": "0.809107055003356296660512467563",
+   "score_upper_30": "0.809107055003356296660512467564",
+   "score_float": 0.8091070550033563,
+   "rho_star_30": "0.987554526096907263132724758657",
+   "rho_star_upper_30": "0.987554526096907263132724758658",
+   "weights_float": [
+    0.4338837391175581,
+    0.4338837391175581,
+    0.7818314824680298
+   ],
+   "a_float": [
+    0.9639628606958532,
+    0.9959742939952391,
+    0.9959742939952391
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": -0.032187004797753466,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.1206766024327969,
+   "min_other_slack_floor4": "0.1206",
+   "center_x_exactly_zero": true,
+   "published_case": "coprime m,n>=5, mu=0 (a=3, u=2)",
+   "published_formula": "B_{1,3}",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_140), degree 48",
+   "site_snapshot_minus_optimum": -9.6660512467563e-17
+  },
+  {
+   "N": 6,
+   "M": 7,
+   "P": 1,
+   "role": "listed",
+   "page_closed_forms_checked": true,
+   "certificate_formula_rho": "(sin(6pi/7) cos(pi/14) + sin(6pi/7) cos(5pi/42) + sin(2pi/7) cos(pi/14)) / (sin(6pi/7) + sin(6pi/7) + sin(2pi/7))",
+   "endpoint_margin_score_units": 0.0009437280752405417,
+   "score_lower_30": "0.927840783682227463573649090435",
+   "score_upper_30": "0.927840783682227463573649090436",
+   "score_float": 0.9278407836822274,
+   "rho_star_30": "0.963340619964295101028253334451",
+   "rho_star_upper_30": "0.963340619964295101028253334452",
+   "weights_float": [
+    0.4338837391175581,
+    0.4338837391175581,
+    0.7818314824680298
+   ],
+   "a_float": [
+    0.9749279121818236,
+    0.9308737486442042,
+    0.9749279121818236
+   ],
+   "theta_star": "pi/42",
+   "site_pose": {
+    "x": 0.02259354921895152,
+    "y": 0.04691598837766305,
+    "theta": 0.07479982508547127,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.013052811160777984,
+   "min_other_slack_floor4": "0.0130",
+   "center_x_exactly_zero": false,
+   "published_case": "coprime m,n>=5 (a=1, u=1, mu=1, nu=2)",
+   "published_formula": "min(B_(2, 4), B_(3, 5))",
+   "published_candidate_matched": 1,
+   "field": "Q(zeta_168), degree 48",
+   "site_snapshot_minus_optimum": 1.36426350909565e-16
+  },
+  {
+   "N": 7,
+   "M": 3,
+   "P": 1,
+   "role": "listed",
+   "page_closed_forms_checked": true,
+   "certificate_formula_rho": "(sin(2pi/3) cos(pi/7) + sin(2pi/3) cos(pi/21) + sin(2pi/3) cos(pi/21)) / (sin(2pi/3) + sin(2pi/3) + sin(2pi/3))",
+   "endpoint_margin_score_units": 0.043266421337993494,
+   "score_lower_30": "3.830468754609831999771035588949",
+   "score_upper_30": "3.830468754609831999771035588950",
+   "score_float": 3.830468754609832,
+   "rho_star_30": "0.959543506784225405458529361791",
+   "rho_star_upper_30": "0.959543506784225405458529361792",
+   "weights_float": [
+    0.8660254037844386,
+    0.8660254037844386,
+    0.8660254037844386
+   ],
+   "a_float": [
+    0.9009688679024191,
+    0.9888308262251285,
+    0.9888308262251285
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": -0.06750038501205025,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.25577895439530224,
+   "min_other_slack_floor4": "0.2557",
+   "center_x_exactly_zero": true,
+   "published_case": "outer triangle (Dilworth-Mane Eq. (6.1))",
+   "published_formula": "(cos(pi/7) + 2 cos(pi/21))/3",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_84), degree 24",
+   "site_snapshot_minus_optimum": -9.99771035588949e-16
+  },
+  {
+   "N": 7,
+   "M": 4,
+   "P": 1,
+   "role": "listed",
+   "page_closed_forms_checked": true,
+   "certificate_formula_rho": "(cos(pi/28) + cos(3pi/28)) / 2",
+   "endpoint_margin_score_units": 0.014128536122340387,
+   "score_lower_30": "2.232851067595126671491622971282",
+   "score_upper_30": "2.232851067595126671491622971283",
+   "score_float": 2.2328510675951265,
+   "rho_star_30": "0.968797770100805073214205924549",
+   "rho_star_upper_30": "0.968797770100805073214205924550",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9937122098932426,
+    0.9438833303083676
+   ],
+   "theta_star": "pi/28",
+   "site_pose": {
+    "x": -0.02871096280665994,
+    "y": -0.02871096280665994,
+    "theta": 0.1121997376282069,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.0971591310800834,
+   "min_other_slack_floor4": "0.0971",
+   "center_x_exactly_zero": false,
+   "published_case": "outer square (Dilworth-Mane Eq. (8.1), after Dureisseix)",
+   "published_formula": "cos(pi/14) cos(pi/28)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_112), degree 48",
+   "site_snapshot_minus_optimum": -1.71491622971282e-16
+  },
+  {
+   "N": 7,
+   "M": 5,
+   "P": 1,
+   "role": "listed",
+   "page_closed_forms_checked": true,
+   "certificate_formula_rho": "(sin(4pi/5) cos(pi/35) + sin(4pi/5) cos(3pi/35) + sin(2pi/5) cos(pi/35)) / (sin(4pi/5) + sin(4pi/5) + sin(2pi/5))",
+   "endpoint_margin_score_units": 0.006681199286775861,
+   "score_lower_30": "1.652952981369832505435773516490",
+   "score_upper_30": "1.652952981369832505435773516491",
+   "score_float": 1.6529529813698325,
+   "rho_star_30": "0.987126551437008849370792860931",
+   "rho_star_upper_30": "0.987126551437008849370792860932",
+   "weights_float": [
+    0.5877852522924731,
+    0.5877852522924731,
+    0.9510565162951535
+   ],
+   "a_float": [
+    0.9959742939952391,
+    0.9639628606958532,
+    0.9959742939952391
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.03299489446652565,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.11478957990044047,
+   "min_other_slack_floor4": "0.1147",
+   "center_x_exactly_zero": true,
+   "published_case": "coprime m,n>=5, mu=0 (a=2, u=3)",
+   "published_formula": "B_{1,3}",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_140), degree 48",
+   "site_snapshot_minus_optimum": -5.0543577351649e-16
+  },
+  {
+   "N": 7,
+   "M": 6,
+   "P": 1,
+   "role": "listed",
+   "page_closed_forms_checked": true,
+   "certificate_formula_rho": "(cos(pi/21) + cos(2pi/21)) / 2",
+   "endpoint_margin_score_units": 0.0036274979199740595,
+   "score_lower_30": "1.293666781149904171936181192262",
+   "score_upper_30": "1.293666781149904171936181192263",
+   "score_float": 1.293666781149904,
+   "rho_star_30": "0.972201816005634638940538468350",
+   "rho_star_upper_30": "0.972201816005634638940538468351",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9888308262251285,
+    0.9555728057861407
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": -0.0,
+    "y": -0.038325958592765746,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.005459836444622451,
+   "min_other_slack_floor4": "0.0054",
+   "center_x_exactly_zero": true,
+   "published_case": "coprime m,n>=5 (a=1, u=1, mu=1, nu=2)",
+   "published_formula": "min(B_(2, 4), B_(3, 5))",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_168), degree 48",
+   "site_snapshot_minus_optimum": -1.71936181192262e-16
+  },
+  {
+   "N": 8,
+   "M": 3,
+   "P": 1,
+   "role": "listed",
+   "page_closed_forms_checked": true,
+   "certificate_formula_rho": "(sin(2pi/3) cos(pi/24) + sin(2pi/3) cos(pi/8) + sin(2pi/3) cos(pi/24)) / (sin(2pi/3) + sin(2pi/3) + sin(2pi/3))",
+   "endpoint_margin_score_units": 0.037841535899998,
+   "score_lower_30": "4.385410681680072610552414310115",
+   "score_upper_30": "4.385410681680072610552414310116",
+   "score_float": 4.385410681680073,
+   "rho_star_30": "0.968923085086302526139099414417",
+   "rho_star_upper_30": "0.968923085086302526139099414418",
+   "weights_float": [
+    0.8660254037844386,
+    0.8660254037844386,
+    0.8660254037844386
+   ],
+   "a_float": [
+    0.9914448613738104,
+    0.9238795325112867,
+    0.9914448613738104
+   ],
+   "theta_star": "pi/24",
+   "site_pose": {
+    "x": 0.05096753283200431,
+    "y": 0.029426118800488777,
+    "theta": 0.1308996938995747,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.19809152108257524,
+   "min_other_slack_floor4": "0.1980",
+   "center_x_exactly_zero": false,
+   "published_case": "outer triangle (Dilworth-Mane Eq. (6.1))",
+   "published_formula": "(cos(pi/8) + 2 cos(pi/24))/3",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_96), degree 32",
+   "site_snapshot_minus_optimum": -1.610552414310115e-15
+  },
+  {
+   "N": 7,
+   "M": 8,
+   "P": 1,
+   "role": "listed",
+   "page_closed_forms_checked": true,
+   "certificate_formula_rho": "(cos(3pi/56) + cos(5pi/56)) / 2",
+   "endpoint_margin_score_units": 0.0014642095558298925,
+   "score_lower_30": "0.929265216679667545493821783240",
+   "score_upper_30": "0.929265216679667545493821783241",
+   "score_float": 0.9292652166796675,
+   "rho_star_30": "0.973394170231667708567972849630",
+   "rho_star_upper_30": "0.973394170231667708567972849631",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9858710185182359,
+    0.9609173219450995
+   ],
+   "theta_star": "pi/56",
+   "site_pose": {
+    "x": -0.0143781008156054,
+    "y": -0.03471180599020222,
+    "theta": 0.05609986881410345,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.0050891315629555236,
+   "min_other_slack_floor4": "0.0050",
+   "center_x_exactly_zero": false,
+   "published_case": "coprime m,n>=5 (a=1, u=1, mu=1, nu=2)",
+   "published_formula": "min(B_(2, 4), B_(3, 5))",
+   "published_candidate_matched": 1,
+   "field": "Q(zeta_224), degree 96",
+   "site_snapshot_minus_optimum": -4.549382178324e-17
+  },
+  {
+   "N": 8,
+   "M": 7,
+   "P": 1,
+   "role": "listed",
+   "page_closed_forms_checked": true,
+   "certificate_formula_rho": "(sin(2pi/7) cos(3pi/56) + sin(6pi/7) cos(5pi/56) + sin(6pi/7) cos(3pi/56)) / (sin(2pi/7) + sin(6pi/7) + sin(6pi/7))",
+   "endpoint_margin_score_units": 0.0007060034167558084,
+   "score_lower_30": "1.232375498375961676709858977637",
+   "score_upper_30": "1.232375498375961676709858977638",
+   "score_float": 1.2323754983759616,
+   "rho_star_30": "0.979307603147664624167583090042",
+   "rho_star_upper_30": "0.979307603147664624167583090043",
+   "weights_float": [
+    0.7818314824680298,
+    0.4338837391175581,
+    0.4338837391175581
+   ],
+   "a_float": [
+    0.9858710185182359,
+    0.9609173219450995,
+    0.9858710185182359
+   ],
+   "theta_star": "pi/56",
+   "site_pose": {
+    "x": -0.016721018739866547,
+    "y": 0.034721553185819896,
+    "theta": 0.05609986881410345,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     3
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.007455514430241212,
+   "min_other_slack_floor4": "0.0074",
+   "center_x_exactly_zero": false,
+   "published_case": "coprime m,n>=5 (a=1, u=1, mu=1, nu=2)",
+   "published_formula": "min(B_(2, 4), B_(3, 5))",
+   "published_candidate_matched": 1,
+   "field": "Q(zeta_224), degree 96",
+   "site_snapshot_minus_optimum": -2.76709858977637e-16
+  },
+  {
+   "N": 3,
+   "M": 4,
+   "P": 1,
+   "role": "validation",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(pi/12) + cos(pi/4)) / 2",
+   "endpoint_margin_score_units": 0.03407417371093171,
+   "score_lower_30": "0.965925826289068286749743199728",
+   "score_upper_30": "0.965925826289068286749743199729",
+   "score_float": 0.9659258262890683,
+   "rho_star_30": "0.836516303737807905575293780916",
+   "rho_star_upper_30": "0.836516303737807905575293780917",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9659258262890683,
+    0.7071067811865476
+   ],
+   "theta_star": "pi/12",
+   "site_pose": {
+    "x": -0.07471462268067112,
+    "y": -0.07471462268067112,
+    "theta": 0.2617993877991494,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.4482877360840268,
+   "min_other_slack_floor4": "0.4482",
+   "center_x_exactly_zero": false,
+   "published_case": "outer square (Dilworth-Mane Eq. (8.1), after Dureisseix)",
+   "published_formula": "cos(pi/6) cos(pi/12)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_48), degree 16"
+  },
+  {
+   "N": 3,
+   "M": 5,
+   "P": 1,
+   "role": "validation",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/5) cos(pi/15) + sin(4pi/5) cos(pi/5) + sin(4pi/5) cos(pi/15)) / (sin(2pi/5) + sin(4pi/5) + sin(4pi/5))",
+   "endpoint_margin_score_units": 0.017456688627409546,
+   "score_lower_30": "0.781388711127619849790209020361",
+   "score_upper_30": "0.781388711127619849790209020362",
+   "score_float": 0.7813887111276199,
+   "rho_star_30": "0.931401050843793046678024246555",
+   "rho_star_upper_30": "0.931401050843793046678024246556",
+   "weights_float": [
+    0.9510565162951535,
+    0.5877852522924731,
+    0.5877852522924731
+   ],
+   "a_float": [
+    0.9781476007338057,
+    0.8090169943749475,
+    0.9781476007338057
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0873386695682427,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.5826760640014591,
+   "min_other_slack_floor4": "0.5826",
+   "center_x_exactly_zero": true,
+   "published_case": "inner triangle (Dilworth-Mane Eq. (5.1))",
+   "published_formula": "cos(pi/5) (cos(pi/15) + cos(pi/15+pi/3)) / (cos(pi/5) + cos(pi/15+pi/3))",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_60), degree 16"
+  },
+  {
+   "N": 3,
+   "M": 6,
+   "P": 1,
+   "role": "validation",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/3) cos(pi/6) + sin(2pi/3) cos(pi/6) + sin(2pi/3) cos(pi/6)) / (sin(2pi/3) + sin(2pi/3) + sin(2pi/3))",
+   "endpoint_margin_score_units": 0.08931639747704088,
+   "score_lower_30": "0.577350269189625764509148780501",
+   "score_upper_30": "0.577350269189625764509148780502",
+   "score_float": 0.5773502691896257,
+   "rho_star_30": "0.866025403784438646763723170752",
+   "rho_star_upper_30": "0.866025403784438646763723170753",
+   "weights_float": [
+    0.8660254037844386,
+    0.8660254037844386,
+    0.8660254037844386
+   ],
+   "a_float": [
+    0.8660254037844386,
+    0.8660254037844386,
+    0.8660254037844386
+   ],
+   "theta_star": "pi/6",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.5235987755982988,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.8660254037844386,
+   "min_other_slack_floor4": "0.8660",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/6)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_24), degree 8"
+  },
+  {
+   "N": 3,
+   "M": 8,
+   "P": 1,
+   "role": "validation",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(3pi/4) cos(pi/8) + sin(pi/2) cos(pi/24) + sin(3pi/4) cos(pi/24)) / (sin(3pi/4) + sin(pi/2) + sin(3pi/4))",
+   "endpoint_margin_score_units": 0.004010185405477261,
+   "score_lower_30": "0.464735626988608326466590168178",
+   "score_upper_30": "0.464735626988608326466590168179",
+   "score_float": 0.4647356269886083,
+   "rho_star_30": "0.971655434723076394197798854882",
+   "rho_star_upper_30": "0.971655434723076394197798854883",
+   "weights_float": [
+    0.7071067811865476,
+    1.0,
+    0.7071067811865476
+   ],
+   "a_float": [
+    0.9238795325112867,
+    0.9914448613738104,
+    0.9914448613738104
+   ],
+   "theta_star": "pi/24",
+   "site_pose": {
+    "x": 0.02758343000275399,
+    "y": -0.01142543080390964,
+    "theta": 0.1308996938995747,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.22607799664363087,
+   "min_other_slack_floor4": "0.2260",
+   "center_x_exactly_zero": false,
+   "published_case": "inner triangle (Dilworth-Mane Eq. (5.1))",
+   "published_formula": "cos(pi/8) (cos(pi/24) + cos(pi/24+pi/3)) / (cos(pi/8) + cos(pi/24+pi/3))",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_96), degree 32"
+  },
+  {
+   "N": 4,
+   "M": 3,
+   "P": 1,
+   "role": "validation",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/3) cos(pi/12) + sin(2pi/3) cos(pi/12) + sin(2pi/3) cos(pi/4)) / (sin(2pi/3) + sin(2pi/3) + sin(2pi/3))",
+   "endpoint_margin_score_units": 0.07600960492156954,
+   "score_lower_30": "2.154700538379251529018297561003",
+   "score_upper_30": "2.154700538379251529018297561004",
+   "score_float": 2.1547005383792515,
+   "rho_star_30": "0.879652811254894699300110253854",
+   "rho_star_upper_30": "0.879652811254894699300110253855",
+   "weights_float": [
+    0.8660254037844386,
+    0.8660254037844386,
+    0.8660254037844386
+   ],
+   "a_float": [
+    0.9659258262890683,
+    0.9659258262890683,
+    0.7071067811865476
+   ],
+   "theta_star": "pi/12",
+   "site_pose": {
+    "x": -0.10566243270259358,
+    "y": 0.06100423396407311,
+    "theta": 0.2617993877991494,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.7071067811865476,
+   "min_other_slack_floor4": "0.7071",
+   "center_x_exactly_zero": false,
+   "published_case": "outer triangle (Dilworth-Mane Eq. (6.1))",
+   "published_formula": "(cos(pi/4) + 2 cos(pi/12))/3",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_48), degree 16"
+  },
+  {
+   "N": 4,
+   "M": 5,
+   "P": 1,
+   "role": "validation",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/5) cos(pi/10) + sin(4pi/5) cos(pi/5) + sin(4pi/5) cos(pi/10)) / (sin(2pi/5) + sin(4pi/5) + sin(4pi/5))",
+   "endpoint_margin_score_units": 0.006093983248892468,
+   "score_lower_30": "0.936859701733908707924781731486",
+   "score_upper_30": "0.936859701733908707924781731487",
+   "score_float": 0.9368597017339088,
+   "rho_star_30": "0.911797757985565738744522157828",
+   "rho_star_upper_30": "0.911797757985565738744522157829",
+   "weights_float": [
+    0.9510565162951535,
+    0.5877852522924731,
+    0.5877852522924731
+   ],
+   "a_float": [
+    0.9510565162951535,
+    0.8090169943749475,
+    0.9510565162951535
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.08983368140585296,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.0388417685876267,
+   "min_other_slack_floor4": "0.0388",
+   "center_x_exactly_zero": true,
+   "published_case": "inner square (Dilworth-Mane Eqs. (7.2)-(7.4), Prop. 7.3)",
+   "published_formula": "cos(pi/m)/rho_sv",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_80), degree 32"
+  },
+  {
+   "N": 4,
+   "M": 6,
+   "P": 1,
+   "role": "validation",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(pi/12) + cos(pi/12)) / 2",
+   "endpoint_margin_score_units": 0.027821446332913148,
+   "score_lower_30": "0.788675134594812882254574390250",
+   "score_upper_30": "0.788675134594812882254574390251",
+   "score_float": 0.7886751345948129,
+   "rho_star_30": "0.965925826289068286749743199728",
+   "rho_star_upper_30": "0.965925826289068286749743199729",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9659258262890683,
+    0.9659258262890683
+   ],
+   "theta_star": "pi/12",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.2617993877991494,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.25881904510252074,
+   "min_other_slack_floor4": "0.2588",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/12)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_48), degree 16"
+  },
+  {
+   "N": 4,
+   "M": 8,
+   "P": 1,
+   "role": "validation",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(pi/8) + cos(pi/8)) / 2",
+   "endpoint_margin_score_units": 0.044590337480707974,
+   "score_lower_30": "0.541196100146196984399723205366",
+   "score_upper_30": "0.541196100146196984399723205367",
+   "score_float": 0.541196100146197,
+   "rho_star_30": "0.923879532511286756128183189396",
+   "rho_star_upper_30": "0.923879532511286756128183189397",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9238795325112867,
+    0.9238795325112867
+   ],
+   "theta_star": "pi/8",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.39269908169872414,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.541196100146197,
+   "min_other_slack_floor4": "0.5411",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/8)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_32), degree 16"
+  },
+  {
+   "N": 5,
+   "M": 3,
+   "P": 1,
+   "role": "validation",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/3) cos(pi/5) + sin(2pi/3) cos(pi/15) + sin(2pi/3) cos(pi/15)) / (sin(2pi/3) + sin(2pi/3) + sin(2pi/3))",
+   "endpoint_margin_score_units": 0.06068195852360804,
+   "score_lower_30": "2.716219460145004082707813553403",
+   "score_upper_30": "2.716219460145004082707813553404",
+   "score_float": 2.716219460145004,
+   "rho_star_30": "0.921770731947519566653142304307",
+   "rho_star_upper_30": "0.921770731947519566653142304308",
+   "weights_float": [
+    0.8660254037844386,
+    0.8660254037844386,
+    0.8660254037844386
+   ],
+   "a_float": [
+    0.8090169943749475,
+    0.9781476007338057,
+    0.9781476007338057
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": -0.09591405801082226,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.47814760073380563,
+   "min_other_slack_floor4": "0.4781",
+   "center_x_exactly_zero": true,
+   "published_case": "outer triangle (Dilworth-Mane Eq. (6.1))",
+   "published_formula": "(cos(pi/5) + 2 cos(pi/15))/3",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_60), degree 16"
+  },
+  {
+   "N": 5,
+   "M": 4,
+   "P": 1,
+   "role": "validation",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(3pi/20) + cos(pi/20)) / 2",
+   "endpoint_margin_score_units": 0.01992068337497946,
+   "score_lower_30": "1.598113305374915386760553933518",
+   "score_upper_30": "1.598113305374915386760553933519",
+   "score_float": 1.5981133053749155,
+   "rho_star_30": "0.939347432391752794274874909553",
+   "rho_star_upper_30": "0.939347432391752794274874909554",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.8910065241883679,
+    0.9876883405951378
+   ],
+   "theta_star": "pi/20",
+   "site_pose": {
+    "x": 0.04112123263968114,
+    "y": -0.04112123263968114,
+    "theta": 0.15707963267948966,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.18389974300182033,
+   "min_other_slack_floor4": "0.1838",
+   "center_x_exactly_zero": false,
+   "published_case": "outer square (Dilworth-Mane Eq. (8.1), after Dureisseix)",
+   "published_formula": "cos(pi/10) cos(pi/20)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_80), degree 32"
+  },
+  {
+   "N": 5,
+   "M": 6,
+   "P": 1,
+   "role": "validation",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(2pi/15) + cos(pi/15)) / 2",
+   "endpoint_margin_score_units": 0.005117493926464674,
+   "score_lower_30": "0.929054865036251020676953388350",
+   "score_upper_30": "0.929054865036251020676953388351",
+   "score_float": 0.929054865036251,
+   "rho_star_30": "0.945846529188203266715347159927",
+   "rho_star_upper_30": "0.945846529188203266715347159928",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9135454576426009,
+    0.9781476007338057
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": -0.05495386524180746,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.01044867227940801,
+   "min_other_slack_floor4": "0.0104",
+   "center_x_exactly_zero": true,
+   "published_case": "coprime m,n>=5 (a=1, u=1, mu=1, nu=1)",
+   "published_formula": "min(B_(2, 4), B_(1, 3))",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_120), degree 32"
+  },
+  {
+   "N": 5,
+   "M": 8,
+   "P": 1,
+   "role": "validation",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(3pi/4) cos(pi/40) + sin(pi/2) cos(pi/40) + sin(3pi/4) cos(3pi/40)) / (sin(3pi/4) + sin(pi/2) + sin(3pi/4))",
+   "endpoint_margin_score_units": 0.00215669463098536,
+   "score_lower_30": "0.697463194217298705630354821710",
+   "score_upper_30": "0.697463194217298705630354821711",
+   "score_float": 0.6974631942172987,
+   "rho_star_30": "0.989727562827763355530462732833",
+   "rho_star_upper_30": "0.989727562827763355530462732834",
+   "weights_float": [
+    0.7071067811865476,
+    1.0,
+    0.7071067811865476
+   ],
+   "a_float": [
+    0.996917333733128,
+    0.996917333733128,
+    0.9723699203976766
+   ],
+   "theta_star": "pi/40",
+   "site_pose": {
+    "x": -0.014765292564238964,
+    "y": -0.006115984432514393,
+    "theta": 0.07853981633974483,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     3
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.08320567274656335,
+   "min_other_slack_floor4": "0.0832",
+   "center_x_exactly_zero": false,
+   "published_case": "coprime m,n>=5, mu=0 (a=3, u=2)",
+   "published_formula": "B_{1,3}",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_160), degree 64"
+  },
+  {
+   "N": 6,
+   "M": 3,
+   "P": 1,
+   "role": "validation",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/3) cos(pi/6) + sin(2pi/3) cos(pi/6) + sin(2pi/3) cos(pi/6)) / (sin(2pi/3) + sin(2pi/3) + sin(2pi/3))",
+   "endpoint_margin_score_units": 0.4641016151377545,
+   "score_lower_30": "2.999999999999999999999999999999",
+   "score_upper_30": "3.000000000000000000000000000001",
+   "score_float": 3.0,
+   "rho_star_30": "0.866025403784438646763723170752",
+   "rho_star_upper_30": "0.866025403784438646763723170753",
+   "weights_float": [
+    0.8660254037844386,
+    0.8660254037844386,
+    0.8660254037844386
+   ],
+   "a_float": [
+    0.8660254037844386,
+    0.8660254037844386,
+    0.8660254037844386
+   ],
+   "theta_star": "pi/6",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.5235987755982988,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.8660254037844386,
+   "min_other_slack_floor4": "0.8660",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/6)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_24), degree 8"
+  },
+  {
+   "N": 6,
+   "M": 4,
+   "P": 1,
+   "role": "validation",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(pi/12) + cos(pi/12)) / 2",
+   "endpoint_margin_score_units": 0.06814834742186343,
+   "score_lower_30": "1.931851652578136573499486399457",
+   "score_upper_30": "1.931851652578136573499486399458",
+   "score_float": 1.9318516525781366,
+   "rho_star_30": "0.965925826289068286749743199728",
+   "rho_star_upper_30": "0.965925826289068286749743199729",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9659258262890683,
+    0.9659258262890683
+   ],
+   "theta_star": "pi/12",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.2617993877991494,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.25881904510252074,
+   "min_other_slack_floor4": "0.2588",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/12)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_48), degree 16"
+  },
+  {
+   "N": 6,
+   "M": 5,
+   "P": 1,
+   "role": "validation",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(4pi/5) cos(pi/15) + sin(4pi/5) cos(2pi/15) + sin(2pi/5) cos(pi/15)) / (sin(4pi/5) + sin(4pi/5) + sin(2pi/5))",
+   "endpoint_margin_score_units": 0.0040367343253385765,
+   "score_lower_30": "1.395385965552176121981780941353",
+   "score_upper_30": "1.395385965552176121981780941354",
+   "score_float": 1.395385965552176,
+   "rho_star_30": "0.960292007532613486752670073299",
+   "rho_star_upper_30": "0.960292007532613486752670073300",
+   "weights_float": [
+    0.5877852522924731,
+    0.5877852522924731,
+    0.9510565162951535
+   ],
+   "a_float": [
+    0.9781476007338057,
+    0.9135454576426009,
+    0.9781476007338057
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.05778191337764089,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.018073920910254365,
+   "min_other_slack_floor4": "0.0180",
+   "center_x_exactly_zero": true,
+   "published_case": "coprime m,n>=5 (a=1, u=1, mu=1, nu=1)",
+   "published_formula": "min(B_(2, 4), B_(1, 3))",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_120), degree 32"
+  },
+  {
+   "N": 6,
+   "M": 8,
+   "P": 1,
+   "role": "validation",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(pi/24) + cos(pi/24)) / 2",
+   "endpoint_margin_score_units": 0.007087308893899313,
+   "score_lower_30": "0.821339815852290785702633954941",
+   "score_upper_30": "0.821339815852290785702633954942",
+   "score_float": 0.8213398158522908,
+   "rho_star_30": "0.991444861373810411144557526928",
+   "rho_star_upper_30": "0.991444861373810411144557526929",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9914448613738104,
+    0.9914448613738104
+   ],
+   "theta_star": "pi/24",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.1308996938995747,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     7,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.06756532886252366,
+   "min_other_slack_floor4": "0.0675",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/24)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_96), degree 32"
+  },
+  {
+   "N": 8,
+   "M": 4,
+   "P": 1,
+   "role": "validation",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(pi/8) + cos(pi/8)) / 2",
+   "endpoint_margin_score_units": 0.19891236737965798,
+   "score_lower_30": "2.414213562373095048801688724209",
+   "score_upper_30": "2.414213562373095048801688724210",
+   "score_float": 2.414213562373095,
+   "rho_star_30": "0.923879532511286756128183189396",
+   "rho_star_upper_30": "0.923879532511286756128183189397",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9238795325112867,
+    0.9238795325112867
+   ],
+   "theta_star": "pi/8",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.39269908169872414,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.541196100146197,
+   "min_other_slack_floor4": "0.5411",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/8)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_32), degree 16"
+  },
+  {
+   "N": 8,
+   "M": 5,
+   "P": 1,
+   "role": "validation",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/5) cos(pi/40) + sin(4pi/5) cos(pi/40) + sin(4pi/5) cos(3pi/40)) / (sin(2pi/5) + sin(4pi/5) + sin(4pi/5))",
+   "endpoint_margin_score_units": 0.00581275610240048,
+   "score_lower_30": "1.879813386716709882285239978067",
+   "score_upper_30": "1.879813386716709882285239978068",
+   "score_float": 1.87981338671671,
+   "rho_star_30": "0.990132595554387701147191636505",
+   "rho_star_upper_30": "0.990132595554387701147191636506",
+   "weights_float": [
+    0.9510565162951535,
+    0.5877852522924731,
+    0.5877852522924731
+   ],
+   "a_float": [
+    0.996917333733128,
+    0.996917333733128,
+    0.9723699203976766
+   ],
+   "theta_star": "pi/40",
+   "site_pose": {
+    "x": -0.027282703183282946,
+    "y": 0.008864687630724842,
+    "theta": 0.07853981633974483,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     4
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.08820893699904259,
+   "min_other_slack_floor4": "0.0882",
+   "center_x_exactly_zero": false,
+   "published_case": "coprime m,n>=5, mu=0 (a=2, u=3)",
+   "published_formula": "B_{1,3}",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_160), degree 64"
+  },
+  {
+   "N": 8,
+   "M": 6,
+   "P": 1,
+   "role": "validation",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(pi/24) + cos(pi/24)) / 2",
+   "endpoint_margin_score_units": 0.012907043187782673,
+   "score_lower_30": "1.495781915781360406655418752355",
+   "score_upper_30": "1.495781915781360406655418752356",
+   "score_float": 1.4957819157813603,
+   "rho_star_30": "0.991444861373810411144557526928",
+   "rho_star_upper_30": "0.991444861373810411144557526929",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9914448613738104,
+    0.9914448613738104
+   ],
+   "theta_star": "pi/24",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.1308996938995747,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.06756532886252366,
+   "min_other_slack_floor4": "0.0675",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/24)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_96), degree 32"
+  },
+  {
+   "N": 3,
+   "M": 9,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/3) cos(pi/9) + sin(2pi/3) cos(pi/9) + sin(2pi/3) cos(pi/9)) / (sin(2pi/3) + sin(2pi/3) + sin(2pi/3))",
+   "endpoint_margin_score_units": 0.02534578182650771,
+   "score_lower_30": "0.394930843634698457567117349190",
+   "score_upper_30": "0.394930843634698457567117349191",
+   "score_float": 0.39493084363469844,
+   "rho_star_30": "0.939692620785908384054109277324",
+   "rho_star_upper_30": "0.939692620785908384054109277325",
+   "weights_float": [
+    0.8660254037844386,
+    0.8660254037844386,
+    0.8660254037844386
+   ],
+   "a_float": [
+    0.9396926207859084,
+    0.9396926207859084,
+    0.9396926207859084
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     8,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.4396926207859084,
+   "min_other_slack_floor4": "0.4396",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/9)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_36), degree 12",
+   "site_snapshot_minus_optimum": 4.243288265081e-17
+  },
+  {
+   "N": 3,
+   "M": 10,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(3pi/5) cos(pi/30) + sin(4pi/5) cos(pi/30) + sin(3pi/5) cos(pi/10)) / (sin(3pi/5) + sin(4pi/5) + sin(3pi/5))",
+   "endpoint_margin_score_units": 0.0020209917028449547,
+   "score_lower_30": "0.366900713651284312140122064492",
+   "score_upper_30": "0.366900713651284312140122064493",
+   "score_float": 0.3669007136512843,
+   "rho_star_30": "0.977919597896239987803461653486",
+   "rho_star_upper_30": "0.977919597896239987803461653487",
+   "weights_float": [
+    0.9510565162951535,
+    0.5877852522924731,
+    0.9510565162951535
+   ],
+   "a_float": [
+    0.9945218953682733,
+    0.9945218953682733,
+    0.9510565162951535
+   ],
+   "theta_star": "pi/30",
+   "site_pose": {
+    "x": -0.013193089936469584,
+    "y": -0.009585340914644698,
+    "theta": 0.10471975511965977,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     2,
+     2
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     9,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.11189419411180133,
+   "min_other_slack_floor4": "0.1118",
+   "center_x_exactly_zero": false,
+   "published_case": "inner triangle (Dilworth-Mane Eq. (5.1))",
+   "published_formula": "cos(pi/10) (cos(pi/30) + cos(pi/30-pi/3)) / (cos(pi/10) + cos(pi/30-pi/3))",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_120), degree 32",
+   "site_snapshot_minus_optimum": -7.2140122064492e-17
+  },
+  {
+   "N": 3,
+   "M": 11,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(6pi/11) cos(pi/33) + sin(8pi/11) cos(pi/11) + sin(8pi/11) cos(pi/33)) / (sin(6pi/11) + sin(8pi/11) + sin(8pi/11))",
+   "endpoint_margin_score_units": 0.001518482570980149,
+   "score_lower_30": "0.333829707800968874742037606558",
+   "score_upper_30": "0.333829707800968874742037606559",
+   "score_float": 0.3338297078009689,
+   "rho_star_30": "0.984601234719850184815552090793",
+   "rho_star_upper_30": "0.984601234719850184815552090794",
+   "weights_float": [
+    0.9898214418809327,
+    0.7557495743542583,
+    0.7557495743542583
+   ],
+   "a_float": [
+    0.9954719225730846,
+    0.9594929736144974,
+    0.9954719225730846
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.015108251656549512,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     2,
+     2
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     9,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.11777992680277467,
+   "min_other_slack_floor4": "0.1177",
+   "center_x_exactly_zero": true,
+   "published_case": "inner triangle (Dilworth-Mane Eq. (5.1))",
+   "published_formula": "cos(pi/11) (cos(pi/33) + cos(pi/33+pi/3)) / (cos(pi/11) + cos(pi/33+pi/3))",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_132), degree 40",
+   "site_snapshot_minus_optimum": 2.5257962393442e-17
+  },
+  {
+   "N": 3,
+   "M": 12,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/3) cos(pi/12) + sin(2pi/3) cos(pi/12) + sin(2pi/3) cos(pi/12)) / (sin(2pi/3) + sin(2pi/3) + sin(2pi/3))",
+   "endpoint_margin_score_units": 0.010542586035818551,
+   "score_lower_30": "0.298858490722684508034630349653",
+   "score_upper_30": "0.298858490722684508034630349654",
+   "score_float": 0.2988584907226845,
+   "rho_star_30": "0.965925826289068286749743199728",
+   "rho_star_upper_30": "0.965925826289068286749743199729",
+   "weights_float": [
+    0.8660254037844386,
+    0.8660254037844386,
+    0.8660254037844386
+   ],
+   "a_float": [
+    0.9659258262890683,
+    0.9659258262890683,
+    0.9659258262890683
+   ],
+   "theta_star": "pi/12",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.2617993877991494,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     11,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.25881904510252074,
+   "min_other_slack_floor4": "0.2588",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/12)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_48), degree 16",
+   "site_snapshot_minus_optimum": 5.1965369650347e-17
+  },
+  {
+   "N": 4,
+   "M": 9,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(4pi/9) cos(pi/18) + sin(8pi/9) cos(pi/9) + sin(2pi/3) cos(pi/18)) / (sin(4pi/9) + sin(8pi/9) + sin(2pi/3))",
+   "endpoint_margin_score_units": 5.600706266508932e-05,
+   "score_lower_30": "0.503289738384815697664665116686",
+   "score_upper_30": "0.503289738384815697664665116687",
+   "score_float": 0.5032897383848157,
+   "rho_star_30": "0.977771129089698138835739627524",
+   "rho_star_upper_30": "0.977771129089698138835739627525",
+   "weights_float": [
+    0.984807753012208,
+    0.3420201433256687,
+    0.8660254037844386
+   ],
+   "a_float": [
+    0.984807753012208,
+    0.9396926207859084,
+    0.984807753012208
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.028653594636679065,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.018293431235630642,
+   "min_other_slack_floor4": "0.0182",
+   "center_x_exactly_zero": true,
+   "published_case": "inner square (Dilworth-Mane Eqs. (7.2)-(7.4), Prop. 7.3)",
+   "published_formula": "cos(pi/m)/rho_sv",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_144), degree 48",
+   "site_snapshot_minus_optimum": -9.7664665116686e-17
+  },
+  {
+   "N": 4,
+   "M": 10,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(pi/20) + cos(pi/20)) / 2",
+   "endpoint_margin_score_units": 0.0056572794101029875,
+   "score_lower_30": "0.453848561684619378910541125241",
+   "score_upper_30": "0.453848561684619378910541125242",
+   "score_float": 0.4538485616846194,
+   "rho_star_30": "0.987688340595137726190040247693",
+   "rho_star_upper_30": "0.987688340595137726190040247694",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9876883405951378,
+    0.9876883405951378
+   ],
+   "theta_star": "pi/20",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.15707963267948966,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     8,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.09668181640676986,
+   "min_other_slack_floor4": "0.0966",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/20)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_80), degree 32",
+   "site_snapshot_minus_optimum": 5.21089458874759e-16
+  },
+  {
+   "N": 4,
+   "M": 11,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(10pi/11) cos(pi/44) + sin(6pi/11) cos(pi/44) + sin(6pi/11) cos(3pi/44)) / (sin(10pi/11) + sin(6pi/11) + sin(6pi/11))",
+   "endpoint_margin_score_units": 0.0010485834864681785,
+   "score_lower_30": "0.410501908811195067503227961201",
+   "score_upper_30": "0.410501908811195067503227961202",
+   "score_float": 0.4105019088111951,
+   "rho_star_30": "0.988564350940043632739067641563",
+   "rho_star_upper_30": "0.988564350940043632739067641564",
+   "weights_float": [
+    0.28173255684142967,
+    0.9898214418809327,
+    0.9898214418809327
+   ],
+   "a_float": [
+    0.9974521146102535,
+    0.9974521146102535,
+    0.9771468659711595
+   ],
+   "theta_star": "pi/44",
+   "site_pose": {
+    "x": -0.007252812678566649,
+    "y": 0.0062845979607888645,
+    "theta": 0.07139983303613166,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     8,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.0459766173237408,
+   "min_other_slack_floor4": "0.0459",
+   "center_x_exactly_zero": false,
+   "published_case": "inner square (Dilworth-Mane Eqs. (7.2)-(7.4), Prop. 7.3)",
+   "published_formula": "cos(pi/m)/rho_aa",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_176), degree 80",
+   "site_snapshot_minus_optimum": 2.32496772038799e-16
+  },
+  {
+   "N": 4,
+   "M": 12,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(pi/12) + cos(pi/12)) / 2",
+   "endpoint_margin_score_units": 0.012911978178573353,
+   "score_lower_30": "0.366025403784438646763723170752",
+   "score_upper_30": "0.366025403784438646763723170753",
+   "score_float": 0.36602540378443865,
+   "rho_star_30": "0.965925826289068286749743199728",
+   "rho_star_upper_30": "0.965925826289068286749743199729",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9659258262890683,
+    0.9659258262890683
+   ],
+   "theta_star": "pi/12",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.2617993877991494,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     10,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.25881904510252074,
+   "min_other_slack_floor4": "0.2588",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/12)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_48), degree 16",
+   "site_snapshot_minus_optimum": 3.236276829248e-18
+  },
+  {
+   "N": 5,
+   "M": 9,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(4pi/9) cos(2pi/45) + sin(8pi/9) cos(4pi/45) + sin(2pi/3) cos(2pi/45)) / (sin(4pi/9) + sin(8pi/9) + sin(2pi/3))",
+   "endpoint_margin_score_units": 4.44735469596747e-05,
+   "score_lower_30": "0.610395461926948189731303365905",
+   "score_upper_30": "0.610395461926948189731303365906",
+   "score_float": 0.6103954619269482,
+   "rho_star_30": "0.985743934006714832488887587288",
+   "rho_star_upper_30": "0.985743934006714832488887587289",
+   "weights_float": [
+    0.984807753012208,
+    0.3420201433256687,
+    0.8660254037844386
+   ],
+   "a_float": [
+    0.9902680687415704,
+    0.9612616959383189,
+    0.9902680687415704
+   ],
+   "theta_star": "pi/45",
+   "site_pose": {
+    "x": -0.014245710555731067,
+    "y": 0.016977376733849754,
+    "theta": 0.06981317007977318,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.011797387579565435,
+   "min_other_slack_floor4": "0.0117",
+   "center_x_exactly_zero": false,
+   "published_case": "coprime m,n>=5 (a=2, u=1, mu=1, nu=1)",
+   "published_formula": "min(B_(2, 4), B_(1, 3))",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_180), degree 48",
+   "site_snapshot_minus_optimum": -1.89731303365905e-16
+  },
+  {
+   "N": 5,
+   "M": 10,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(4pi/5) cos(pi/10) + sin(4pi/5) cos(pi/10) + sin(2pi/5) cos(pi/10)) / (sin(4pi/5) + sin(4pi/5) + sin(2pi/5))",
+   "endpoint_margin_score_units": 0.027055292380908452,
+   "score_lower_30": "0.525731112119133606025669084847",
+   "score_upper_30": "0.525731112119133606025669084848",
+   "score_float": 0.5257311121191336,
+   "rho_star_30": "0.951056516295153572116439333379",
+   "rho_star_upper_30": "0.951056516295153572116439333380",
+   "weights_float": [
+    0.5877852522924731,
+    0.5877852522924731,
+    0.9510565162951535
+   ],
+   "a_float": [
+    0.9510565162951535,
+    0.9510565162951535,
+    0.9510565162951535
+   ],
+   "theta_star": "pi/10",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.3141592653589793,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     9,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.36327126400268045,
+   "min_other_slack_floor4": "0.3632",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/10)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_40), degree 16",
+   "site_snapshot_minus_optimum": -6.025669084847e-18
+  },
+  {
+   "N": 5,
+   "M": 11,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(10pi/11) cos(2pi/55) + sin(8pi/11) cos(4pi/55) + sin(4pi/11) cos(2pi/55)) / (sin(10pi/11) + sin(8pi/11) + sin(4pi/11))",
+   "endpoint_margin_score_units": 0.0006555522142055051,
+   "score_lower_30": "0.492515976561644266265757808338",
+   "score_upper_30": "0.492515976561644266265757808339",
+   "score_float": 0.49251597656164425,
+   "rho_star_30": "0.985924753057366794463869636066",
+   "rho_star_upper_30": "0.985924753057366794463869636067",
+   "weights_float": [
+    0.28173255684142967,
+    0.7557495743542583,
+    0.9096319953545183
+   ],
+   "a_float": [
+    0.9934817353485502,
+    0.9740119169423335,
+    0.9934817353485502
+   ],
+   "theta_star": "pi/55",
+   "site_pose": {
+    "x": 0.008366163868022133,
+    "y": 0.013018005083932142,
+    "theta": 0.057119866428905326,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     8,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.004116156965894041,
+   "min_other_slack_floor4": "0.0041",
+   "center_x_exactly_zero": false,
+   "published_case": "coprime m,n>=5 (a=2, u=1, mu=1, nu=1)",
+   "published_formula": "min(B_(2, 4), B_(1, 3))",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_220), degree 80",
+   "site_snapshot_minus_optimum": -1.6265757808338e-17
+  },
+  {
+   "N": 5,
+   "M": 12,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(5pi/6) cos(pi/20) + sin(pi/3) cos(pi/60) + sin(5pi/6) cos(pi/60)) / (sin(5pi/6) + sin(pi/3) + sin(5pi/6))",
+   "endpoint_margin_score_units": 0.0006229095037232337,
+   "score_lower_30": "0.453901206158581822364521357499",
+   "score_upper_30": "0.453901206158581822364521357500",
+   "score_float": 0.4539012061585818,
+   "rho_star_30": "0.995697850615320841622908143353",
+   "rho_star_upper_30": "0.995697850615320841622908143354",
+   "weights_float": [
+    0.5,
+    0.8660254037844386,
+    0.5
+   ],
+   "a_float": [
+    0.9876883405951378,
+    0.9986295347545738,
+    0.9986295347545738
+   ],
+   "theta_star": "pi/60",
+   "site_pose": {
+    "x": 0.009307135656060977,
+    "y": -0.002493839482888446,
+    "theta": 0.05235987755982988,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     11,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.0407132184856887,
+   "min_other_slack_floor4": "0.0407",
+   "center_x_exactly_zero": false,
+   "published_case": "coprime m,n>=5, mu=0 (a=5, u=2)",
+   "published_formula": "B_{1,3}",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_240), degree 64",
+   "site_snapshot_minus_optimum": -6.2364521357499e-17
+  },
+  {
+   "N": 6,
+   "M": 9,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/3) cos(pi/18) + sin(2pi/3) cos(pi/18) + sin(2pi/3) cos(pi/18)) / (sin(2pi/3) + sin(2pi/3) + sin(2pi/3))",
+   "endpoint_margin_score_units": 0.01105905139035328,
+   "score_lower_30": "0.716881417142051443106137348683",
+   "score_upper_30": "0.716881417142051443106137348684",
+   "score_float": 0.7168814171420514,
+   "rho_star_30": "0.984807753012208059366743024589",
+   "rho_star_upper_30": "0.984807753012208059366743024590",
+   "weights_float": [
+    0.8660254037844386,
+    0.8660254037844386,
+    0.8660254037844386
+   ],
+   "a_float": [
+    0.984807753012208,
+    0.984807753012208,
+    0.984807753012208
+   ],
+   "theta_star": "pi/18",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.17453292519943295,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.11878234922776941,
+   "min_other_slack_floor4": "0.1187",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/18)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_72), degree 24",
+   "site_snapshot_minus_optimum": 1.56893862651317e-16
+  },
+  {
+   "N": 6,
+   "M": 10,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(pi/30) + cos(pi/30)) / 2",
+   "endpoint_margin_score_units": 0.0035598881857454093,
+   "score_lower_30": "0.646279504280067243219250268882",
+   "score_upper_30": "0.646279504280067243219250268883",
+   "score_float": 0.6462795042800672,
+   "rho_star_30": "0.994521895368273336922691944980",
+   "rho_star_upper_30": "0.994521895368273336922691944981",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9945218953682733,
+    0.9945218953682733
+   ],
+   "theta_star": "pi/30",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.10471975511965977,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.043465379073119766,
+   "min_other_slack_floor4": "0.0434",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/30)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_120), degree 32",
+   "site_snapshot_minus_optimum": 5.6780749731118e-17
+  },
+  {
+   "N": 6,
+   "M": 11,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(10pi/11) cos(pi/33) + sin(8pi/11) cos(2pi/33) + sin(4pi/11) cos(pi/33)) / (sin(10pi/11) + sin(8pi/11) + sin(4pi/11))",
+   "endpoint_margin_score_units": 0.000537357695614501,
+   "score_lower_30": "0.581506878709329777472985183037",
+   "score_upper_30": "0.581506878709329777472985183038",
+   "score_float": 0.5815068787093298,
+   "rho_star_30": "0.990215278073341665913473534143",
+   "rho_star_upper_30": "0.990215278073341665913473534144",
+   "weights_float": [
+    0.28173255684142967,
+    0.7557495743542583,
+    0.9096319953545183
+   ],
+   "a_float": [
+    0.9954719225730846,
+    0.9819286972627067,
+    0.9954719225730846
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.012653958897048985,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     2,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     9,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.0028692369703906466,
+   "min_other_slack_floor4": "0.0028",
+   "center_x_exactly_zero": true,
+   "published_case": "coprime m,n>=5 (a=2, u=1, mu=1, nu=1)",
+   "published_formula": "min(B_(2, 4), B_(1, 3))",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_264), degree 80",
+   "site_snapshot_minus_optimum": 1.22527014816963e-16
+  },
+  {
+   "N": 6,
+   "M": 12,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/3) cos(pi/12) + sin(2pi/3) cos(pi/12) + sin(2pi/3) cos(pi/12)) / (sin(2pi/3) + sin(2pi/3) + sin(2pi/3))",
+   "endpoint_margin_score_units": 0.018260294657203892,
+   "score_lower_30": "0.517638090205041524697797675248",
+   "score_upper_30": "0.517638090205041524697797675249",
+   "score_float": 0.5176380902050415,
+   "rho_star_30": "0.965925826289068286749743199728",
+   "rho_star_upper_30": "0.965925826289068286749743199729",
+   "weights_float": [
+    0.8660254037844386,
+    0.8660254037844386,
+    0.8660254037844386
+   ],
+   "a_float": [
+    0.9659258262890683,
+    0.9659258262890683,
+    0.9659258262890683
+   ],
+   "theta_star": "pi/12",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.2617993877991494,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     10,
+     2
+    ],
+    [
+     11,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.25881904510252074,
+   "min_other_slack_floor4": "0.2588",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/12)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_48), degree 16",
+   "site_snapshot_minus_optimum": 1.75302202324752e-16
+  },
+  {
+   "N": 7,
+   "M": 9,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/9) cos(pi/63) + sin(8pi/9) cos(pi/21) + sin(8pi/9) cos(pi/63)) / (sin(2pi/9) + sin(8pi/9) + sin(8pi/9))",
+   "endpoint_margin_score_units": 0.001040104839748052,
+   "score_lower_30": "0.835676646810039345315310982720",
+   "score_upper_30": "0.835676646810039345315310982721",
+   "score_float": 0.8356766468100394,
+   "rho_star_30": "0.996198243909067973137162976454",
+   "rho_star_upper_30": "0.996198243909067973137162976455",
+   "weights_float": [
+    0.6427876096865394,
+    0.3420201433256687,
+    0.3420201433256687
+   ],
+   "a_float": [
+    0.9987569212189223,
+    0.9888308262251285,
+    0.9987569212189223
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0169801654676514,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.03840849643382661,
+   "min_other_slack_floor4": "0.0384",
+   "center_x_exactly_zero": true,
+   "published_case": "coprime m,n>=5, mu=0 (a=4, u=3)",
+   "published_formula": "B_{1,3}",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_252), degree 72",
+   "site_snapshot_minus_optimum": -4.531531098272e-17
+  },
+  {
+   "N": 7,
+   "M": 10,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(3pi/5) cos(3pi/70) + sin(4pi/5) cos(pi/70) + sin(3pi/5) cos(pi/70)) / (sin(3pi/5) + sin(4pi/5) + sin(3pi/5))",
+   "endpoint_margin_score_units": 0.0007517367188044527,
+   "score_lower_30": "0.745808735892679409670175794040",
+   "score_upper_30": "0.745808735892679409670175794041",
+   "score_float": 0.7458087358926794,
+   "rho_star_30": "0.995920797499757799028799307832",
+   "rho_star_upper_30": "0.995920797499757799028799307833",
+   "weights_float": [
+    0.9510565162951535,
+    0.5877852522924731,
+    0.9510565162951535
+   ],
+   "a_float": [
+    0.9909497617679347,
+    0.9989930665413147,
+    0.9989930665413147
+   ],
+   "theta_star": "pi/70",
+   "site_pose": {
+    "x": 0.004872982301920779,
+    "y": -0.0035404288805629056,
+    "theta": 0.04487989505128276,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.020992885317934192,
+   "min_other_slack_floor4": "0.0209",
+   "center_x_exactly_zero": false,
+   "published_case": "coprime m,n>=5, mu=0 (a=3, u=2)",
+   "published_formula": "B_{1,3}",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_280), degree 96",
+   "site_snapshot_minus_optimum": -1.0967017579404e-16
+  },
+  {
+   "N": 7,
+   "M": 11,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(6pi/11) cos(3pi/77) + sin(10pi/11) cos(pi/77) + sin(6pi/11) cos(pi/77)) / (sin(6pi/11) + sin(10pi/11) + sin(6pi/11))",
+   "endpoint_margin_score_units": 0.0005615430115509447,
+   "score_lower_30": "0.674207225668980973298531376560",
+   "score_upper_30": "0.674207225668980973298531376561",
+   "score_float": 0.674207225668981,
+   "rho_star_30": "0.996257350915318766877417681452",
+   "rho_star_upper_30": "0.996257350915318766877417681453",
+   "weights_float": [
+    0.9898214418809327,
+    0.28173255684142967,
+    0.9898214418809327
+   ],
+   "a_float": [
+    0.9925185024910277,
+    0.9991677993445829,
+    0.9991677993445829
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": -0.005121622774741234,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     10,
+     3
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.015146930946296142,
+   "min_other_slack_floor4": "0.0151",
+   "center_x_exactly_zero": true,
+   "published_case": "coprime m,n>=5, mu=0 (a=3, u=2)",
+   "published_formula": "B_{1,3}",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_308), degree 120",
+   "site_snapshot_minus_optimum": 2.2670146862344e-16
+  },
+  {
+   "N": 7,
+   "M": 12,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(5pi/6) cos(pi/84) + sin(pi/3) cos(pi/84) + sin(5pi/6) cos(pi/28)) / (sin(5pi/6) + sin(pi/3) + sin(5pi/6))",
+   "endpoint_margin_score_units": 0.0004312095422670593,
+   "score_lower_30": "0.616203274883204238157897260061",
+   "score_upper_30": "0.616203274883204238157897260062",
+   "score_float": 0.6162032748832043,
+   "rho_star_30": "0.997803272094336059003296469942",
+   "rho_star_upper_30": "0.997803272094336059003296469943",
+   "weights_float": [
+    0.5,
+    0.8660254037844386,
+    0.5
+   ],
+   "a_float": [
+    0.9993007047883985,
+    0.9993007047883985,
+    0.9937122098932426
+   ],
+   "theta_star": "pi/84",
+   "site_pose": {
+    "x": -0.006440083357954332,
+    "y": -0.001725615134952976,
+    "theta": 0.037399912542735635,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     4
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     11,
+     3
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.020825293756203792,
+   "min_other_slack_floor4": "0.0208",
+   "center_x_exactly_zero": false,
+   "published_case": "coprime m,n>=5, mu=0 (a=5, u=3)",
+   "published_formula": "B_{1,3}",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_336), degree 96",
+   "site_snapshot_minus_optimum": -1.38157897260061e-16
+  },
+  {
+   "N": 8,
+   "M": 9,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/9) cos(pi/18) + sin(8pi/9) cos(pi/12) + sin(8pi/9) cos(pi/18)) / (sin(2pi/9) + sin(8pi/9) + sin(8pi/9))",
+   "endpoint_margin_score_units": 0.00024772717441043525,
+   "score_lower_30": "0.932021470814210343523222177354",
+   "score_upper_30": "0.932021470814210343523222177355",
+   "score_float": 0.9320214708142104,
+   "rho_star_30": "0.979940505871913904938460800670",
+   "rho_star_upper_30": "0.979940505871913904938460800671",
+   "weights_float": [
+    0.6427876096865394,
+    0.3420201433256687,
+    0.3420201433256687
+   ],
+   "a_float": [
+    0.984807753012208,
+    0.9659258262890683,
+    0.984807753012208
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.03662212261511038,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.005217542613232138,
+   "min_other_slack_floor4": "0.0052",
+   "center_x_exactly_zero": true,
+   "published_case": "coprime m,n>=5 (a=1, u=1, mu=2, nu=2)",
+   "published_formula": "min(B_(4, 6), B_(3, 5))",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_288), degree 96",
+   "site_snapshot_minus_optimum": 5.6476777822646e-17
+  },
+  {
+   "N": 8,
+   "M": 10,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(pi/40) + cos(pi/40)) / 2",
+   "endpoint_margin_score_units": 0.0026173565467133026,
+   "score_lower_30": "0.846438726766882134836493458554",
+   "score_upper_30": "0.846438726766882134836493458555",
+   "score_float": 0.8464387267668821,
+   "rho_star_30": "0.996917333733127976197773408742",
+   "rho_star_upper_30": "0.996917333733127976197773408743",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.996917333733128,
+    0.996917333733128
+   ],
+   "theta_star": "pi/40",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.07853981633974483,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     9,
+     3
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.024547413335451376,
+   "min_other_slack_floor4": "0.0245",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/40)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_160), degree 64",
+   "site_snapshot_minus_optimum": -2.34836493458554e-16
+  },
+  {
+   "N": 8,
+   "M": 11,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(6pi/11) cos(pi/88) + sin(8pi/11) cos(3pi/88) + sin(8pi/11) cos(pi/88)) / (sin(6pi/11) + sin(8pi/11) + sin(8pi/11))",
+   "endpoint_margin_score_units": 0.0004881403249424379,
+   "score_lower_30": "0.765613524468664269751783504266",
+   "score_upper_30": "0.765613524468664269751783504267",
+   "score_float": 0.7656135244686643,
+   "rho_star_30": "0.997824169327599701543295522880",
+   "rho_star_upper_30": "0.997824169327599701543295522881",
+   "weights_float": [
+    0.9898214418809327,
+    0.7557495743542583,
+    0.7557495743542583
+   ],
+   "a_float": [
+    0.9993628256569916,
+    0.9942703017718973,
+    0.9993628256569916
+   ],
+   "theta_star": "pi/88",
+   "site_pose": {
+    "x": 0.004402055476973209,
+    "y": 0.002010351375656201,
+    "theta": 0.03569991651806583,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.016828885293834802,
+   "min_other_slack_floor4": "0.0168",
+   "center_x_exactly_zero": false,
+   "published_case": "coprime m,n>=5, mu=0 (a=4, u=3)",
+   "published_formula": "B_{1,3}",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_352), degree 160",
+   "site_snapshot_minus_optimum": 3.0248216495734e-17
+  },
+  {
+   "N": 8,
+   "M": 12,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(pi/24) + cos(pi/24)) / 2",
+   "endpoint_margin_score_units": 0.0059901795901026915,
+   "score_lower_30": "0.694194803007974171758474159144",
+   "score_upper_30": "0.694194803007974171758474159145",
+   "score_float": 0.6941948030079742,
+   "rho_star_30": "0.991444861373810411144557526928",
+   "rho_star_upper_30": "0.991444861373810411144557526929",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9914448613738104,
+    0.9914448613738104
+   ],
+   "theta_star": "pi/24",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.1308996938995747,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     11,
+     3
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.06756532886252366,
+   "min_other_slack_floor4": "0.0675",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/24)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_96), degree 32",
+   "site_snapshot_minus_optimum": 2.8241525840856e-17
+  },
+  {
+   "N": 9,
+   "M": 3,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/3) cos(pi/9) + sin(2pi/3) cos(pi/9) + sin(2pi/3) cos(pi/9)) / (sin(2pi/3) + sin(2pi/3) + sin(2pi/3))",
+   "endpoint_margin_score_units": 0.3054072893322785,
+   "score_lower_30": "4.758770483143633536216437109298",
+   "score_upper_30": "4.758770483143633536216437109299",
+   "score_float": 4.758770483143634,
+   "rho_star_30": "0.939692620785908384054109277324",
+   "rho_star_upper_30": "0.939692620785908384054109277325",
+   "weights_float": [
+    0.8660254037844386,
+    0.8660254037844386,
+    0.8660254037844386
+   ],
+   "a_float": [
+    0.9396926207859084,
+    0.9396926207859084,
+    0.9396926207859084
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.4396926207859084,
+   "min_other_slack_floor4": "0.4396",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/9)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_36), degree 12",
+   "site_snapshot_minus_optimum": -5.36216437109298e-16
+  },
+  {
+   "N": 9,
+   "M": 4,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(pi/12) + cos(pi/36)) / 2",
+   "endpoint_margin_score_units": 0.010956930154352985,
+   "score_lower_30": "2.868428311417463782287306258957",
+   "score_upper_30": "2.868428311417463782287306258958",
+   "score_float": 2.8684283114174636,
+   "rho_star_30": "0.981060262190406909522376801101",
+   "rho_star_upper_30": "0.981060262190406909522376801102",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9659258262890683,
+    0.9961946980917455
+   ],
+   "theta_star": "pi/36",
+   "site_pose": {
+    "x": 0.022125065141160038,
+    "y": -0.022125065141160038,
+    "theta": 0.08726646259971647,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.05961803925241832,
+   "min_other_slack_floor4": "0.0596",
+   "center_x_exactly_zero": false,
+   "published_case": "outer square (Dilworth-Mane Eq. (8.1), after Dureisseix)",
+   "published_formula": "cos(pi/18) cos(pi/36)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_144), degree 48",
+   "site_snapshot_minus_optimum": 2.17712693741043e-16
+  },
+  {
+   "N": 9,
+   "M": 5,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/5) cos(2pi/45) + sin(4pi/5) cos(2pi/45) + sin(4pi/5) cos(4pi/45)) / (sin(2pi/5) + sin(4pi/5) + sin(4pi/5))",
+   "endpoint_margin_score_units": 0.0026835262895745712,
+   "score_lower_30": "2.086564400373967228792184588515",
+   "score_upper_30": "2.086564400373967228792184588516",
+   "score_float": 2.0865644003739674,
+   "rho_star_30": "0.982250904476821726716469308992",
+   "rho_star_upper_30": "0.982250904476821726716469308993",
+   "weights_float": [
+    0.9510565162951535,
+    0.5877852522924731,
+    0.5877852522924731
+   ],
+   "a_float": [
+    0.9902680687415704,
+    0.9902680687415704,
+    0.9612616959383189
+   ],
+   "theta_star": "pi/45",
+   "site_pose": {
+    "x": -0.02229335454355839,
+    "y": -0.030684170140407665,
+    "theta": 0.06981317007977318,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.00819499302433028,
+   "min_other_slack_floor4": "0.0081",
+   "center_x_exactly_zero": false,
+   "published_case": "coprime m,n>=5 (a=1, u=2, mu=1, nu=1)",
+   "published_formula": "min(B_(2, 4), B_(1, 3))",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_180), degree 48",
+   "site_snapshot_minus_optimum": 1.71207815411485e-16
+  },
+  {
+   "N": 9,
+   "M": 6,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/3) cos(pi/18) + sin(2pi/3) cos(pi/18) + sin(2pi/3) cos(pi/18)) / (sin(2pi/3) + sin(2pi/3) + sin(2pi/3))",
+   "endpoint_margin_score_units": 0.025645413169846684,
+   "score_lower_30": "1.662413844322124021635406403499",
+   "score_upper_30": "1.662413844322124021635406403500",
+   "score_float": 1.662413844322124,
+   "rho_star_30": "0.984807753012208059366743024589",
+   "rho_star_upper_30": "0.984807753012208059366743024590",
+   "weights_float": [
+    0.8660254037844386,
+    0.8660254037844386,
+    0.8660254037844386
+   ],
+   "a_float": [
+    0.984807753012208,
+    0.984807753012208,
+    0.984807753012208
+   ],
+   "theta_star": "pi/18",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.17453292519943295,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.11878234922776941,
+   "min_other_slack_floor4": "0.1187",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/18)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_72), degree 24",
+   "site_snapshot_minus_optimum": -2.1635406403499e-17
+  },
+  {
+   "N": 9,
+   "M": 7,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/7) cos(pi/63) + sin(6pi/7) cos(pi/63) + sin(6pi/7) cos(pi/21)) / (sin(2pi/7) + sin(6pi/7) + sin(6pi/7))",
+   "endpoint_margin_score_units": 0.001745716854499625,
+   "score_lower_30": "1.402603614075480383736186798360",
+   "score_upper_30": "1.402603614075480383736186798361",
+   "score_float": 1.4026036140754803,
+   "rho_star_30": "0.996146122283338919481793210938",
+   "rho_star_upper_30": "0.996146122283338919481793210939",
+   "weights_float": [
+    0.7818314824680298,
+    0.4338837391175581,
+    0.4338837391175581
+   ],
+   "a_float": [
+    0.9987569212189223,
+    0.9987569212189223,
+    0.9888308262251285
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": -0.017152241094985265,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     3
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.03763974513455118,
+   "min_other_slack_floor4": "0.0376",
+   "center_x_exactly_zero": true,
+   "published_case": "coprime m,n>=5, mu=0 (a=3, u=4)",
+   "published_formula": "B_{1,3}",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_252), degree 72",
+   "site_snapshot_minus_optimum": 1.1626381320164e-16
+  },
+  {
+   "N": 9,
+   "M": 8,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(5pi/72) + cos(pi/24)) / 2",
+   "endpoint_margin_score_units": 0.001135167481932074,
+   "score_lower_30": "1.191545250874045005531070004856",
+   "score_upper_30": "1.191545250874045005531070004857",
+   "score_float": 1.191545250874045,
+   "rho_star_30": "0.983870434246871888557722008266",
+   "rho_star_upper_30": "0.983870434246871888557722008267",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9762960071199334,
+    0.9914448613738104
+   ],
+   "theta_star": "pi/72",
+   "site_pose": {
+    "x": 0.011073071681228754,
+    "y": -0.026732759829951904,
+    "theta": 0.04363323129985824,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.003108497362075784,
+   "min_other_slack_floor4": "0.0031",
+   "center_x_exactly_zero": false,
+   "published_case": "coprime m,n>=5 (a=1, u=1, mu=2, nu=2)",
+   "published_formula": "min(B_(4, 6), B_(3, 5))",
+   "published_candidate_matched": 1,
+   "field": "Q(zeta_288), degree 96",
+   "site_snapshot_minus_optimum": 1.94468929995144e-16
+  },
+  {
+   "N": 9,
+   "M": 10,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(pi/15) + cos(2pi/45)) / 2",
+   "endpoint_margin_score_units": 0.0005699233431875045,
+   "score_lower_30": "0.934999054685840800010575757138",
+   "score_upper_30": "0.934999054685840800010575757139",
+   "score_float": 0.9349990546858408,
+   "rho_star_30": "0.984207834737687976506170807607",
+   "rho_star_upper_30": "0.984207834737687976506170807608",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9781476007338057,
+    0.9902680687415704
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": -0.02866984529832974,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     3
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.002509683079805553,
+   "min_other_slack_floor4": "0.0025",
+   "center_x_exactly_zero": true,
+   "published_case": "coprime m,n>=5 (a=1, u=1, mu=2, nu=2)",
+   "published_formula": "min(B_(4, 6), B_(3, 5))",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_360), degree 96",
+   "site_snapshot_minus_optimum": -1.0575757138e-20
+  },
+  {
+   "N": 9,
+   "M": 11,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(10pi/11) cos(pi/33) + sin(10pi/11) cos(pi/99) + sin(2pi/11) cos(pi/99)) / (sin(10pi/11) + sin(10pi/11) + sin(2pi/11))",
+   "endpoint_margin_score_units": 0.00043177750685020834,
+   "score_lower_30": "0.857192563508897508197668293927",
+   "score_upper_30": "0.857192563508897508197668293928",
+   "score_float": 0.8571925635088975,
+   "rho_star_30": "0.998469587996439699054685979143",
+   "rho_star_upper_30": "0.998469587996439699054685979144",
+   "weights_float": [
+    0.28173255684142967,
+    0.28173255684142967,
+    0.5406408174555976
+   ],
+   "a_float": [
+    0.9954719225730846,
+    0.9994965423831851,
+    0.9994965423831851
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": -0.01054919427645068,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     9,
+     3
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.015756222755212608,
+   "min_other_slack_floor4": "0.0157",
+   "center_x_exactly_zero": true,
+   "published_case": "coprime m,n>=5, mu=0 (a=5, u=4)",
+   "published_formula": "B_{1,3}",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_396), degree 120",
+   "site_snapshot_minus_optimum": 1.91802331706073e-16
+  },
+  {
+   "N": 9,
+   "M": 12,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/3) cos(pi/36) + sin(2pi/3) cos(pi/36) + sin(2pi/3) cos(pi/36)) / (sin(2pi/3) + sin(2pi/3) + sin(2pi/3))",
+   "endpoint_margin_score_units": 0.002981191585264362,
+   "score_lower_30": "0.780449836264998001249542995203",
+   "score_upper_30": "0.780449836264998001249542995204",
+   "score_float": 0.780449836264998,
+   "rho_star_30": "0.996194698091745532295010402473",
+   "rho_star_upper_30": "0.996194698091745532295010402474",
+   "weights_float": [
+    0.8660254037844386,
+    0.8660254037844386,
+    0.8660254037844386
+   ],
+   "a_float": [
+    0.9961946980917455,
+    0.9961946980917455,
+    0.9961946980917455
+   ],
+   "theta_star": "pi/36",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.08726646259971647,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     10,
+     3
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.030268871802677247,
+   "min_other_slack_floor4": "0.0302",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/36)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_144), degree 48",
+   "site_snapshot_minus_optimum": 4.98750457004797e-16
+  },
+  {
+   "N": 10,
+   "M": 3,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/3) cos(pi/30) + sin(2pi/3) cos(pi/30) + sin(2pi/3) cos(pi/10)) / (sin(2pi/3) + sin(2pi/3) + sin(2pi/3))",
+   "endpoint_margin_score_units": 0.030257645476694326,
+   "score_lower_30": "5.493120878813616228479014756966",
+   "score_upper_30": "5.493120878813616228479014756967",
+   "score_float": 5.493120878813616,
+   "rho_star_30": "0.980033435677233415320607741113",
+   "rho_star_upper_30": "0.980033435677233415320607741114",
+   "weights_float": [
+    0.8660254037844386,
+    0.8660254037844386,
+    0.8660254037844386
+   ],
+   "a_float": [
+    0.9945218953682733,
+    0.9945218953682733,
+    0.9510565162951535
+   ],
+   "theta_star": "pi/30",
+   "site_pose": {
+    "x": -0.04060415570194494,
+    "y": 0.023442820224735393,
+    "theta": 0.10471975511965977,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.1284964915838347,
+   "min_other_slack_floor4": "0.1284",
+   "center_x_exactly_zero": false,
+   "published_case": "outer triangle (Dilworth-Mane Eq. (6.1))",
+   "published_formula": "(cos(pi/10) + 2 cos(pi/30))/3",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_120), degree 32",
+   "site_snapshot_minus_optimum": -3.228479014756966e-15
+  },
+  {
+   "N": 10,
+   "M": 4,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(pi/20) + cos(pi/20)) / 2",
+   "endpoint_margin_score_units": 0.03984136674995892,
+   "score_lower_30": "3.196226610749830773521107867036",
+   "score_upper_30": "3.196226610749830773521107867037",
+   "score_float": 3.196226610749831,
+   "rho_star_30": "0.987688340595137726190040247693",
+   "rho_star_upper_30": "0.987688340595137726190040247694",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9876883405951378,
+    0.9876883405951378
+   ],
+   "theta_star": "pi/20",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.15707963267948966,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.09668181640676986,
+   "min_other_slack_floor4": "0.0966",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/20)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_80), degree 32",
+   "site_snapshot_minus_optimum": 2.826478892132964e-15
+  },
+  {
+   "N": 10,
+   "M": 5,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(4pi/5) cos(pi/10) + sin(4pi/5) cos(pi/10) + sin(2pi/5) cos(pi/10)) / (sin(4pi/5) + sin(4pi/5) + sin(2pi/5))",
+   "endpoint_margin_score_units": 0.11507303167010283,
+   "score_lower_30": "2.236067977499789696409173668731",
+   "score_upper_30": "2.236067977499789696409173668732",
+   "score_float": 2.23606797749979,
+   "rho_star_30": "0.951056516295153572116439333379",
+   "rho_star_upper_30": "0.951056516295153572116439333380",
+   "weights_float": [
+    0.5877852522924731,
+    0.5877852522924731,
+    0.9510565162951535
+   ],
+   "a_float": [
+    0.9510565162951535,
+    0.9510565162951535,
+    0.9510565162951535
+   ],
+   "theta_star": "pi/10",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.3141592653589793,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.36327126400268045,
+   "min_other_slack_floor4": "0.3632",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/10)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_40), degree 16",
+   "site_snapshot_minus_optimum": -2.96409173668731e-16
+  },
+  {
+   "N": 10,
+   "M": 6,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(pi/30) + cos(pi/30)) / 2",
+   "endpoint_margin_score_units": 0.01023498785292935,
+   "score_lower_30": "1.858109730072502041353906776701",
+   "score_upper_30": "1.858109730072502041353906776702",
+   "score_float": 1.858109730072502,
+   "rho_star_30": "0.994521895368273336922691944980",
+   "rho_star_upper_30": "0.994521895368273336922691944981",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9945218953682733,
+    0.9945218953682733
+   ],
+   "theta_star": "pi/30",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.10471975511965977,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     5
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.043465379073119766,
+   "min_other_slack_floor4": "0.0434",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/30)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_120), degree 32",
+   "site_snapshot_minus_optimum": -2.41353906776701e-16
+  },
+  {
+   "N": 10,
+   "M": 7,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(6pi/7) cos(pi/70) + sin(4pi/7) cos(3pi/70) + sin(4pi/7) cos(pi/70)) / (sin(6pi/7) + sin(4pi/7) + sin(4pi/7))",
+   "endpoint_margin_score_units": 0.001564046013138597,
+   "score_lower_30": "1.551712389135424138469158871009",
+   "score_upper_30": "1.551712389135424138469158871010",
+   "score_float": 1.551712389135424,
+   "rho_star_30": "0.995703427668894605937002126368",
+   "rho_star_upper_30": "0.995703427668894605937002126369",
+   "weights_float": [
+    0.4338837391175581,
+    0.9749279121818236,
+    0.9749279121818236
+   ],
+   "a_float": [
+    0.9989930665413147,
+    0.9909497617679347,
+    0.9989930665413147
+   ],
+   "theta_star": "pi/70",
+   "site_pose": {
+    "x": 0.006674514260278852,
+    "y": 0.005322747506288507,
+    "theta": 0.04487989505128276,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     5
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.0196014569666467,
+   "min_other_slack_floor4": "0.0196",
+   "center_x_exactly_zero": false,
+   "published_case": "coprime m,n>=5, mu=0 (a=2, u=3)",
+   "published_formula": "B_{1,3}",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_280), degree 96",
+   "site_snapshot_minus_optimum": -1.38469158871009e-16
+  },
+  {
+   "N": 10,
+   "M": 8,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(pi/40) + cos(pi/40)) / 2",
+   "endpoint_margin_score_units": 0.004132077520821135,
+   "score_lower_30": "1.336291167520863550276292192163",
+   "score_upper_30": "1.336291167520863550276292192164",
+   "score_float": 1.3362911675208635,
+   "rho_star_30": "0.996917333733127976197773408742",
+   "rho_star_upper_30": "0.996917333733127976197773408743",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.996917333733128,
+    0.996917333733128
+   ],
+   "theta_star": "pi/40",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.07853981633974483,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.024547413335451376,
+   "min_other_slack_floor4": "0.0245",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/40)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_160), degree 64",
+   "site_snapshot_minus_optimum": -5.0276292192163e-17
+  },
+  {
+   "N": 10,
+   "M": 9,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(8pi/9) cos(2pi/45) + sin(8pi/9) cos(pi/15) + sin(2pi/9) cos(2pi/45)) / (sin(8pi/9) + sin(8pi/9) + sin(2pi/9))",
+   "endpoint_margin_score_units": 0.00019793820517083327,
+   "score_lower_30": "1.162689902110858769885688752353",
+   "score_upper_30": "1.162689902110858769885688752354",
+   "score_float": 1.1626899021108588,
+   "rho_star_30": "0.987143741753396846751935770563",
+   "rho_star_upper_30": "0.987143741753396846751935770564",
+   "weights_float": [
+    0.3420201433256687,
+    0.3420201433256687,
+    0.6427876096865394
+   ],
+   "a_float": [
+    0.9902680687415704,
+    0.9781476007338057,
+    0.9902680687415704
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.029112123874571422,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.0033625791687176844,
+   "min_other_slack_floor4": "0.0033",
+   "center_x_exactly_zero": true,
+   "published_case": "coprime m,n>=5 (a=1, u=1, mu=2, nu=2)",
+   "published_formula": "min(B_(4, 6), B_(3, 5))",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_360), degree 96",
+   "site_snapshot_minus_optimum": 3.0114311247647e-17
+  },
+  {
+   "N": 10,
+   "M": 11,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(10pi/11) cos(pi/22) + sin(10pi/11) cos(7pi/110) + sin(2pi/11) cos(pi/22)) / (sin(10pi/11) + sin(10pi/11) + sin(2pi/11))",
+   "endpoint_margin_score_units": 8.687202568107034e-05,
+   "score_lower_30": "0.938162389185594648183070521384",
+   "score_upper_30": "0.938162389185594648183070521385",
+   "score_float": 0.9381623891855947,
+   "rho_star_30": "0.987336390666236386320904906220",
+   "rho_star_upper_30": "0.987336390666236386320904906221",
+   "weights_float": [
+    0.28173255684142967,
+    0.28173255684142967,
+    0.5406408174555976
+   ],
+   "a_float": [
+    0.9898214418809327,
+    0.9800825610923934,
+    0.9898214418809327
+   ],
+   "theta_star": "pi/110",
+   "site_pose": {
+    "x": 0.007959940784014427,
+    "y": 0.027109068750432026,
+    "theta": 0.028559933214452663,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.0024396056046474125,
+   "min_other_slack_floor4": "0.0024",
+   "center_x_exactly_zero": false,
+   "published_case": "coprime m,n>=5 (a=1, u=1, mu=2, nu=3)",
+   "published_formula": "min(B_(4, 6), B_(5, 7))",
+   "published_candidate_matched": 1,
+   "field": "Q(zeta_440), degree 160",
+   "site_snapshot_minus_optimum": 1.51816929478616e-16
+  },
+  {
+   "N": 10,
+   "M": 12,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(pi/60) + cos(pi/60)) / 2",
+   "endpoint_margin_score_units": 0.0011883328828229058,
+   "score_lower_30": "0.865913468340462308431957818099",
+   "score_upper_30": "0.865913468340462308431957818100",
+   "score_float": 0.8659134683404623,
+   "rho_star_30": "0.998629534754573873784492058439",
+   "rho_star_upper_30": "0.998629534754573873784492058440",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9986295347545738,
+    0.9986295347545738
+   ],
+   "theta_star": "pi/60",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.05235987755982988,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     5
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     11,
+     4
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.010941194159436148,
+   "min_other_slack_floor4": "0.0109",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/60)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_240), degree 64",
+   "site_snapshot_minus_optimum": -8.431957818099e-18
+  },
+  {
+   "N": 11,
+   "M": 3,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/3) cos(pi/11) + sin(2pi/3) cos(pi/33) + sin(2pi/3) cos(pi/33)) / (sin(2pi/3) + sin(2pi/3) + sin(2pi/3))",
+   "endpoint_margin_score_units": 0.02750258300753443,
+   "score_lower_30": "6.046285564707437326322591146347",
+   "score_upper_30": "6.046285564707437326322591146348",
+   "score_float": 6.046285564707437,
+   "rho_star_30": "0.983478939586888866447626206442",
+   "rho_star_upper_30": "0.983478939586888866447626206443",
+   "weights_float": [
+    0.8660254037844386,
+    0.8660254037844386,
+    0.8660254037844386
+   ],
+   "a_float": [
+    0.9594929736144974,
+    0.9954719225730846,
+    0.9954719225730846
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": -0.04256867974596869,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.10663647391816114,
+   "min_other_slack_floor4": "0.1066",
+   "center_x_exactly_zero": true,
+   "published_case": "outer triangle (Dilworth-Mane Eq. (6.1))",
+   "published_formula": "(cos(pi/11) + 2 cos(pi/33))/3",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_132), degree 40",
+   "site_snapshot_minus_optimum": -2.326322591146347e-15
+  },
+  {
+   "N": 11,
+   "M": 4,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(pi/44) + cos(3pi/44)) / 2",
+   "endpoint_margin_score_units": 0.008951580245110459,
+   "score_lower_30": "3.504385511421024728449368986997",
+   "score_upper_30": "3.504385511421024728449368986998",
+   "score_float": 3.5043855114210247,
+   "rho_star_30": "0.987299490290706530424512153088",
+   "rho_star_upper_30": "0.987299490290706530424512153089",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9974521146102535,
+    0.9771468659711595
+   ],
+   "theta_star": "pi/44",
+   "site_pose": {
+    "x": -0.01801819504527713,
+    "y": -0.01801819504527713,
+    "theta": 0.07139983303613166,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.04019714097139778,
+   "min_other_slack_floor4": "0.0401",
+   "center_x_exactly_zero": false,
+   "published_case": "outer square (Dilworth-Mane Eq. (8.1), after Dureisseix)",
+   "published_formula": "cos(pi/22) cos(pi/44)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_176), degree 80",
+   "site_snapshot_minus_optimum": 2.71550631013003e-16
+  },
+  {
+   "N": 11,
+   "M": 5,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(4pi/5) cos(4pi/55) + sin(4pi/5) cos(2pi/55) + sin(2pi/5) cos(2pi/55)) / (sin(4pi/5) + sin(4pi/5) + sin(2pi/5))",
+   "endpoint_margin_score_units": 0.002193965682825189,
+   "score_lower_30": "2.548150550204779745818673921407",
+   "score_upper_30": "2.548150550204779745818673921408",
+   "score_float": 2.5481505502047797,
+   "rho_star_30": "0.988100409892029575504520604220",
+   "rho_star_upper_30": "0.988100409892029575504520604221",
+   "weights_float": [
+    0.5877852522924731,
+    0.5877852522924731,
+    0.9510565162951535
+   ],
+   "a_float": [
+    0.9740119169423335,
+    0.9934817353485502,
+    0.9934817353485502
+   ],
+   "theta_star": "pi/55",
+   "site_pose": {
+    "x": 0.018165968105026367,
+    "y": -0.025003310067614276,
+    "theta": 0.057119866428905326,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.005514744878380433,
+   "min_other_slack_floor4": "0.0055",
+   "center_x_exactly_zero": false,
+   "published_case": "coprime m,n>=5 (a=1, u=2, mu=1, nu=1)",
+   "published_formula": "min(B_(2, 4), B_(1, 3))",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_220), degree 80",
+   "site_snapshot_minus_optimum": -7.45818673921407e-16
+  },
+  {
+   "N": 11,
+   "M": 6,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(2pi/33) + cos(pi/33)) / 2",
+   "endpoint_margin_score_units": 0.002297518781334419,
+   "score_lower_30": "2.026128596846005622051322588216",
+   "score_upper_30": "2.026128596846005622051322588217",
+   "score_float": 2.0261285968460054,
+   "rho_star_30": "0.988700309917895652562464861877",
+   "rho_star_upper_30": "0.988700309917895652562464861878",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9819286972627067,
+    0.9954719225730846
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": -0.024035605721635808,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.002243535228273557,
+   "min_other_slack_floor4": "0.0022",
+   "center_x_exactly_zero": true,
+   "published_case": "coprime m,n>=5 (a=1, u=2, mu=1, nu=1)",
+   "published_formula": "min(B_(2, 4), B_(1, 3))",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_264), degree 80",
+   "site_snapshot_minus_optimum": -2.22051322588216e-16
+  },
+  {
+   "N": 11,
+   "M": 7,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(6pi/7) cos(pi/77) + sin(4pi/7) cos(3pi/77) + sin(4pi/7) cos(pi/77)) / (sin(6pi/7) + sin(4pi/7) + sin(4pi/7))",
+   "endpoint_margin_score_units": 0.0014186359011819254,
+   "score_lower_30": "1.703261469728945601687006427170",
+   "score_upper_30": "1.703261469728945601687006427171",
+   "score_float": 1.7032614697289457,
+   "rho_star_30": "0.996448297097681989218517000820",
+   "rho_star_upper_30": "0.996448297097681989218517000821",
+   "weights_float": [
+    0.4338837391175581,
+    0.9749279121818236,
+    0.9749279121818236
+   ],
+   "a_float": [
+    0.9991677993445829,
+    0.9925185024910277,
+    0.9991677993445829
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.007740928130018527,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     7
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     6,
+     4
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.01621355922561836,
+   "min_other_slack_floor4": "0.0162",
+   "center_x_exactly_zero": true,
+   "published_case": "coprime m,n>=5, mu=0 (a=2, u=3)",
+   "published_formula": "B_{1,3}",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_308), degree 120",
+   "site_snapshot_minus_optimum": 9.831299357283e-17
+  },
+  {
+   "N": 11,
+   "M": 8,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(3pi/4) cos(3pi/88) + sin(pi/2) cos(pi/88) + sin(3pi/4) cos(pi/88)) / (sin(3pi/4) + sin(pi/2) + sin(3pi/4))",
+   "endpoint_margin_score_units": 0.0009353989580785342,
+   "score_lower_30": "1.467107011008099812940741743844",
+   "score_upper_30": "1.467107011008099812940741743845",
+   "score_float": 1.4671070110080997,
+   "rho_star_30": "0.997871259944402012020565049058",
+   "rho_star_upper_30": "0.997871259944402012020565049059",
+   "weights_float": [
+    0.7071067811865476,
+    1.0,
+    0.7071067811865476
+   ],
+   "a_float": [
+    0.9942703017718973,
+    0.9993628256569916,
+    0.9993628256569916
+   ],
+   "theta_star": "pi/88",
+   "site_pose": {
+    "x": 0.006390738459331587,
+    "y": -0.0026471305434344816,
+    "theta": 0.03569991651806583,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     7,
+     4
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.0173610137807906,
+   "min_other_slack_floor4": "0.0173",
+   "center_x_exactly_zero": false,
+   "published_case": "coprime m,n>=5, mu=0 (a=3, u=4)",
+   "published_formula": "B_{1,3}",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_352), degree 160",
+   "site_snapshot_minus_optimum": -1.12940741743844e-16
+  },
+  {
+   "N": 11,
+   "M": 9,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(8pi/9) cos(pi/99) + sin(8pi/9) cos(pi/33) + sin(2pi/9) cos(pi/99)) / (sin(8pi/9) + sin(8pi/9) + sin(2pi/9))",
+   "endpoint_margin_score_units": 0.0006497416885630956,
+   "score_lower_30": "1.289909119400276966624398088600",
+   "score_upper_30": "1.289909119400276966624398088601",
+   "score_float": 1.289909119400277,
+   "rho_star_30": "0.998459104861648894894438601100",
+   "rho_star_upper_30": "0.998459104861648894894438601101",
+   "weights_float": [
+    0.3420201433256687,
+    0.3420201433256687,
+    0.6427876096865394
+   ],
+   "a_float": [
+    0.9994965423831851,
+    0.9954719225730846,
+    0.9994965423831851
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.010602900573701163,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.015596844970730769,
+   "min_other_slack_floor4": "0.0155",
+   "center_x_exactly_zero": true,
+   "published_case": "coprime m,n>=5, mu=0 (a=4, u=5)",
+   "published_formula": "B_{1,3}",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_396), degree 120",
+   "site_snapshot_minus_optimum": 3.33756019114e-17
+  },
+  {
+   "N": 11,
+   "M": 10,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(2pi/55) + cos(3pi/55)) / 2",
+   "endpoint_margin_score_units": 0.0004655332641137164,
+   "score_lower_30": "1.141086887323849497283038021477",
+   "score_upper_30": "1.141086887323849497283038021478",
+   "score_float": 1.1410868873238496,
+   "rho_star_30": "0.989417785598121610378764699236",
+   "rho_star_upper_30": "0.989417785598121610378764699237",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9934817353485502,
+    0.985353835847693
+   ],
+   "theta_star": "0",
+   "site_pose": {
+    "x": -0.0,
+    "y": -0.023339896881233144,
+    "theta": 0.0,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     3
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.0016882402471796532,
+   "min_other_slack_floor4": "0.0016",
+   "center_x_exactly_zero": true,
+   "published_case": "coprime m,n>=5 (a=1, u=1, mu=2, nu=3)",
+   "published_formula": "min(B_(4, 6), B_(5, 7))",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_440), degree 160",
+   "site_snapshot_minus_optimum": 1.02716961978523e-16
+  },
+  {
+   "N": 11,
+   "M": 12,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(5pi/132) + cos(7pi/132)) / 2",
+   "endpoint_margin_score_units": 0.00026660829674890506,
+   "score_lower_30": "0.941129228153501348343546347048",
+   "score_upper_30": "0.941129228153501348343546347049",
+   "score_float": 0.9411292281535013,
+   "rho_star_30": "0.989541119195737420612592272727",
+   "rho_star_upper_30": "0.989541119195737420612592272728",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9929278846732883,
+    0.9861543537181866
+   ],
+   "theta_star": "pi/132",
+   "site_pose": {
+    "x": -0.006010603665264452,
+    "y": -0.022431878262926655,
+    "theta": 0.02379994434537722,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     9,
+     3
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.0013418199434730611,
+   "min_other_slack_floor4": "0.0013",
+   "center_x_exactly_zero": false,
+   "published_case": "coprime m,n>=5 (a=1, u=1, mu=2, nu=3)",
+   "published_formula": "min(B_(4, 6), B_(5, 7))",
+   "published_candidate_matched": 1,
+   "field": "Q(zeta_528), degree 160",
+   "site_snapshot_minus_optimum": 5.1656453652952e-17
+  },
+  {
+   "N": 12,
+   "M": 3,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/3) cos(pi/12) + sin(2pi/3) cos(pi/12) + sin(2pi/3) cos(pi/12)) / (sin(2pi/3) + sin(2pi/3) + sin(2pi/3))",
+   "endpoint_margin_score_units": 0.22802881476470863,
+   "score_lower_30": "6.464101615137754587054892683011",
+   "score_upper_30": "6.464101615137754587054892683012",
+   "score_float": 6.464101615137754,
+   "rho_star_30": "0.965925826289068286749743199728",
+   "rho_star_upper_30": "0.965925826289068286749743199729",
+   "weights_float": [
+    0.8660254037844386,
+    0.8660254037844386,
+    0.8660254037844386
+   ],
+   "a_float": [
+    0.9659258262890683,
+    0.9659258262890683,
+    0.9659258262890683
+   ],
+   "theta_star": "pi/12",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.2617993877991494,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.25881904510252074,
+   "min_other_slack_floor4": "0.2588",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/12)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_48), degree 16",
+   "site_snapshot_minus_optimum": -1.587054892683011e-15
+  },
+  {
+   "N": 12,
+   "M": 4,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(pi/12) + cos(pi/12)) / 2",
+   "endpoint_margin_score_units": 0.13165249758739583,
+   "score_lower_30": "3.732050807568877293527446341505",
+   "score_upper_30": "3.732050807568877293527446341506",
+   "score_float": 3.732050807568877,
+   "rho_star_30": "0.965925826289068286749743199728",
+   "rho_star_upper_30": "0.965925826289068286749743199729",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9659258262890683,
+    0.9659258262890683
+   ],
+   "theta_star": "pi/12",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.2617993877991494,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.25881904510252074,
+   "min_other_slack_floor4": "0.2588",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/12)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_48), degree 16",
+   "site_snapshot_minus_optimum": 3.06472553658495e-16
+  },
+  {
+   "N": 12,
+   "M": 5,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/5) cos(pi/60) + sin(4pi/5) cos(pi/20) + sin(4pi/5) cos(pi/60)) / (sin(2pi/5) + sin(4pi/5) + sin(4pi/5))",
+   "endpoint_margin_score_units": 0.003835444486957302,
+   "score_lower_30": "2.794808665429690819976576796080",
+   "score_upper_30": "2.794808665429690819976576796081",
+   "score_float": 2.7948086654296906,
+   "rho_star_30": "0.995605463064408089799215922383",
+   "rho_star_upper_30": "0.995605463064408089799215922384",
+   "weights_float": [
+    0.9510565162951535,
+    0.5877852522924731,
+    0.5877852522924731
+   ],
+   "a_float": [
+    0.9986295347545738,
+    0.9876883405951378,
+    0.9986295347545738
+   ],
+   "theta_star": "pi/60",
+   "site_pose": {
+    "x": 0.0179800053979303,
+    "y": 0.005842057892161529,
+    "theta": 0.05235987755982988,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.03946573833354896,
+   "min_other_slack_floor4": "0.0394",
+   "center_x_exactly_zero": false,
+   "published_case": "coprime m,n>=5, mu=0 (a=2, u=5)",
+   "published_formula": "B_{1,3}",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_240), degree 64",
+   "site_snapshot_minus_optimum": -2.1997657679608e-16
+  },
+  {
+   "N": 12,
+   "M": 6,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/3) cos(pi/12) + sin(2pi/3) cos(pi/12) + sin(2pi/3) cos(pi/12)) / (sin(2pi/3) + sin(2pi/3) + sin(2pi/3))",
+   "endpoint_margin_score_units": 0.07600960492156955,
+   "score_lower_30": "2.154700538379251529018297561003",
+   "score_upper_30": "2.154700538379251529018297561004",
+   "score_float": 2.1547005383792515,
+   "rho_star_30": "0.965925826289068286749743199728",
+   "rho_star_upper_30": "0.965925826289068286749743199729",
+   "weights_float": [
+    0.8660254037844386,
+    0.8660254037844386,
+    0.8660254037844386
+   ],
+   "a_float": [
+    0.9659258262890683,
+    0.9659258262890683,
+    0.9659258262890683
+   ],
+   "theta_star": "pi/12",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.2617993877991494,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.25881904510252074,
+   "min_other_slack_floor4": "0.2588",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/12)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_48), degree 16",
+   "site_snapshot_minus_optimum": 4.70981702438997e-16
+  },
+  {
+   "N": 12,
+   "M": 7,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/7) cos(pi/84) + sin(6pi/7) cos(pi/84) + sin(6pi/7) cos(pi/28)) / (sin(2pi/7) + sin(6pi/7) + sin(6pi/7))",
+   "endpoint_margin_score_units": 0.0012992377295621164,
+   "score_lower_30": "1.856625295439695468828583479161",
+   "score_upper_30": "1.856625295439695468828583479162",
+   "score_float": 1.8566252954396956,
+   "rho_star_30": "0.997830797787416872555387841621",
+   "rho_star_upper_30": "0.997830797787416872555387841622",
+   "weights_float": [
+    0.7818314824680298,
+    0.4338837391175581,
+    0.4338837391175581
+   ],
+   "a_float": [
+    0.9993007047883985,
+    0.9993007047883985,
+    0.9937122098932426
+   ],
+   "theta_star": "pi/84",
+   "site_pose": {
+    "x": -0.01244128567780503,
+    "y": 0.0028396422689826316,
+    "theta": 0.037399912542735635,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     6
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     6,
+     4
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.02121585649788859,
+   "min_other_slack_floor4": "0.0212",
+   "center_x_exactly_zero": false,
+   "published_case": "coprime m,n>=5, mu=0 (a=3, u=5)",
+   "published_formula": "B_{1,3}",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_336), degree 96",
+   "site_snapshot_minus_optimum": -3.68828583479161e-16
+  },
+  {
+   "N": 12,
+   "M": 8,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(pi/24) + cos(pi/24)) / 2",
+   "endpoint_margin_score_units": 0.013691629399011113,
+   "score_lower_30": "1.586706680582470329159553923002",
+   "score_upper_30": "1.586706680582470329159553923003",
+   "score_float": 1.5867066805824703,
+   "rho_star_30": "0.991444861373810411144557526928",
+   "rho_star_upper_30": "0.991444861373810411144557526929",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9914448613738104,
+    0.9914448613738104
+   ],
+   "theta_star": "pi/24",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.1308996938995747,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     7,
+     4
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.06756532886252366,
+   "min_other_slack_floor4": "0.0675",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/24)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_96), degree 32",
+   "site_snapshot_minus_optimum": 4.70840446076998e-16
+  },
+  {
+   "N": 12,
+   "M": 9,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/3) cos(pi/36) + sin(2pi/3) cos(pi/36) + sin(2pi/3) cos(pi/36)) / (sin(2pi/3) + sin(2pi/3) + sin(2pi/3))",
+   "endpoint_margin_score_units": 0.005351293319440178,
+   "score_lower_30": "1.400921703793388909194336578047",
+   "score_upper_30": "1.400921703793388909194336578048",
+   "score_float": 1.400921703793389,
+   "rho_star_30": "0.996194698091745532295010402473",
+   "rho_star_upper_30": "0.996194698091745532295010402474",
+   "weights_float": [
+    0.8660254037844386,
+    0.8660254037844386,
+    0.8660254037844386
+   ],
+   "a_float": [
+    0.9961946980917455,
+    0.9961946980917455,
+    0.9961946980917455
+   ],
+   "theta_star": "pi/36",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.08726646259971647,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     4,
+     11
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.030268871802677247,
+   "min_other_slack_floor4": "0.0302",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/36)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_144), degree 48",
+   "site_snapshot_minus_optimum": 4.90805663421953e-16
+  },
+  {
+   "N": 12,
+   "M": 10,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(cos(pi/60) + cos(pi/60)) / 2",
+   "endpoint_margin_score_units": 0.0017204728928090593,
+   "score_lower_30": "1.253672831352643386052440435251",
+   "score_upper_30": "1.253672831352643386052440435252",
+   "score_float": 1.2536728313526433,
+   "rho_star_30": "0.998629534754573873784492058439",
+   "rho_star_upper_30": "0.998629534754573873784492058440",
+   "weights_float": [
+    1.0,
+    1.0
+   ],
+   "a_float": [
+    0.9986295347545738,
+    0.9986295347545738
+   ],
+   "theta_star": "pi/60",
+   "site_pose": {
+    "x": 0.0,
+    "y": 0.0,
+    "theta": 0.05235987755982988,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.010941194159436148,
+   "min_other_slack_floor4": "0.0109",
+   "center_x_exactly_zero": true,
+   "published_case": "common divisor (Dilworth-Mane Eq. (3.1), Thm 4.5)",
+   "published_formula": "cos(pi/60)",
+   "published_candidate_matched": 0,
+   "field": "Q(zeta_240), degree 64",
+   "site_snapshot_minus_optimum": 1.13947559564749e-16
+  },
+  {
+   "N": 12,
+   "M": 11,
+   "P": 1,
+   "role": "extension",
+   "page_closed_forms_checked": false,
+   "certificate_formula_rho": "(sin(2pi/11) cos(5pi/132) + sin(10pi/11) cos(7pi/132) + sin(10pi/11) cos(5pi/132)) / (sin(2pi/11) + sin(10pi/11) + sin(10pi/11))",
+   "endpoint_margin_score_units": 7.234391061100344e-05,
+   "score_lower_30": "1.124501605726074981813754391960",
+   "score_upper_30": "1.124501605726074981813754391961",
+   "score_float": 1.124501605726075,
+   "rho_star_30": "0.991199495991544953247475158481",
+   "rho_star_upper_30": "0.991199495991544953247475158482",
+   "weights_float": [
+    0.5406408174555976,
+    0.28173255684142967,
+    0.28173255684142967
+   ],
+   "a_float": [
+    0.9929278846732883,
+    0.9861543537181866,
+    0.9929278846732883
+   ],
+   "theta_star": "pi/132",
+   "site_pose": {
+    "x": -0.00661000884388623,
+    "y": 0.022511622768568416,
+    "theta": 0.02379994434537722,
+    "container_phi": 0.0,
+    "container_center": [
+     0.0,
+     0.0
+    ]
+   },
+   "tight": [
+    [
+     3,
+     9
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     9,
+     4
+    ]
+   ],
+   "min_other_slack_circumradius_units": 0.0017005498238937692,
+   "min_other_slack_floor4": "0.0017",
+   "center_x_exactly_zero": false,
+   "published_case": "coprime m,n>=5 (a=1, u=1, mu=2, nu=3)",
+   "published_formula": "min(B_(4, 6), B_(5, 7))",
+   "published_candidate_matched": 1,
+   "field": "Q(zeta_528), degree 160",
+   "site_snapshot_minus_optimum": 1.818624560804e-17
+  }
+ ]
+}

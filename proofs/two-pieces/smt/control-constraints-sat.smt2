@@ -1,0 +1,37 @@
+; Lemma 7 of docs/proofs/two-pieces-4-5.md for the pair (X, Y) = (-, -):
+; CONTROL (must be sat): the constraints alone; T_XY(delta) >= 0 for 0 <= delta <= 36 deg. The negation must be unsat.
+(set-logic QF_NRA)
+(declare-const r5 Real)
+(declare-const s36 Real)
+(declare-const c Real)
+(declare-const s Real)
+(assert (= (* r5 r5) 5.0))
+(assert (> r5 0.0))
+(define-fun c36 () Real (/ (+ 1.0 r5) 4.0))
+(assert (= (* s36 s36) (- 1.0 (* c36 c36))))
+(assert (> s36 0.0))
+(define-fun c72 () Real (- (* 2.0 c36 c36) 1.0))
+(define-fun s72 () Real (* 2.0 s36 c36))
+(define-fun c18 () Real s72)
+(define-fun s18 () Real c72)
+(define-fun c54 () Real s36)
+(define-fun s54 () Real c36)
+(define-fun D () Real (* 4.0 s36 s72 c36))
+; delta in [0, 36 deg]
+(assert (= (+ (* c c) (* s s)) 1.0))
+(assert (>= s 0.0))
+(assert (>= c c36))
+; gamma2 = delta, gamma1 = delta - 36 deg
+(define-fun cg2 () Real c)
+(define-fun sg2 () Real s)
+(define-fun cg1 () Real (+ (* c c36) (* s s36)))
+(define-fun sg1 () Real (- (* s c36) (* c s36)))
+(define-fun DGe ((cg Real) (sg Real)) Real
+  (+ D (* 4.0 s36 c36 (- (* s36 s36) (* sg sg)))))
+(define-fun DGm ((cg Real) (sg Real)) Real
+  (+ (* 2.0 s36 s72 c36 (+ (- (* c54 cg) (* s54 sg)) (+ (* s54 cg) (* c54 sg))))
+     (* 2.0 s36 c36 (+ (* (- (* s36 cg) (* c36 sg)) (+ c18 s18)) (+ (* s36 cg) (* c36 sg))))))
+(define-fun DGp ((cg Real) (sg Real)) Real (DGm cg (- sg)))
+(define-fun DW () Real (* 2.0 (+ (* 4.0 c36) s36) c72 (+ cg2 cg1)))
+(assert true)
+(check-sat-using (then simplify purify-arith qfnra-nlsat))
