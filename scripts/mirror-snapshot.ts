@@ -27,6 +27,10 @@
  * - Whatever bytes the server returns are taken; the fingerprint of the header is what is recorded. A
  *   file that cannot be fetched (after a few tries) is left for the next run, with its piece shape's file.
  * - Files are fetched one at a time: the server generates each from its database and shares its CPU.
+ *   It answers only once a file is whole (its length and fingerprint are headers), which can take
+ *   longer than the 5 minutes fetch waits for an answer, so files are read with node:http, which
+ *   waits up to FILE_TIMEOUT_MS. A file larger than a release may hold (2 GiB) is left out, the
+ *   release keeping what it had.
  * - The release's manifest is written last, from a fresh listing of the release, even after a
  *   failure: it lists exactly the files the release holds. Files that left the snapshot are
  *   deleted only after it; files of the old layout, one per pair, before the uploads.
@@ -36,6 +40,8 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { request as httpRequest } from "node:http";
+import { request as httpsRequest } from "node:https";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -423,6 +429,37 @@ export interface Fetched {
 }
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+/**
+ * How long a file may take to come, or stall once it has begun. From the copy of 2026-12-09, a
+ * server on a Mac took 743 s before the first byte of space-surface.json.gz (4.3 GB) and 1950 s
+ * before space-polyhedra.json.gz (12.3 GB), about 6 MB a second: a file a release can hold comes
+ * well within this.
+ */
+const FILE_TIMEOUT_MS = 60 * 60_000;
+/** GitHub: "Each file included in a release must be under 2 GiB." */
+const MAX_FILE_BYTES = 2 * 1024 ** 3 - 1;
+
+/**
+ * GET `url`, as fetch would answer it but waiting up to `timeout` ms for the answer and between its
+ * chunks (fetch gives up after 5 minutes, and the server goes on generating the file it was asked
+ * for, so a second try waits behind the first). The body is read as it comes, not before; no
+ * redirects are followed and nothing is decoded: the snapshot's files come as they are, gzipped.
+ */
+export function download(url: string, timeout = FILE_TIMEOUT_MS): Promise<Response> {
+  return new Promise((resolve, reject) => {
+    const req = (url.startsWith("https:") ? httpsRequest : httpRequest)(url, (res) => {
+      const headers = new Headers();
+      for (const [k, v] of Object.entries(res.headers)) if (v !== undefined) headers.set(k, ([] as string[]).concat(v).join(", "));
+      const status = res.statusCode ?? 500;
+      const body = status === 204 || status === 304 ? null : (Readable.toWeb(res) as ReadableStream<Uint8Array>);
+      resolve(new Response(body, { status, headers }));
+    });
+    req.setTimeout(timeout, () => req.destroy(new Error(`no answer for ${timeout / 1000} s`)));
+    req.on("error", reject);
+    req.end();
+  });
+}
+
 /** Tries at one file; a refused (429) or failed (5xx, network) request is made again after a wait. */
 const TRIES = 4;
 
@@ -430,12 +467,24 @@ const TRIES = 4;
  * The site's file, generated for this request. The `x-snapshot-fingerprint` header says which records the bytes hold;
  * null when it cannot be fetched (after a few tries), has no fingerprint or is not a snapshot file.
  */
-export async function fetchFile(file: string, wait_: (ms: number) => Promise<void> = sleep): Promise<Fetched | null> {
+export async function fetchFile(
+  file: string,
+  wait_: (ms: number) => Promise<void> = sleep,
+  get: (url: string) => Promise<Response> = download,
+): Promise<Fetched | null> {
   for (let attempt = 1; attempt <= TRIES; attempt++) {
     let wait = attempt * 5000;
+    const started = Date.now();
     try {
-      const r = await fetch(`${SOURCE}/api/snapshot/${file}`);
+      const r = await get(`${SOURCE}/api/snapshot/${file}`);
       if (r.ok) {
+        const length = Number(r.headers.get("content-length"));
+        if (length > MAX_FILE_BYTES) {
+          await r.body?.cancel();
+          // another try would get as large a file
+          console.log(`${file}: ${(length / 1e9).toFixed(1)} GB, more than a release can hold in one file (2 GiB)`);
+          return null;
+        }
         const bytes = Buffer.from(await r.arrayBuffer());
         const fingerprint = r.headers.get("x-snapshot-fingerprint") ?? "";
         try {
@@ -452,7 +501,9 @@ export async function fetchFile(file: string, wait_: (ms: number) => Promise<voi
       if (r.status !== 429 && r.status < 500) return null;
       wait = Math.min(Math.max(Number(r.headers.get("retry-after")) || 0, wait / 1000), 120) * 1000;
     } catch (e) {
-      console.log(`${file}: ${(e as Error).message}`);
+      const cause = (e as Error & { cause?: { code?: string; message?: string } }).cause;
+      const why = cause ? ` (${cause.code ?? cause.message})` : "";
+      console.log(`${file}: ${(e as Error).message}${why} after ${Math.round((Date.now() - started) / 1000)} s`);
     }
     if (attempt < TRIES) await wait_(wait);
   }

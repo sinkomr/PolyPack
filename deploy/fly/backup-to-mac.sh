@@ -131,9 +131,15 @@ print ok > ${(q)DEST}/.write-check && rm ${(q)DEST}/.write-check && print ok > $
       exit 1
     fi
   fi
+  # launch.sh always exits 0: a run that fails says so in the log, and an applet whose script exits
+  # with an error stays open on an error message nobody sees, so launchd counts the job as still
+  # running and starts no later one.
   print -r -- "#!/bin/zsh
 # Started by \"PolyPack Backup.app\" (backup-to-mac.sh install), which launchd starts every Sunday at 04:00.
-exec /bin/zsh ${(q)SCRIPTS}/backup-to-mac.sh >> ${(q)LOG} 2>&1" > "$SCRIPTS/launch.sh"
+/bin/zsh ${(q)SCRIPTS}/backup-to-mac.sh >> ${(q)LOG} 2>&1
+rc=\$?
+((rc == 0)) || print \"\$(date '+%Y-%m-%d %H:%M:%S') the backup failed (status \$rc)\" >> ${(q)LOG}
+exit 0" > "$SCRIPTS/launch.sh"
   # The settings given to `install`, for the scheduled runs
   envs=""
   for v in POLYPACK_APP POLYPACK_BACKUP_DIR POLYPACK_BACKUP_SHARE POLYPACK_BACKUP_KEEP POLYPACK_MIRROR POLYPACK_BACKUP_FLOOR_GB; do
@@ -203,11 +209,23 @@ fi
 
 # On the server, at low CPU priority: the deployed binary's `backup-dump` subcommand, whose gzipped
 # stream comes back on stdout.
-started=$SECONDS
+# flyctl reaches the server through a WireGuard tunnel its agent keeps; an agent left over from
+# before the Mac slept can fail to open it ("tunnel unavailable"), which a restart of the agent
+# mends, so that failure is tried once more after one.
 dump="$incoming/dump.ndjson.gz"
-guarded fly ssh console -q -a "$APP" -C "nice -n 10 /app/polypack-server backup-dump" \
-  > "$dump" 2> "$work/dump.err" ||
-  { print -u2 "The dump failed: $(tail -3 "$work/dump.err")"; exit 1; }
+stream_dump() {
+  started=$SECONDS
+  guarded fly ssh console -q -a "$APP" -C "nice -n 10 /app/polypack-server backup-dump" \
+    > "$dump" 2> "$work/dump.err"
+}
+if ! stream_dump; then
+  grep -q 'tunnel unavailable' "$work/dump.err" ||
+    { print -u2 "The dump failed: $(tail -3 "$work/dump.err")"; exit 1; }
+  print "The tunnel to Fly was unavailable; restarting the fly agent and trying once more."
+  fly agent restart > /dev/null 2>&1 || true
+  sleep 10
+  stream_dump || { print -u2 "The dump failed: $(tail -3 "$work/dump.err")"; exit 1; }
+fi
 print "streamed $(du -h "$dump" | cut -f1) in $((SECONDS - started)) s: $(tail -1 "$work/dump.err")"
 
 # Here: rebuild the database from the stream (which checks every table's row count against the
