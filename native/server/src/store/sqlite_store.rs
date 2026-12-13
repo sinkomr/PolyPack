@@ -187,6 +187,38 @@ fn to_entry(r: &Row) -> Result<LeaderboardEntry> {
 }
 
 /// A row of SPACE_LEADER_COLUMNS.
+/// Rows ordered by space, problem, score and id, folded into the leader of each problem: the
+/// smallest score, then the earliest entry within the tie tolerance of it. Holds one problem's
+/// leader besides those already found.
+#[derive(Default)]
+struct SpaceLeaders {
+    out: Vec<SpaceLeader>,
+    first: Option<SpaceLeader>,
+    leader: Option<SpaceLeader>,
+}
+
+impl SpaceLeaders {
+    fn push(&mut self, r: SpaceLeader) {
+        match &self.first {
+            Some(f) if r.space == f.space && r.problem == f.problem => {
+                if r.score <= f.score * (1.0 + SCORE_TIE) && r.id < self.leader.as_ref().expect("a leader").id {
+                    self.leader = Some(r);
+                }
+            }
+            _ => {
+                self.out.extend(self.leader.take());
+                self.first = Some(r.clone());
+                self.leader = Some(r);
+            }
+        }
+    }
+
+    fn finish(mut self) -> Vec<SpaceLeader> {
+        self.out.extend(self.leader);
+        self.out
+    }
+}
+
 fn to_space_leader(r: &Row) -> Result<SpaceLeader> {
     Ok(SpaceLeader {
         id: r.num("id")?,
@@ -955,35 +987,31 @@ impl SqliteStore {
     /// The leaders of the rows read in (space, problem, score, id) order: per problem the earliest
     /// within the tie tolerance of its first.
     fn space_leaders_from_rows(rows: &[Row]) -> Result<Vec<SpaceLeader>> {
-        let mut out = Vec::new();
-        let mut first: Option<SpaceLeader> = None;
-        let mut leader: Option<SpaceLeader> = None;
+        let mut leaders = SpaceLeaders::default();
         for row in rows {
-            let r = to_space_leader(row)?;
-            match &first {
-                Some(f) if r.space == f.space && r.problem == f.problem => {
-                    if r.score <= f.score * (1.0 + SCORE_TIE) && r.id < leader.as_ref().expect("a leader").id {
-                        leader = Some(r);
-                    }
-                }
-                _ => {
-                    out.extend(leader.take());
-                    first = Some(r.clone());
-                    leader = Some(r);
-                }
-            }
+            leaders.push(to_space_leader(row)?);
         }
-        out.extend(leader);
-        Ok(out)
+        Ok(leaders.finish())
+    }
+
+    /// The leaders of a read ordered by space, problem, score and id, taken one row at a time: a
+    /// space can hold over a million entries, and the rows of all of them at once held more memory
+    /// than the server has (the snapshot build reads every space this way).
+    fn space_leaders_of_query(&self, sql: &str, params: &[Param<'_>]) -> Result<Vec<SpaceLeader>> {
+        let mut leaders = SpaceLeaders::default();
+        self.db.prepare(sql)?.each(params, |row| {
+            leaders.push(to_space_leader(row)?);
+            Ok(())
+        })?;
+        Ok(leaders.finish())
     }
 
     /// SpaceStore.spaceBest. The leader of every problem of one space that has an entry, by problem id.
     pub fn space_best(&self, space: &str) -> Result<Vec<SpaceLeader>> {
-        let rows = self
-            .db
-            .prepare("SELECT id, space, problem, score, name, created_at FROM space_entries WHERE space = ? ORDER BY space, problem, score, id")?
-            .all(&[space.into()])?;
-        Self::space_leaders_from_rows(&rows)
+        self.space_leaders_of_query(
+            "SELECT id, space, problem, score, name, created_at FROM space_entries WHERE space = ? ORDER BY space, problem, score, id",
+            &[space.into()],
+        )
     }
 
     /// SpaceStore.spaceLeadersOf. The leader of each of the given space problems that has an entry,
@@ -1044,11 +1072,10 @@ impl SqliteStore {
 
     /// SpaceStore.spaceLeaders. The leader of every space problem that has an entry, by space and problem id.
     pub fn space_leaders(&self) -> Result<Vec<SpaceLeader>> {
-        let rows = self
-            .db
-            .prepare("SELECT id, space, problem, score, name, created_at FROM space_entries ORDER BY space, problem, score, id")?
-            .all(&[])?;
-        Self::space_leaders_from_rows(&rows)
+        self.space_leaders_of_query(
+            "SELECT id, space, problem, score, name, created_at FROM space_entries ORDER BY space, problem, score, id",
+            &[],
+        )
     }
 
     /// SpaceStore.spaceRemove. Deletes an entry and prunes its problem; its space and problem, or
