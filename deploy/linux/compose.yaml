@@ -1,0 +1,86 @@
+# PolyPack on a Linux machine at home (docs/HOSTING_LINUX.md): the server, and the Cloudflare Tunnel
+# through which it is reached. install.sh copies this file to /srv/polypack, where the settings
+# files it names are.
+#
+# The server has no route out of its container: its only network is an internal one, shared with
+# the tunnel. The tunnel connects out to Cloudflare and nothing connects in, so no port is opened on
+# this machine or on the router. Both containers run without root, with a read-only file system
+# and no capabilities; the server can write only below /data.
+name: polypack
+
+services:
+  polypack:
+    # CI publishes this image from main once the tests have passed (.github/workflows/ci.yml, job
+    # `publish`); update.sh pulls it. POLYPACK_IMAGE in .env names another, such as an earlier one
+    # by its digest.
+    image: ${POLYPACK_IMAGE:-ghcr.io/sinkomr/polypack:main}
+    restart: unless-stopped
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 1024
+    # ADMIN_TOKEN, and SUBMIT_KEY and MAINTENANCE when used
+    env_file: polypack.env
+    environment:
+      # the visitor's address as Cloudflare reports it; only the tunnel can reach the server, so
+      # nobody else can set this header
+      CLIENT_IP_HEADER: cf-connecting-ip
+      SNAPSHOT_DIR: /data/snapshot
+      # SQLite writes a large sort to a temporary file. The file system is read-only, so it is
+      # given a folder on the database's disk (install.sh makes it); without that folder it uses
+      # the small /tmp below, in memory.
+      SQLITE_TMPDIR: /data/tmp
+    volumes:
+      - ${POLYPACK_DATA:-./data}:/data
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    networks: [inner]
+    # the server finishes the answers under way before it stops
+    stop_grace_period: 20s
+    # The image holds no curl: bash asks the server itself.
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /api/health HTTP/1.0\r\n\r\n' >&3 && grep -q '"ok":true' <&3
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+      start_interval: 2s
+    logging:
+      driver: local
+      options: { max-size: "50m", max-file: "10" }
+
+  cloudflared:
+    image: cloudflare/cloudflared:${CLOUDFLARED_TAG:-latest}
+    restart: unless-stopped
+    # The tunnel's token decides which tunnel this is; where the tunnel sends requests
+    # (http://polypack:8080) is set in Cloudflare's dashboard.
+    command: tunnel --no-autoupdate run
+    # TUNNEL_TOKEN
+    env_file: cloudflared.env
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+    # public resolvers, so that the container needs nothing on the home network
+    dns: [1.1.1.1, 1.0.0.1]
+    networks: [inner, outside]
+    depends_on:
+      polypack:
+        condition: service_started
+    logging:
+      driver: local
+      options: { max-size: "20m", max-file: "5" }
+
+networks:
+  # no route to anywhere: the server and the tunnel only
+  inner:
+    internal: true
+  # the tunnel's way out; firewall.nft names this bridge
+  outside:
+    driver_opts:
+      com.docker.network.bridge.name: pp-outside

@@ -1,0 +1,19 @@
+# The host firewall of a machine that serves PolyPack (deploy/linux/firewall.nft), loaded before
+# the network comes up.
+[Unit]
+Description=PolyPack host firewall
+Documentation=https://github.com/sinkomr/PolyPack/blob/main/docs/HOSTING_LINUX.md
+DefaultDependencies=no
+Wants=network-pre.target
+Before=network-pre.target shutdown.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /srv/polypack/firewall.nft
+ExecReload=/usr/sbin/nft -f /srv/polypack/firewall.nft
+ExecStop=/usr/sbin/nft delete table inet polypack_guard
+
+[Install]
+WantedBy=sysinit.target

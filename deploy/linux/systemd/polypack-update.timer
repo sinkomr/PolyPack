@@ -1,0 +1,10 @@
+[Unit]
+Description=PolyPack: start after boot, then look for a new image every five minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=5min
+RandomizedDelaySec=30s
+
+[Install]
+WantedBy=timers.target

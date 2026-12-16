@@ -1,0 +1,73 @@
+#!/usr/sbin/nft -f
+# The host firewall of a machine that serves PolyPack from home (docs/HOSTING_LINUX.md, "Keeping
+# it apart from the home network"). install.sh fills in the two @...@ values and loads it at boot
+# (polypack-firewall.service).
+#
+# What it enforces:
+#   in    nothing new comes in but SSH from the home network (and ping). The site itself comes in
+#         through the tunnel's outgoing connection, which needs no opening here.
+#   out   this machine and its containers start no connection to a private address, so a break-in
+#         through the site finds no way to the other machines at home. The exceptions are DNS and
+#         DHCP at the addresses named below. The internet stays reachable (Cloudflare, the image
+#         registry, the system's updates).
+#
+# It is a table of its own beside Docker's: a packet must pass both, and Docker's rules are not
+# touched. IPv6 is switched off on this machine (install.sh), so only IPv4 is filtered; with IPv6
+# on, the home network's own IPv6 addresses would need rules that no fixed list can give.
+#
+# A firewall on the machine it guards stops a break-in that has the site's or the tunnel's rights,
+# not one that has become root here. A separate network on the router stops that one too.
+
+# the network interface that leads to the home network
+define LAN_IF = "@LAN_IF@"
+# the home network's DNS and DHCP servers (usually the router)
+define LAN_SERVICES = { @LAN_SERVICES@ }
+
+table inet polypack_guard
+delete table inet polypack_guard
+
+table inet polypack_guard {
+  set private4 {
+    type ipv4_addr
+    flags interval
+    # private networks, link-local addresses, carrier-grade NAT, multicast and broadcast
+    elements = { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16, 100.64.0.0/10, 224.0.0.0/4, 255.255.255.255 }
+  }
+
+  chain input {
+    type filter hook input priority filter; policy drop;
+    ct state established,related accept
+    ct state invalid drop
+    iifname "lo" accept
+    meta nfproto ipv6 drop
+    icmp type echo-request limit rate 5/second accept
+    # the answers of the DHCP server
+    iifname $LAN_IF udp sport 67 udp dport 68 accept
+    # SSH, from the home network only
+    iifname $LAN_IF ip saddr @private4 tcp dport 22 accept
+  }
+
+  # through this machine: from its containers, and to them
+  chain forward {
+    type filter hook forward priority filter - 10; policy accept;
+    meta nfproto ipv6 drop
+    oifname $LAN_IF ip daddr @private4 ct state new counter drop
+    # no container publishes a port, so nothing new goes in to one either
+    iifname $LAN_IF ct state new counter drop
+  }
+
+  # from this machine itself
+  chain output {
+    type filter hook output priority filter; policy accept;
+    oifname $LAN_IF ip daddr @private4 ct state new jump home
+  }
+
+  chain home {
+    ip daddr $LAN_SERVICES udp dport { 53, 67 } accept
+    ip daddr $LAN_SERVICES tcp dport 53 accept
+    ip daddr $LAN_SERVICES icmp type echo-request accept
+    # asking for an address before one is known
+    ip daddr 255.255.255.255 udp sport 68 udp dport 67 accept
+    counter reject with icmpx type admin-prohibited
+  }
+}

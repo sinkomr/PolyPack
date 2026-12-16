@@ -44,7 +44,7 @@ use crate::app::{Log, SpaceMoves, StoreHandle};
 use crate::clock::Clock;
 use crate::hono::{self, Handled, Req, Res, ResBody, Thrown};
 use crate::js;
-use crate::limits::{address_key, sanitize_text, SubmitLimits, Submitter, MAX_BODY_BYTES, MAX_NAME_LENGTH, MAX_NOTE_LENGTH, OVERLOAD_RETRY_S, SUBMIT_KEY_HEADER};
+use crate::limits::{address_key, sanitize_text, SubmitLimits, Submitter, MAINTENANCE_REASON, MAX_BODY_BYTES, MAX_NAME_LENGTH, MAX_NOTE_LENGTH, OVERLOAD_RETRY_S, SUBMIT_KEY_HEADER};
 use crate::load::{LoadStats, SubmissionLine};
 use crate::name_filter::{name_filter, NAME_REFUSED};
 use crate::pool::Pool;
@@ -311,6 +311,8 @@ pub struct SpaceRouteContext<'a> {
     pub submit_limits: &'a Arc<SubmitLimits>,
     /// True while verifications wait too long for a worker (submissions are then refused with 503).
     pub overloaded: &'a (dyn Fn() -> bool + Send + Sync),
+    /// Some while the site is read-only: submissions are refused with 503 and this Retry-After.
+    pub maintenance_retry_s: Option<f64>,
     pub client_ip: &'a (dyn Fn(&Req) -> String + Send + Sync),
     pub log: &'a Log,
     pub stats: Option<&'a Arc<Mutex<LoadStats>>>,
@@ -1124,6 +1126,9 @@ fn estimate_ms(space: SpaceName, id: &ParsedSpaceId) -> f64 {
 async fn submit(ctx: &SpaceRouteContext<'_>, req: &mut Req) -> Handled {
     let started = ctx.clock.performance_now();
     let refuse = |status: u16, reason: String, retry_after: Option<f64>| Ok(answer(ctx.stats, ctx.clock, started, None, None, &rejection(vec![reason]), status, retry_after));
+    if let Some(retry) = ctx.maintenance_retry_s {
+        return refuse(503, MAINTENANCE_REASON.to_string(), Some(retry));
+    }
     // the same limits, counted together, as /api/submit
     if (ctx.overloaded)() {
         return refuse(503, "the server is busy; try again in a few seconds".to_string(), Some(OVERLOAD_RETRY_S));
@@ -1275,6 +1280,7 @@ mod tests {
                 units_gate: true,
                 submit_limits: &self.limits,
                 overloaded: &|| false,
+                maintenance_retry_s: None,
                 client_ip: &|req: &Req| req.header("x-ip").unwrap_or_default(),
                 log: &self.log,
                 stats: Some(&self.stats),

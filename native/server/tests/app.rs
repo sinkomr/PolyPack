@@ -384,6 +384,43 @@ async fn submissions_are_refused_while_verifications_wait_for_a_worker() {
     let _ = (a.await, b.await);
 }
 
+// Not in the TypeScript server's tests: the read-only state (MAINTENANCE in node.rs), in which the
+// database file is copied to another machine. Nothing is stored and every read is answered.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn a_read_only_site_refuses_every_change_and_answers_every_read() {
+    let open = server(Setup::default());
+    assert_eq!(open.submit_squares(11, 4, 1.0, "ann").await.status, 200);
+
+    let limits = LimitOptions { per_ip: Some(1e9), verify_ms_per_minute: Some(1e12), maintenance_retry_s: Some(900.0), ..LimitOptions::default() };
+    let s = server(Setup { limits, ..Setup::default() });
+    let reason = "the site is read-only for maintenance and stores nothing meanwhile; try again later";
+    let refused = s.submit_squares(11, 4, 1.0, "ann").await;
+    assert_eq!(refused.status, 503, "{}", refused.body);
+    assert_eq!(refused.headers.get("retry-after").map(String::as_str), Some("900"));
+    assert_eq!(refused.json()["valid"], json!(false));
+    assert_eq!(refused.json()["reasons"], json!([reason]));
+    // a space's entry: refused before its body is read
+    let space = s.call("POST", "/api/spaces/submit", &[], Some(json!({ "space": "sphere" }))).await;
+    assert_eq!(space.status, 503, "{}", space.body);
+    assert_eq!(space.headers.get("retry-after").map(String::as_str), Some("900"));
+    assert_eq!(space.json()["reasons"], json!([reason]));
+    // the admin's changes, of polygons and of spaces, with or without the token
+    for path in ["/api/admin/remove", "/api/admin/edit", "/api/admin/review", "/api/admin/holder-peaks", "/api/admin/spaces/remove", "/api/admin/spaces/edit"] {
+        let a = s.admin(path, json!({ "id": 1 })).await;
+        assert_eq!(a.status, 503, "{path}: {}", a.body);
+        assert_eq!(a.headers.get("retry-after").map(String::as_str), Some("900"), "{path}");
+        assert_eq!(a.json()["error"], json!(reason), "{path}");
+        assert_eq!(s.call("POST", path, &[], Some(json!({ "id": 1 }))).await.status, 503, "{path}");
+    }
+    // nothing was stored, and what only reads is answered: the admin's list too
+    assert_eq!(s.get("/api/health").await.status, 200);
+    assert_eq!(s.get("/api/records?N=4&M=4").await.json()["site"], json!([]));
+    assert_eq!(s.get("/api/problems/4/4/11").await.status, 200);
+    assert_eq!(s.get("/api/holders").await.status, 200);
+    assert_eq!(s.call("GET", "/api/admin/pending", &[("authorization", &format!("Bearer {ADMIN}"))], None).await.status, 200);
+    assert_eq!(s.log.lock().unwrap().iter().filter(|l| l.starts_with("[submit] 503 - ")).count(), 2);
+}
+
 // events.test.ts: "reach only the streams that follow the problem, once each"; "leave nothing
 // behind when it goes"
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

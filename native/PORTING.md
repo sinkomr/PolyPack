@@ -185,6 +185,13 @@ defect.
 - **What an internal error writes to stderr** is one line with the error's text, where Node prints
   the exception with its stack; the answer (500, `Internal Server Error`) is the same.
 
+- **The read-only state** (`MAINTENANCE`, `node.rs`) is not in the TypeScript server; it was added
+  in December 2026, after that server was retired, for copying the database file to another machine
+  (`docs/HOSTING_LINUX.md`, "Read-only"). With it submissions and the admin's changes are answered
+  503 with `Retry-After`, the background migrations and the holders' stored peaks write nothing, and
+  the write-ahead log is emptied into the database file at the start. Without the setting nothing
+  differs, so the recorded transcripts are unchanged.
+
 ## Libraries both servers share
 
 - **zstd, for packed pieces** (`store/pieces.rs`, `apps/server/src/pieces.ts`). A packed value is
