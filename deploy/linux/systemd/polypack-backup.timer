@@ -1,0 +1,10 @@
+[Unit]
+Description=PolyPack: back up the database every night
+
+[Timer]
+# local time; a run missed while the machine was off happens when it is next on
+OnCalendar=*-*-* 04:10:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

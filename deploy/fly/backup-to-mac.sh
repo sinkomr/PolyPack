@@ -14,6 +14,10 @@
 # which branch this checkout is on that Sunday. `install` also builds the server (cargo) and copies
 # it, with the data/ files it reads and the mirror script, into mirror/ there. Run `install` again
 # after a change here, to the server, or to data/.
+# From a machine at home instead of Fly.io (docs/HOSTING_LINUX.md, "A copy elsewhere"):
+# POLYPACK_BACKUP_SSH names it as ssh does (user@host). The stream is then the one its own nightly
+# backup kept (POLYPACK_BACKUP_REMOTE, /srv/polypack/backups/latest.ndjson.gz), fetched over ssh
+# with a key that needs no passphrase; everything after that is the same.
 # Settings, all optional: POLYPACK_APP (polypack), POLYPACK_BACKUP_DIR, POLYPACK_BACKUP_SHARE,
 # POLYPACK_BACKUP_KEEP (1), POLYPACK_BACKUP_SCRIPTS (where `install` keeps the copy), POLYPACK_MIRROR
 # (0: no release refresh), POLYPACK_BACKUP_FLOOR_GB (5). `install` records those set when it runs.
@@ -30,6 +34,8 @@ APP="${POLYPACK_APP:-polypack}"
 DEST="${POLYPACK_BACKUP_DIR:-$HOME/GitHub/PolyPack-backups/database}"
 KEEP="${POLYPACK_BACKUP_KEEP:-1}"
 SHARE="${POLYPACK_BACKUP_SHARE:-}"
+SSH_FROM="${POLYPACK_BACKUP_SSH:-}"
+REMOTE="${POLYPACK_BACKUP_REMOTE:-/srv/polypack/backups/latest.ndjson.gz}"
 FLOOR_KB=$(( ${POLYPACK_BACKUP_FLOOR_GB:-5} * 1024 * 1024 ))
 HERE="${0:A:h}"
 LABEL=com.polypack.backup
@@ -136,7 +142,7 @@ print ok > ${(q)DEST}/.write-check && rm ${(q)DEST}/.write-check && print ok > $
 exec /bin/zsh ${(q)SCRIPTS}/backup-to-mac.sh >> ${(q)LOG} 2>&1" > "$SCRIPTS/launch.sh"
   # The settings given to `install`, for the scheduled runs
   envs=""
-  for v in POLYPACK_APP POLYPACK_BACKUP_DIR POLYPACK_BACKUP_SHARE POLYPACK_BACKUP_KEEP POLYPACK_MIRROR POLYPACK_BACKUP_FLOOR_GB; do
+  for v in POLYPACK_APP POLYPACK_BACKUP_DIR POLYPACK_BACKUP_SHARE POLYPACK_BACKUP_KEEP POLYPACK_MIRROR POLYPACK_BACKUP_FLOOR_GB POLYPACK_BACKUP_SSH POLYPACK_BACKUP_REMOTE; do
     [[ -n "${(P)v:-}" ]] || continue
     val="${(P)v}"; val="${val//&/&amp;}"; val="${val//</&lt;}"; val="${val//>/&gt;}"
     envs+="<key>$v</key><string>$val</string>"
@@ -175,7 +181,7 @@ uninstall)
   ;;
 esac
 
-print "$(date '+%Y-%m-%d %H:%M:%S') backup of $APP starting"
+print "$(date '+%Y-%m-%d %H:%M:%S') backup of ${SSH_FROM:-$APP} starting"
 reach_dest
 # The rebuilt database here, the stream and the compressed copy beside the backups (the same disk
 # unless the backups are on a share).
@@ -201,14 +207,24 @@ if [[ -r "$DEST/.last-sizes" ]]; then
     { print -u2 "Not enough room for a copy as large as the last one: $((here / 1048576)) GB free here for $((need_here / 1048576)) GB, $((there / 1048576)) GB at $DEST for $((need_there / 1048576)) GB, each with ${POLYPACK_BACKUP_FLOOR_GB:-5} GB to spare."; exit 1; }
 fi
 
-# On the server, at low CPU priority: the deployed binary's `backup-dump` subcommand, whose gzipped
-# stream comes back on stdout.
 started=$SECONDS
 dump="$incoming/dump.ndjson.gz"
-guarded fly ssh console -q -a "$APP" -C "nice -n 10 /app/polypack-server backup-dump" \
-  > "$dump" 2> "$work/dump.err" ||
-  { print -u2 "The dump failed: $(tail -3 "$work/dump.err")"; exit 1; }
-print "streamed $(du -h "$dump" | cut -f1) in $((SECONDS - started)) s: $(tail -1 "$work/dump.err")"
+if [[ -n "$SSH_FROM" ]]; then
+  # From a machine at home: the stream that its nightly backup made with the same `backup-dump` and
+  # kept (deploy/linux/backup.sh). BatchMode: a key that would ask for a passphrase fails at once
+  # rather than wait for an answer nobody gives at 04:00.
+  guarded ssh -o BatchMode=yes -o ConnectTimeout=30 "$SSH_FROM" "cat ${(q)REMOTE}" \
+    > "$dump" 2> "$work/dump.err" ||
+    { print -u2 "The backup could not be fetched from $SSH_FROM: $(tail -3 "$work/dump.err")"; exit 1; }
+  print "fetched $(du -h "$dump" | cut -f1) from $SSH_FROM in $((SECONDS - started)) s"
+else
+  # On the server, at low CPU priority: the deployed binary's `backup-dump` subcommand, whose
+  # gzipped stream comes back on stdout.
+  guarded fly ssh console -q -a "$APP" -C "nice -n 10 /app/polypack-server backup-dump" \
+    > "$dump" 2> "$work/dump.err" ||
+    { print -u2 "The dump failed: $(tail -3 "$work/dump.err")"; exit 1; }
+  print "streamed $(du -h "$dump" | cut -f1) in $((SECONDS - started)) s: $(tail -1 "$work/dump.err")"
+fi
 
 # Here: rebuild the database from the stream (which checks every table's row count against the
 # dump's own and runs quick_check), then check it again with the sqlite3 tool.

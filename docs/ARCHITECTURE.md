@@ -21,7 +21,7 @@ Repo layout: npm workspaces. `packages/geometry` is consumed as TypeScript sourc
 
 ## Hosting
 
-Fly.io is set up: see [DEPLOY_FLY.md](DEPLOY_FLY.md). An always-on Mac behind a tunnel is the alternative: see [HOSTING.md](HOSTING.md). The comparison below was read from the providers' documentation on 2026-10-07.
+Fly.io is set up: see [DEPLOY_FLY.md](DEPLOY_FLY.md). An always-on Mac behind a tunnel is the alternative: see [HOSTING.md](HOSTING.md); for a Linux machine at home, in containers and kept apart from the home network, see [HOSTING_LINUX.md](HOSTING_LINUX.md). The comparison below was read from the providers' documentation on 2026-10-07.
 
 | Option | Monthly cost | What it needs | Fit |
 |---|---|---|---|

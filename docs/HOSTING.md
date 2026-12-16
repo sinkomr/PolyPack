@@ -1,6 +1,6 @@
 # Hosting PolyPack on a Mac
 
-For a rented server instead, see [DEPLOY_FLY.md](DEPLOY_FLY.md).
+For a rented server instead, see [DEPLOY_FLY.md](DEPLOY_FLY.md); for a Linux machine at home, [HOSTING_LINUX.md](HOSTING_LINUX.md).
 
 PolyPack is one server process (`native/server`, written in Rust): it serves the built website and the API, and keeps its data in one SQLite file. Any always-on machine can host it. This page sets it up on a Mac at home, reachable from the internet through a tunnel, so that no port is opened on the home router and the home address is not exposed.
 
@@ -60,6 +60,7 @@ Settings are in `~/.polypack/env`:
 | `SUBMIT_KEY` | Optional. A key of at least 32 characters that lifts the submission limits of whoever sends it in the `X-Submit-Key` header to 600 submissions and 20 s of verification a minute (see `docs/DEPLOY_FLY.md`). Never commit it. |
 | `CLIENT_IP_HEADER` | The header in which the tunnel reports the visitor's address, so that rate limits apply per visitor rather than to the tunnel. `cf-connecting-ip` for Cloudflare; remove the line for Tailscale Funnel. |
 | `OVERLOAD_DELAY_MS` | Optional. The event-loop delay in milliseconds above which submissions are answered 503 with `Retry-After` (250; `0` switches it off). See "Looking after it" in `docs/DEPLOY_FLY.md`. |
+| `MAINTENANCE`, `MAINTENANCE_RETRY_S` | Optional. `MAINTENANCE=1` makes the site read-only, for the time its database file is copied elsewhere: submissions and the admin's changes are answered 503 with `Retry-After` (900 s unless `MAINTENANCE_RETRY_S` says otherwise), and nothing writes to the database. See "Read-only" in `docs/HOSTING_LINUX.md`. |
 | `SNAPSHOT_DIR`, `SNAPSHOT_HOUR` | Optional. A directory in which the server writes the records snapshot's manifest every night, served at `/api/snapshot` (the files it lists are generated from the database when downloaded, none is stored; any `*.json.gz` and `*.tmp` file in the directory is deleted at startup), and the hour (UTC, 11 by default) at which it does. Without `SNAPSHOT_DIR` there is none. See "Records snapshot" in `docs/DEPLOY_FLY.md`. |
 | `PIECES_MIGRATION_BATCH`, `PIECES_MIGRATION_PAUSE_MS` | Optional. The pace at which the server converts a database from before 2026-10-18 in the background: rows per step (100; `0` switches it off) and the pause between steps in milliseconds (1000). See "Database size" in `docs/DEPLOY_FLY.md`. |
 

@@ -43,7 +43,7 @@ use crate::js;
 use crate::leaders::leaders_route;
 use crate::limits::{
     address_key, constant_time_equal, sanitize_text, RateLimiter, SubmitLimitValues, SubmitLimits, Submitter, KEYED_SUBMISSIONS_PER_MINUTE, KEYED_VERIFY_MS_PER_MINUTE, MAX_BODY_BYTES,
-    MAX_NAME_LENGTH, MAX_NOTE_LENGTH, MAX_REPORTED_OVERLAPS, OVERLOAD_DELAY_MS, OVERLOAD_RETRY_S, SNAPSHOT_FILES_PER_HOUR, SUBMISSIONS_PER_MINUTE, SUBMIT_KEY_HEADER, VERIFY_MS_PER_MINUTE,
+    MAX_NAME_LENGTH, MAX_NOTE_LENGTH, MAINTENANCE_REASON, MAX_REPORTED_OVERLAPS, OVERLOAD_DELAY_MS, OVERLOAD_RETRY_S, SNAPSHOT_FILES_PER_HOUR, SUBMISSIONS_PER_MINUTE, SUBMIT_KEY_HEADER, VERIFY_MS_PER_MINUTE,
 };
 use crate::load::{LoadStats, SubmissionLine};
 use crate::name_filter::{name_filter, NAME_REFUSED};
@@ -71,6 +71,9 @@ pub struct LimitOptions {
     pub key_verify_ms_per_minute: Option<f64>,
     pub overload_delay_ms: Option<f64>,
     pub snapshot_files_per_hour: Option<f64>,
+    /// Some: the site is read-only. Every submission and every change by the admin is answered 503
+    /// with this many seconds of Retry-After, and nothing is written to the database.
+    pub maintenance_retry_s: Option<f64>,
 }
 
 /// app.ts: AppOptions.
@@ -612,6 +615,8 @@ pub struct App {
     submit_limits: Arc<SubmitLimits>,
     snapshot_limit: Mutex<RateLimiter>,
     overload_delay_ms: f64,
+    /// Some while the site is read-only (LimitOptions.maintenance_retry_s).
+    maintenance_retry_s: Option<f64>,
     loop_delay: Box<dyn Fn() -> f64 + Send + Sync>,
     stats: Option<Arc<Mutex<LoadStats>>>,
     holders_chunk: f64,
@@ -699,6 +704,7 @@ impl App {
             submit_limits,
             snapshot_limit: Mutex::new(RateLimiter::new(opts.limits.snapshot_files_per_hour.unwrap_or(SNAPSHOT_FILES_PER_HOUR), 3_600_000.0)),
             overload_delay_ms: opts.limits.overload_delay_ms.unwrap_or(OVERLOAD_DELAY_MS),
+            maintenance_retry_s: opts.limits.maintenance_retry_s,
             loop_delay: opts.loop_delay.unwrap_or_else(|| Box::new(|| 0.0)),
             stats: opts.stats,
             holders_chunk: opts.holders_chunk.unwrap_or(HOLDERS_CHUNK),
@@ -766,6 +772,13 @@ impl App {
             return Some(hono::json(&json!({ "error": message, "reasons": [message], "conventions_version": CONVENTIONS_VERSION }), 426));
         }
         let segments: Vec<&str> = path.split('/').collect();
+        // Read-only: the admin's changes are refused here, before their routes (the submissions
+        // refuse themselves, with their own form of answer and a line in the log).
+        if let Some(retry) = self.maintenance_retry_s {
+            if method == "POST" && matches!(&segments[1..], ["api", "admin", ..]) {
+                return Some(hono::json_error(MAINTENANCE_REASON, 503).with("retry-after", fmt::num(retry)));
+            }
+        }
         // app.use(path, compress()): the routes whose answers are compressed
         let compressed = matches!(path.as_str(), "/api/records/pairs" | "/api/holder" | "/api/atlas" | "/api/leaders");
         let handled: Handled = match (method, &segments[1..]) {
@@ -802,6 +815,7 @@ impl App {
                             units_gate: self.units_gate,
                             submit_limits: &self.submit_limits,
                             overloaded: &overloaded,
+                            maintenance_retry_s: self.maintenance_retry_s,
                             client_ip: &*self.client_ip,
                             log: &self.log,
                             stats: self.stats.as_ref(),
@@ -1073,7 +1087,9 @@ impl App {
             let had = state.unsaved.get(&r.name).copied().unwrap_or(0.0);
             state.unsaved.insert(r.name.clone(), polypack_js::math::max(r.peak, had));
         }
-        if state.unsaved.is_empty() {
+        // read-only: the peaks stand in memory, as after a failed write, and are counted anew
+        // from the entries at the next start
+        if state.unsaved.is_empty() || self.maintenance_retry_s.is_some() {
             return;
         }
         let batch: Vec<HolderPeak> = state.unsaved.iter().map(|(name, peak)| HolderPeak { name: name.clone(), peak: *peak }).collect();
@@ -1783,6 +1799,9 @@ impl App {
     async fn submit(self: &Arc<Self>, req: &mut Req) -> Handled {
         let started = self.clock.performance_now();
         let unknown = Submission { started, submitter: Submitter { key: String::new(), counted: crate::limits::Counted::Address, from: "" } };
+        if let Some(retry) = self.maintenance_retry_s {
+            return Ok(self.reject(&unknown, 503, vec![MAINTENANCE_REASON.to_string()], Some(retry), None, None));
+        }
         // While verifications wait for a worker, work is queuing: submissions, the costly
         // requests, are refused until the workers catch up.
         if self.overloaded() {

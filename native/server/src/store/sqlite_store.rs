@@ -390,6 +390,19 @@ impl SqliteStore {
         }
     }
 
+    /// Moves everything in the write-ahead log into the database file and cuts the log to nothing
+    /// (`PRAGMA wal_checkpoint(TRUNCATE)`), so that the file alone is the whole database: for the
+    /// read-only state, in which the file is copied to another machine (node.rs, MAINTENANCE). The
+    /// server never closes its connection, so a stop leaves the last writes in the log. False when
+    /// another connection (an operator's tool reading) kept the log from being emptied.
+    pub fn empty_log(&self) -> Result<bool> {
+        let row = self.db.prepare("PRAGMA wal_checkpoint(TRUNCATE)")?.get(&[])?;
+        Ok(match row {
+            Some(row) => row.num("busy")? == 0.0,
+            None => false,
+        })
+    }
+
     /// The connection, as the source's tests and tools reach `store.db`.
     pub fn db(&self) -> &Db {
         &self.db

@@ -18,7 +18,7 @@ use crate::app::{App, AppOptions, LimitOptions, Log, StoreHandle};
 use crate::clock::Clock;
 use crate::hono::{self, Req, Res};
 use crate::js;
-use crate::limits::{MIN_SUBMIT_KEY_LENGTH, OVERLOAD_DELAY_MS};
+use crate::limits::{MAINTENANCE_RETRY_S, MIN_SUBMIT_KEY_LENGTH, OVERLOAD_DELAY_MS};
 use crate::load::LoadStats;
 use crate::pool::Pool;
 use crate::serve_static::serve_static;
@@ -69,6 +69,7 @@ impl TestOptions {
                 key_verify_ms_per_minute: limit("keyVerifyMsPerMinute"),
                 overload_delay_ms: limit("overloadDelayMs"),
                 snapshot_files_per_hour: limit("snapshotFilesPerHour"),
+                maintenance_retry_s: None,
             },
             holders_chunk: number(v.get("holdersChunk")),
             holder_chunk: number(v.get("holderChunk")),
@@ -613,6 +614,13 @@ pub async fn main() {
         eprintln!("SUBMIT_KEY has fewer than {MIN_SUBMIT_KEY_LENGTH} characters; submissions with a key are refused");
     }
 
+    // MAINTENANCE=1 makes the site read-only, for the time the database file is copied to another
+    // machine: every page and every read of the API is answered as usual, submissions and the
+    // admin's changes are answered 503 with Retry-After (MAINTENANCE_RETRY_S seconds, 900 unless
+    // set), and nothing writes to the database (no background migration, no stored holder peaks).
+    // Unset or 0: off.
+    let maintenance_retry_s = env_nonempty("MAINTENANCE").filter(|v| v != "0").map(|_| whole_number("MAINTENANCE_RETRY_S", MAINTENANCE_RETRY_S));
+
     let records_path = test.records_file.clone().unwrap_or_else(|| resolve("data/records.json"));
     let records: Vec<Value> = std::fs::read_to_string(&records_path)
         .map_err(|e| e.to_string())
@@ -635,12 +643,20 @@ pub async fn main() {
         let opened = SqliteStore::open(&database_path, OpenOptions { migrate_units: true, log: Some(&mut log), spaces: ids, clock: Box::new(clock.clone()), tracer: None });
         opened.unwrap_or_else(|e| fail(&format!("{}: {}", e.name(), e.message())))
     };
+    if maintenance_retry_s.is_some() {
+        match store.empty_log() {
+            Ok(true) => println!("[maintenance] the write-ahead log is empty: the database file alone is the whole database"),
+            Ok(false) => println!("[maintenance] the write-ahead log could not be emptied (another connection is reading): copy the -wal file with the database, or restart"),
+            Err(e) => println!("[maintenance] the write-ahead log could not be emptied ({}): copy the -wal file with the database, or restart", e.message()),
+        }
+    }
     // Rewrites the pieces of older rows in small steps while the site runs, then the
     // configurations of older space entries (see docs/DEPLOY_FLY.md). Each step is one short
     // transaction, so requests wait at most for one step. PIECES_MIGRATION_BATCH=0 switches both off.
     let migration = {
         let mut log = |msg: &str| println!("{msg}");
-        let options = MigrationOptions { batch: whole_number("PIECES_MIGRATION_BATCH", 100.0), pause_ms: whole_number("PIECES_MIGRATION_PAUSE_MS", 1000.0), log_every_ms: None };
+        let batch = if maintenance_retry_s.is_some() { 0.0 } else { whole_number("PIECES_MIGRATION_BATCH", 100.0) };
+        let options = MigrationOptions { batch, pause_ms: whole_number("PIECES_MIGRATION_PAUSE_MS", 1000.0), log_every_ms: None };
         store.start_pieces_migration(options, &mut log).unwrap_or_else(|e| fail(&format!("{}: {}", e.name(), e.message())))
     };
     let store: StoreHandle = Arc::new(Mutex::new(store));
@@ -705,7 +721,7 @@ pub async fn main() {
         log: Some(out.clone()),
         // 0 never refuses submissions as overload; the end-to-end tests set it, since a test
         // machine under load is slow without the server being overloaded
-        limits: LimitOptions { overload_delay_ms: test.limits.overload_delay_ms.or(Some(overload_delay_ms)), ..test.limits },
+        limits: LimitOptions { overload_delay_ms: test.limits.overload_delay_ms.or(Some(overload_delay_ms)), maintenance_retry_s, ..test.limits },
         loop_delay: Some(Box::new(delay)),
         stats: Some(stats.clone()),
         holders_chunk: test.holders_chunk,
@@ -752,6 +768,12 @@ pub async fn main() {
         },
     }
     .unwrap_or_else(|e| fail(&format!("listen: {e}")));
+    if let Some(retry) = maintenance_retry_s {
+        out(&format!(
+            "[maintenance] read-only (MAINTENANCE): submissions and admin changes are answered 503 with Retry-After {}, and nothing is written to the database",
+            polypack_js::fmt::num(retry)
+        ));
+    }
     out(&format!("PolyPack server on http://localhost:{} (database {database_path}, {records_count} literature records)", polypack_js::fmt::num(port)));
 
     // The six 4-polytopes of the boundary space are built on first use (the 120-cell and the

@@ -206,6 +206,13 @@ pub const OVERLOAD_DELAY_MS: f64 = 250.0;
 /// limits.ts: OVERLOAD_RETRY_S. Retry-After (s) of the answer to a submission refused while the
 /// server is overloaded.
 pub const OVERLOAD_RETRY_S: f64 = 5.0;
+/// Retry-After (s) of the answer to a submission refused while the site is read-only (MAINTENANCE,
+/// see node.rs), unless MAINTENANCE_RETRY_S says otherwise. The volunteer clients send a refused
+/// submission again three times, each after this wait, so 900 s holds a result through a pause of
+/// up to 45 minutes. Not in the TypeScript server: added in December 2026 for moving the database.
+pub const MAINTENANCE_RETRY_S: f64 = 900.0;
+/// The reason given with it.
+pub const MAINTENANCE_REASON: &str = "the site is read-only for maintenance and stores nothing meanwhile; try again later";
 /// limits.ts: MAX_REPORTED_OVERLAPS. Overlapping pairs the server looks for before rejecting.
 /// Finding every pair of a heavily overlapping 500-piece configuration takes up to seconds; the
 /// first few are found at once.

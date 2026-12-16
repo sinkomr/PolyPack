@@ -1,0 +1,12 @@
+# A backup of the database on this machine (deploy/linux/backup.sh), at low priority.
+[Unit]
+Description=PolyPack: back up the database
+Documentation=https://github.com/sinkomr/PolyPack/blob/main/docs/HOSTING_LINUX.md
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+Nice=10
+IOSchedulingClass=idle
+ExecStart=/srv/polypack/bin/backup.sh

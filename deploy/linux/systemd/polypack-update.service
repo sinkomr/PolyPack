@@ -1,0 +1,12 @@
+# Starts PolyPack if it is not running, and replaces its image when CI has published a new one
+# (deploy/linux/update.sh).
+[Unit]
+Description=PolyPack: start, and update to the published image
+Documentation=https://github.com/sinkomr/PolyPack/blob/main/docs/HOSTING_LINUX.md
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/srv/polypack/bin/update.sh
