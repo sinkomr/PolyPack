@@ -12,7 +12,7 @@ cargo build --release -p polypack-native --features gpu
 ./target/release/polypack-native --gpu auto --name "your name" --minutes-per-problem 1
 ```
 
-`--gpu auto` takes the machine's first GPU, a discrete one before an integrated one; `--gpu "RX 6800"` takes the first device whose name contains that text. The client stops with a message when the device cannot be opened. It needs a Vulkan 1.1 driver and nothing else: no SDK and no shader compiler.
+`--gpu auto` takes the machine's first GPU, a discrete one before an integrated one; `--gpu "RX 6800"` takes the first device whose name contains that text. The client stops with a message when the device cannot be opened. With `--gpu-only` none of the CPU's search methods runs: the CPU only prepares the GPU's starts and legalises, polishes and checks its ends, which leaves it almost free, and `--cores 4` is plenty for four problems at once. A problem the GPU cannot search is then left without a result. It needs a Vulkan 1.1 driver and nothing else: no SDK and no shader compiler.
 
 The downloads of the release `native` have no GPU support: the static Linux builds cannot load the system's Vulkan driver. [CALC] It was developed and measured on Linux with an AMD Radeon RX 6800 (Mesa RADV). [SPEC] Windows and other vendors' GPUs should work; macOS needs MoltenVK's portability extension, which the client does not ask for.
 
@@ -72,6 +72,8 @@ Problems drawn at random as the client draws them, 12.5 s with the GPU against 1
 | 98/100/301 | 18.492720 | 18.499214 | 18.492503 | +0.001% |
 
 In a twelfth of the time the search with the GPU ends about where the CPU's does: better on 3 of 7, worse on 3 by at most 0.025%, the same on 1. Hence the `--minutes-per-problem 1` above, in place of the default 10.
+
+**In use.** [CALC] Two clients side by side against the public site for 30 minutes on 2026-12-23, each drawing its own problems at random and starting from the leader's packing: one with `--gpu-only --cores 4 --minutes-per-problem 1`, one on the CPU alone with `--cores 14` and the default 10 minutes. The first searched 143 problems and took the lead in 134, for 13 minutes of CPU time; the second searched 16 and took the lead in 15, for 6.9 hours of it. The time limits differ, and most leaders had seen little search, so this measures how fast new leads are found, not how good the packings are.
 
 ## Tests
 

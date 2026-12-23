@@ -53,6 +53,8 @@ pub struct Options {
     pub dimensions: Option<Vec<SpaceName>>,
     /// The GPU to use (--gpu): "auto", or a part of its name.
     pub gpu: Option<String>,
+    /// --gpu-only: no search method of the CPU runs beside the GPU's.
+    pub gpu_only: bool,
     /// --only-dimensions (or --only-spaces): no flat problem is drawn.
     pub only_dimensions: bool,
 }
@@ -116,6 +118,8 @@ Usage: polypack-native [options]
   --no-battery-pause       keep searching on battery power (by default it pauses)
   --gpu auto|NAME          also harden flat problems on a GPU, through Vulkan: \"auto\" for the first
                            one, or a part of a device's name. Needs a build with the gpu feature
+  --gpu-only               with --gpu: search with the GPU's hardening alone. The CPU only prepares its
+                           starts and polishes its ends
   --once                   search one problem, then exit
   --help                   this text
   --version                the version
@@ -157,7 +161,7 @@ Target mode: re-search the low-effort records of one holder.
 The modes are meant to run as separate processes, each with its own --state directory.
 
 Benchmark (no server): polypack-native bench --N n --M m --P p [--seconds S] [--seed K]
-  [--lanes L] [--clock cpu|wall] [--gpu auto|NAME]: one problem's search, printed as JSON.
+  [--lanes L] [--clock cpu|wall] [--gpu auto|NAME] [--gpu-only]: one problem's search, printed as JSON.
 
 Stop it with Ctrl-C: it submits the current problem's best if that beats the leader, saves its
 state and exits within about 30 s. A second Ctrl-C exits at once.
@@ -297,6 +301,7 @@ const VALUE_OPTIONS: &[&str] = &[
     "gpu",
 ];
 const FLAG_OPTIONS: &[&str] = &[
+    "gpu-only",
     "dry-run",
     "no-battery-pause",
     "once",
@@ -441,6 +446,13 @@ pub fn parse_options(argv: &[String], machine: &Machine) -> Result<Parsed, Optio
     if gpu.as_deref() == Some("") {
         return Err(OptionError("--gpu is empty: give \"auto\" or a part of a device's name".into()));
     }
+    let gpu_only = flag("gpu-only");
+    if gpu_only && gpu.is_none() {
+        return Err(OptionError("--gpu-only needs --gpu".into()));
+    }
+    if gpu_only && dimensions.is_some() {
+        return Err(OptionError(format!("--gpu-only searches flat problems only: leave out --{dim_flag}")));
+    }
     if gpu.is_some() && only_dimensions {
         return Err(OptionError(format!("--gpu searches flat problems, which {only} leaves out")));
     }
@@ -541,6 +553,7 @@ pub fn parse_options(argv: &[String], machine: &Machine) -> Result<Parsed, Optio
         target_margin,
         dimensions,
         gpu,
+        gpu_only,
         only_dimensions,
     }))
 }
@@ -625,6 +638,8 @@ mod tests {
         assert!(run(&["--space-method", "x"]).unwrap_err().contains("Auto"));
         assert_eq!(run(&[]).unwrap().gpu, None);
         assert_eq!(run(&["--gpu", "auto"]).unwrap().gpu.as_deref(), Some("auto"));
+        assert!(run(&["--gpu", "auto", "--gpu-only"]).unwrap().gpu_only);
+        assert!(run(&["--gpu-only"]).unwrap_err().contains("needs --gpu"));
         assert!(run(&["--gpu", " "]).unwrap_err().contains("empty"));
         assert!(run(&["--gpu", "auto", "--dimensions", "all", "--only-dimensions"]).unwrap_err().contains("leaves out"));
     }

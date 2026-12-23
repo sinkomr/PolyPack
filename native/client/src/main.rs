@@ -35,7 +35,7 @@ fn machine() -> Machine {
     Machine { available_parallelism: platform::available_parallelism(), home: platform::home_dir() }
 }
 
-/// `bench --N n --M m --P p [--seconds S] [--seed K] [--lanes L] [--clock cpu|wall] [--gpu auto|NAME]`:
+/// `bench --N n --M m --P p [--seconds S] [--seed K] [--lanes L] [--clock cpu|wall] [--gpu auto|NAME] [--gpu-only]`:
 /// the engine on one problem from scratch, as the volunteer client runs it, without a server.
 /// With one lane and the CPU clock the jobs run on the calling thread, whose CPU time is the
 /// engine's clock (a fair measure on a loaded machine). With a GPU the clock is the wall's.
@@ -48,8 +48,14 @@ fn bench(args: &[String]) -> i32 {
     let mut lanes = 1usize;
     let mut cpu = true;
     let mut device = None;
+    let mut gpu_only = false;
     let mut i = 0;
     while i < args.len() {
+        if args[i] == "--gpu-only" {
+            gpu_only = true;
+            i += 1;
+            continue;
+        }
         let v = args.get(i + 1).cloned().unwrap_or_default();
         match args[i].as_str() {
             "--N" => n = v.parse::<u32>().ok(),
@@ -79,6 +85,10 @@ fn bench(args: &[String]) -> i32 {
             return 1;
         }
     };
+    if gpu_only && gpu.is_none() {
+        eprintln!("bench: --gpu-only needs --gpu, and a problem the GPU can hold");
+        return 2;
+    }
     let control = Control::new();
     let clock_kind = if cpu && lanes == 1 && gpu.is_none() { ClockKind::ThreadCpu } else { ClockKind::Wall };
     let wall0 = Instant::now();
@@ -119,6 +129,7 @@ fn bench(args: &[String]) -> i32 {
             max_seconds: seconds,
             lanes,
             gpu_lanes: gpu::lanes(gpu.as_ref(), &problem, 1),
+            gpu_only,
             seed,
             memory: Memory::empty(),
             now: &now,

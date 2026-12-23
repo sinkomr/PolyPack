@@ -442,6 +442,8 @@ pub struct SearchInput<'a> {
     /// How many of the lanes hold GPU jobs (fewer when that leaves the CPU none; a single lane is
     /// used by both); 0 without a GPU. The runner must have one otherwise.
     pub gpu_lanes: usize,
+    /// Only the GPU's arms run; the search ends when the GPU is given up.
+    pub gpu_only: bool,
     pub seed: u32,
     pub memory: Memory,
     /// Active seconds, monotonic (frozen while paused).
@@ -493,16 +495,16 @@ struct Rate {
 }
 
 pub fn search(input: SearchInput, runner: &mut dyn Runner) -> SearchOutcome {
-    let SearchInput { problem, known, area_bound, max_seconds, lanes, mut gpu_lanes, seed, memory, now, control, on_result, memory_now } = input;
+    let SearchInput { problem, known, area_bound, max_seconds, lanes, mut gpu_lanes, gpu_only, seed, memory, now, control, on_result, memory_now } = input;
     let lanes = lanes.max(1);
     // a lane stays with the CPU; a single one is shared
-    gpu_lanes = gpu_lanes.min(lanes.saturating_sub(1).max(1));
+    gpu_lanes = gpu_lanes.min(if gpu_only { lanes } else { lanes.saturating_sub(1).max(1) });
     let max_seconds = if max_seconds.is_finite() { max_seconds.max(0.0) } else { 0.0 };
     let mut random = Rng::new(mix_seed(seed, 0xffffffff));
     let family = family_key(&problem);
     let fam = memory.family(&family).cloned();
     let known = known.filter(|k| k.config.pieces.len() == problem.p).map(|k| Known { score: if k.score.is_finite() && k.score > 0.0 { k.score } else { f64::INFINITY }, ..k });
-    let arms: Vec<Arm> = arms_for(&problem, gpu_lanes > 0).into_iter().filter(|a| a.start != Start::Warm || known.is_some()).collect();
+    let arms: Vec<Arm> = arms_for(&problem, gpu_lanes > 0).into_iter().filter(|a| (a.start != Start::Warm || known.is_some()) && (a.gpu || !gpu_only)).collect();
     let mut states: Vec<ArmState> = arms
         .into_iter()
         .map(|arm| {
@@ -534,7 +536,7 @@ pub fn search(input: SearchInput, runner: &mut dyn Runner) -> SearchOutcome {
     let typical = if remembered.is_empty() { generic } else { (remembered.iter().map(|(_, r)| r.ln()).sum::<f64>() / remembered.len() as f64).exp() };
     // the CPU's arms the GPU stands in for, and the lanes that leaves the CPU, while it works
     let replaced = |a: &Arm, gpu_lanes: usize| gpu_lanes > 0 && !a.gpu && a.method == Method::Harden;
-    let cpu_lanes = |gpu_lanes: usize| lanes.saturating_sub(gpu_lanes).max(1);
+    let cpu_lanes = |gpu_lanes: usize| if gpu_only { 0 } else { lanes.saturating_sub(gpu_lanes).max(1) };
     let own = states.iter().filter(|s| !s.arm.gpu && !replaced(&s.arm, gpu_lanes)).count();
     let plan = make_plan(max_seconds, cpu_lanes(gpu_lanes), own, typical);
     let t0 = now();
@@ -860,7 +862,7 @@ mod tests {
         }
     }
 
-    fn search_with(gpu: Arc<FakeGpu>) -> (SearchOutcome, Vec<(String, bool, bool)>) {
+    fn search_with(gpu: Arc<FakeGpu>, gpu_only: bool) -> (SearchOutcome, Vec<(String, bool, bool)>) {
         let control = Control::new();
         let t = std::time::Instant::now();
         let now = move || t.elapsed().as_secs_f64();
@@ -876,6 +878,7 @@ mod tests {
                 max_seconds: 4.0,
                 lanes: 3,
                 gpu_lanes: 2,
+                gpu_only,
                 seed: 1,
                 memory: Memory::empty(),
                 now: &now,
@@ -892,7 +895,7 @@ mod tests {
     #[test]
     fn gpu_jobs_run_beside_the_cpu_s() {
         let gpu = Arc::new(FakeGpu { fault: "", batches: Default::default() });
-        let (outcome, seen) = search_with(gpu.clone());
+        let (outcome, seen) = search_with(gpu.clone(), false);
         assert!(outcome.best.unwrap().strict);
         assert!(gpu.batches.load(std::sync::atomic::Ordering::Relaxed) > 2);
         assert!(seen.iter().any(|(m, on_gpu, valid)| *on_gpu && *valid && m == "polish"));
@@ -900,11 +903,22 @@ mod tests {
         assert!(!seen.iter().any(|(m, _, _)| m == "harden"));
     }
 
+    /// With --gpu-only nothing but GPU jobs and the final polish runs, and a GPU given up ends it.
+    #[test]
+    fn gpu_only_runs_no_method_of_the_cpu() {
+        let gpu = Arc::new(FakeGpu { fault: "", batches: Default::default() });
+        let (outcome, seen) = search_with(gpu, true);
+        assert!(outcome.best.unwrap().strict);
+        assert_eq!(seen.iter().filter(|(_, on_gpu, _)| !on_gpu).count(), 1);
+        let (outcome, seen) = search_with(Arc::new(FakeGpu { fault: "slow", batches: Default::default() }), true);
+        assert!(outcome.best.is_none() && seen.iter().all(|(_, on_gpu, _)| *on_gpu));
+    }
+
     /// A GPU that keeps failing is given up, and the CPU hardens in its place.
     #[test]
     fn a_failing_gpu_is_given_up() {
         let gpu = Arc::new(FakeGpu { fault: "fails", batches: Default::default() });
-        let (outcome, seen) = search_with(gpu.clone());
+        let (outcome, seen) = search_with(gpu.clone(), false);
         assert!(outcome.best.unwrap().strict);
         // two arms can run without a packing, and one from the best
         assert!(gpu.batches.load(std::sync::atomic::Ordering::Relaxed) <= 3 * policy::ERROR_LIMIT as usize + 1);
@@ -915,7 +929,7 @@ mod tests {
     #[test]
     fn a_slow_gpu_is_given_up() {
         let gpu = Arc::new(FakeGpu { fault: "slow", batches: Default::default() });
-        let (outcome, seen) = search_with(gpu.clone());
+        let (outcome, seen) = search_with(gpu.clone(), false);
         assert!(outcome.best.unwrap().strict);
         assert!(gpu.batches.load(std::sync::atomic::Ordering::Relaxed) <= 3);
         assert!(seen.iter().any(|(m, on_gpu, _)| !on_gpu && m == "harden"));

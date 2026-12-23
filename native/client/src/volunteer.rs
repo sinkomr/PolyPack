@@ -563,10 +563,11 @@ fn banner(s: &Shared) {
         }
     ));
     if let Some(g) = &s.gpu {
-        log(&format!("GPU: {}, for flat problems", g.name()));
+        log(&format!("GPU: {}, for flat problems{}", g.name(), if o.gpu_only { "; no search method of the CPU runs (--gpu-only)" } else { "" }));
     }
     let methods: Vec<&str> = polypack_flat::methods::ALL.iter().filter(|m| m.available() && !matches!(m, Method::Identity | Method::Seed | Method::Polish)).map(|m| m.name()).collect();
     let searches = match (&o.dimensions, o.only_dimensions) {
+        (None, _) if o.gpu_only => "search method harden, on the GPU".to_string(),
         (None, _) => format!("search methods {}", methods.join(", ")),
         (Some(_), true) => "each kind's own search (Auto)".to_string(),
         (Some(_), false) => format!("search methods {} for flat problems, each other kind's own search (Auto)", methods.join(", ")),
@@ -981,6 +982,15 @@ fn search_one(s: &Arc<Shared>, problem: Problem, lanes: usize) -> Searched {
             return r;
         }
     }
+    if let Some(g) = s.gpu.as_ref().filter(|g| s.o.gpu_only && !g.takes(&problem)) {
+        // nothing would search it: do not ask the server for it, and with the GPU lost for any
+        if !g.takes(&Problem::new(4, 4, 1)) {
+            s.request_stop("The GPU was lost, and --gpu-only leaves nothing else to search with");
+            return Searched::Done(false);
+        }
+        s.skip_until.lock().unwrap().insert(key, i64::MAX);
+        return Searched::Skipped;
+    }
     let (info, answer) = s.read_problem(&s.reader, &problem);
     if s.stopped() {
         return Searched::Done(false);
@@ -1133,6 +1143,7 @@ fn search_one(s: &Arc<Shared>, problem: Problem, lanes: usize) -> Searched {
                 max_seconds,
                 lanes,
                 gpu_lanes: crate::gpu::lanes(s.gpu.as_ref(), &problem, s.o.parallel_problems),
+                gpu_only: s.o.gpu_only,
                 seed: engine_seed,
                 memory,
                 now: &now,
