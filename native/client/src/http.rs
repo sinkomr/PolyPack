@@ -1,6 +1,8 @@
 //! The client's side of the PolyPack HTTP API (apps/volunteer/src/http.ts).
 //!
-//! - Every request has a 30 s timeout and an answer of at most 16 MB.
+//! - Every request has a 30 s timeout and an answer of at most 16 MB, except the target list
+//!   (GET /api/holder), which may take LARGE_TIMEOUT_S and be up to MAX_LARGE_ANSWER_BYTES: a holder
+//!   of millions of records has an answer of tens of MB, and the server may take half a minute to build it.
 //! - A 429 is retried after a 65 s wait (or the seconds of its Retry-After, which the server sends
 //!   when the limit is verification time), at most three times.
 //! - A 503 on a POST means the server was too busy to look at it and stored nothing (the API
@@ -32,6 +34,10 @@ pub const SUBMIT_KEY_HEADER: &str = "x-submit-key";
 pub const MIN_SUBMIT_KEY_LENGTH: usize = 32;
 pub const SUBMISSION_WINDOW_MS: u64 = 61_000;
 pub const MAX_ANSWER_BYTES: u64 = 16 * 1024 * 1024;
+/// The largest answer of a large GET (`get_large`: the target list).
+pub const MAX_LARGE_ANSWER_BYTES: u64 = 512 * 1024 * 1024;
+/// The timeout of a large GET, in seconds.
+pub const LARGE_TIMEOUT_S: u64 = 300;
 pub const MAX_SUBMIT_ATTEMPTS: u32 = 3;
 pub const MAX_FAILURES: u32 = 10;
 pub const TIMEOUT_S: u64 = 30;
@@ -230,28 +236,35 @@ impl Api {
         self.stop.load(Ordering::Relaxed)
     }
 
-    fn read_body(resp: ureq::Response) -> Result<String, String> {
+    fn read_body(resp: ureq::Response, max_bytes: u64) -> Result<String, String> {
+        let too_large = || format!("the answer is larger than {} MB", max_bytes / (1024 * 1024));
         if let Some(len) = resp.header("content-length").and_then(|v| v.parse::<u64>().ok()) {
-            if len > MAX_ANSWER_BYTES {
-                return Err("the answer is larger than 16 MB".into());
+            if len > max_bytes {
+                return Err(too_large());
             }
         }
         let mut buf = Vec::new();
-        resp.into_reader().take(MAX_ANSWER_BYTES + 1).read_to_end(&mut buf).map_err(|e| e.to_string())?;
-        if buf.len() as u64 > MAX_ANSWER_BYTES {
-            return Err("the answer is larger than 16 MB".into());
+        resp.into_reader().take(max_bytes + 1).read_to_end(&mut buf).map_err(|e| e.to_string())?;
+        if buf.len() as u64 > max_bytes {
+            return Err(too_large());
         }
         Ok(String::from_utf8_lossy(&buf).to_string())
     }
 
     /// One request, never retried here.
     fn attempt(&self, method: &str, path: &str, body: Option<&Value>) -> Attempt {
+        self.attempt_sized(method, path, body, false)
+    }
+
+    /// One request; `large`: the large GET's size limit and timeout.
+    fn attempt_sized(&self, method: &str, path: &str, body: Option<&Value>, large: bool) -> Attempt {
         if self.stopped() {
             return Attempt::Failed { why: "the client is stopping".into(), sent: false };
         }
         let url = format!("{}{}", self.base, path);
         let req = if method == "GET" { self.http.get(&url) } else { self.http.post(&url) };
         let req = req.set("accept", "application/json");
+        let req = if large { req.timeout(Duration::from_secs(LARGE_TIMEOUT_S)) } else { req };
         let req = match (&self.submit_key, method) {
             (Some(key), "POST") => req.set(SUBMIT_KEY_HEADER, key),
             _ => req,
@@ -269,7 +282,7 @@ impl Api {
         };
         let status = resp.status();
         let retry = retry_after(&resp);
-        let text = match Self::read_body(resp) {
+        let text = match Self::read_body(resp, if large { MAX_LARGE_ANSWER_BYTES } else { MAX_ANSWER_BYTES }) {
             Ok(t) => t,
             Err(e) => return Attempt::Failed { why: format!("{method} {path} failed: {e}"), sent: true },
         };
@@ -299,13 +312,22 @@ impl Api {
     /// A GET, retried as described above. The answer (any status below 500, or the 429 that
     /// remains after three waits), or None when every attempt failed or the client is stopping.
     pub fn get(&self, path: &str) -> Option<Answer> {
+        self.get_sized(path, false)
+    }
+
+    /// A GET whose answer may be large (up to MAX_LARGE_ANSWER_BYTES, LARGE_TIMEOUT_S), retried as `get` is.
+    pub fn get_large(&self, path: &str) -> Option<Answer> {
+        self.get_sized(path, true)
+    }
+
+    fn get_sized(&self, path: &str, large: bool) -> Option<Answer> {
         let mut failures = 0u32;
         let mut limited = 0u32;
         loop {
             if self.stopped() {
                 return None;
             }
-            match self.attempt("GET", path, None) {
+            match self.attempt_sized("GET", path, None, large) {
                 Attempt::Answer(a, retry) => {
                     if a.status != 429 || limited >= RATE_LIMIT_RETRIES {
                         return Some(a);
@@ -410,7 +432,7 @@ impl Api {
 
     /// GET /api/holder?name=: the flat problems `name` leads (target mode).
     pub fn holder(&self, name: &str) -> Option<Answer> {
-        self.get(&format!("/api/holder?name={}", encode_component(name)))
+        self.get_large(&format!("/api/holder?name={}", encode_component(name)))
     }
 
     /// POST /api/submit. A server that refuses `software` with found_with "optimizer" (exactly that
