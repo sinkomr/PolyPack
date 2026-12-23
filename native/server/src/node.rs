@@ -805,6 +805,19 @@ pub async fn main() {
             }
         });
     }
+    // the queued changes of space entries reach the holders' counts without a view of /api/holders
+    {
+        let app = server.app.clone();
+        tokio::spawn(async move {
+            let period = Duration::from_millis(crate::app::SPACE_MOVES_TAKE_MS);
+            let mut ticks = tokio::time::interval_at(tokio::time::Instant::now() + period, period);
+            loop {
+                ticks.tick().await;
+                let app = app.clone();
+                crate::pool::blocking(move || app.take_space_turn()).await;
+            }
+        });
+    }
     if let Some(first) = migration.first_delay_ms() {
         let store = store.clone();
         tokio::spawn(async move {
