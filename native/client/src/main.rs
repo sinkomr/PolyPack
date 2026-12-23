@@ -6,6 +6,7 @@
 mod answers;
 mod engine;
 mod format;
+mod gpu;
 mod http;
 mod memory;
 mod options;
@@ -34,10 +35,10 @@ fn machine() -> Machine {
     Machine { available_parallelism: platform::available_parallelism(), home: platform::home_dir() }
 }
 
-/// `bench --N n --M m --P p [--seconds S] [--seed K] [--lanes L] [--clock cpu|wall] [--memory FILE]`:
+/// `bench --N n --M m --P p [--seconds S] [--seed K] [--lanes L] [--clock cpu|wall] [--gpu auto|NAME]`:
 /// the engine on one problem from scratch, as the volunteer client runs it, without a server.
 /// With one lane and the CPU clock the jobs run on the calling thread, whose CPU time is the
-/// engine's clock (a fair measure on a loaded machine).
+/// engine's clock (a fair measure on a loaded machine). With a GPU the clock is the wall's.
 fn bench(args: &[String]) -> i32 {
     let mut n = None;
     let mut m = None;
@@ -46,6 +47,7 @@ fn bench(args: &[String]) -> i32 {
     let mut seed = 1u32;
     let mut lanes = 1usize;
     let mut cpu = true;
+    let mut device = None;
     let mut i = 0;
     while i < args.len() {
         let v = args.get(i + 1).cloned().unwrap_or_default();
@@ -57,6 +59,7 @@ fn bench(args: &[String]) -> i32 {
             "--seed" => seed = v.parse().unwrap_or(1),
             "--lanes" => lanes = v.parse().unwrap_or(1),
             "--clock" => cpu = v == "cpu",
+            "--gpu" => device = Some(v),
             other => {
                 eprintln!("bench: unknown option {other}");
                 return 2;
@@ -69,8 +72,15 @@ fn bench(args: &[String]) -> i32 {
         return 2;
     };
     let problem = Problem::new(n, m, p);
+    let gpu = match device.map(|d| gpu::open(&d)).transpose() {
+        Ok(g) => g.filter(|g| g.takes(&problem)),
+        Err(e) => {
+            eprintln!("bench: {e}");
+            return 1;
+        }
+    };
     let control = Control::new();
-    let clock_kind = if cpu && lanes == 1 { ClockKind::ThreadCpu } else { ClockKind::Wall };
+    let clock_kind = if cpu && lanes == 1 && gpu.is_none() { ClockKind::ThreadCpu } else { ClockKind::Wall };
     let wall0 = Instant::now();
     let cpu0 = thread_cpu_seconds();
     let now = move || match clock_kind {
@@ -83,6 +93,7 @@ fn bench(args: &[String]) -> i32 {
             "t": now(),
             "method": r.job.method.name(),
             "kind": r.job.kind,
+            "gpu": r.job.gpu,
             "time_s": r.job.time_s,
             "evaluations": r.evaluations,
             "score": r.score,
@@ -93,11 +104,11 @@ fn bench(args: &[String]) -> i32 {
     let memory_now = || Memory::empty();
     let mut inline;
     let mut threaded;
-    let runner: &mut dyn Runner = if lanes == 1 {
+    let runner: &mut dyn Runner = if lanes == 1 && gpu.is_none() {
         inline = InlineRunner::new(control.clone(), clock_kind);
         &mut inline
     } else {
-        threaded = ThreadRunner::new(control.clone(), clock_kind, false);
+        threaded = ThreadRunner::new(control.clone(), clock_kind, false, gpu.clone());
         &mut threaded
     };
     let outcome = search(
@@ -107,6 +118,7 @@ fn bench(args: &[String]) -> i32 {
             area_bound: area_lower_bound(n, m, p),
             max_seconds: seconds,
             lanes,
+            gpu_lanes: gpu::lanes(gpu.as_ref(), &problem, 1),
             seed,
             memory: Memory::empty(),
             now: &now,
@@ -121,7 +133,7 @@ fn bench(args: &[String]) -> i32 {
     println!(
         "{}",
         json!({
-            "N": n, "M": m, "P": p, "seed": seed, "seconds": seconds, "lanes": lanes,
+            "N": n, "M": m, "P": p, "seed": seed, "seconds": seconds, "lanes": lanes, "gpu": gpu.as_ref().map(|g| g.name()),
             "clock": if clock_kind == ClockKind::ThreadCpu { "cpu" } else { "wall" },
             "score": outcome.best.as_ref().map(|b| b.score),
             "method": outcome.best.as_ref().map(|b| b.job.method.name()),

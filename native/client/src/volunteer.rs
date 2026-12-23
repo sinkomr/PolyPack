@@ -134,6 +134,7 @@ pub(crate) struct Shared {
     kinds: Vec<Kind>,
     /// The kinds' own searches (real_search.rs); None without --dimensions.
     pub(crate) searcher: Option<Arc<dyn SpaceSearcher>>,
+    gpu: Option<Arc<dyn crate::gpu::Hardener>>,
     /// Target mode's list and the leaders' search times (--target-max-budget).
     targets: Mutex<Option<TargetPool>>,
     budgets: Mutex<Option<BudgetCache>>,
@@ -356,6 +357,13 @@ pub fn run(o: Options) -> i32 {
     } else {
         None
     };
+    let gpu = match o.gpu.as_deref().map(crate::gpu::open).transpose() {
+        Ok(g) => g,
+        Err(why) => {
+            log(&format!("Cannot use --gpu: {why}"));
+            return 1;
+        }
+    };
     let shared = Arc::new(Shared {
         clock: ActiveClock::new(),
         stop,
@@ -374,6 +382,7 @@ pub fn run(o: Options) -> i32 {
         rng: Mutex::new(Rng::new(random_u32())),
         kinds,
         searcher,
+        gpu,
         targets: Mutex::new(None),
         budgets: Mutex::new(None),
         reloading: AtomicBool::new(false),
@@ -553,6 +562,9 @@ fn banner(s: &Shared) {
             )
         }
     ));
+    if let Some(g) = &s.gpu {
+        log(&format!("GPU: {}, for flat problems", g.name()));
+    }
     let methods: Vec<&str> = polypack_flat::methods::ALL.iter().filter(|m| m.available() && !matches!(m, Method::Identity | Method::Seed | Method::Polish)).map(|m| m.name()).collect();
     let searches = match (&o.dimensions, o.only_dimensions) {
         (None, _) => format!("search methods {}", methods.join(", ")),
@@ -885,6 +897,7 @@ fn candidate_of_file(v: &Value, problem: &Problem) -> Option<Candidate> {
                 Some("polish") => "polish",
                 _ => "fresh",
             },
+            gpu: false,
         },
         params: v.get("params").cloned().unwrap_or(Value::Null),
     })
@@ -1071,13 +1084,14 @@ fn search_one(s: &Arc<Shared>, problem: Problem, lanes: usize) -> Searched {
             if cb.map_or(true, |x| b.score < x * (1.0 - 1e-9)) {
                 *cb = Some(b.score);
                 let vs = cur.leader.lock().unwrap().map_or(String::new(), |l| format!(", {} against the leader", relative_percent(b.score, l)));
-                log(&format!("{sub}best so far {} ({}, {}, seed {}){vs}", format_score(b.score), b.job.method.name(), b.job.kind, b.job.seed));
+                let on = if b.job.gpu { ", GPU" } else { "" };
+                log(&format!("{sub}best so far {} ({}, {}{on}, seed {}){vs}", format_score(b.score), b.job.method.name(), b.job.kind, b.job.seed));
             }
         }
     };
     let now = || s.clock.now();
     let memory_now = || s.memory.lock().unwrap().clone();
-    let mut runner = ThreadRunner::new(control.clone(), ClockKind::Wall, s.o.low_priority);
+    let mut runner = ThreadRunner::new(control.clone(), ClockKind::Wall, s.o.low_priority, s.gpu.clone());
     let started_at = s.clock.now();
     // target mode: the search ends early once it is ahead of the holder by --target-margin, after
     // --target-min-seconds (checked every EARLY_CHECK_MS on a thread of its own)
@@ -1118,6 +1132,7 @@ fn search_one(s: &Arc<Shared>, problem: Problem, lanes: usize) -> Searched {
                 area_bound: info.area_bound,
                 max_seconds,
                 lanes,
+                gpu_lanes: crate::gpu::lanes(s.gpu.as_ref(), &problem, s.o.parallel_problems),
                 seed: engine_seed,
                 memory,
                 now: &now,

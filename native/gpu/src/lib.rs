@@ -1,0 +1,233 @@
+//! Soft-to-rigid hardening (polypack_flat's `harden`) on a GPU: thousands of independent runs of
+//! one flat problem at a time, through Vulkan compute.
+//!
+//! The GPU works in single precision and only proposes arrangements. Nothing it returns is taken
+//! as valid: each arrangement is legalised, scored and polished by polypack_flat, in double
+//! precision and with the server's rule, as an arrangement from any other start.
+//!
+//! See docs/GPU.md for the design and the measurements.
+
+mod shader;
+mod vk;
+
+use polypack_flat::methods::harden::{Params, Stages};
+use polypack_flat::rng::{mix_seed, Rng};
+use polypack_flat::shapes::{piece_inradius, Config, Pose, Problem};
+use std::collections::VecDeque;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Condvar, Mutex, PoisonError};
+use std::time::Duration;
+
+/// Pieces moved at once, over all replicas: enough to keep a large GPU's lanes filled.
+const PIECES_AT_ONCE: usize = 1 << 18;
+/// Pipelines kept for problems seen lately.
+const PIPELINES: usize = 16;
+
+type Key = (Problem, bool);
+
+struct Inner {
+    device: vk::Device,
+    pipelines: Vec<(Key, ash::vk::Pipeline)>,
+}
+
+/// An open GPU. Runs from several threads take turns, in the order they asked.
+pub struct Gpu {
+    turns: Turns,
+    inner: Mutex<Inner>,
+    name: String,
+    limits: vk::Limits,
+    lost: AtomicBool,
+}
+
+/// A queue at the GPU. A mutex alone would let a thread whose runs follow each other closely keep
+/// the others waiting for as long as it likes.
+#[derive(Default)]
+struct Turns {
+    /// The next number to give out, and the numbers waiting; the first of them has its turn.
+    state: Mutex<(u64, VecDeque<u64>)>,
+    moved: Condvar,
+}
+
+struct Turn<'a>(&'a Turns, u64);
+
+impl Turns {
+    /// None when `stop` answered true before the turn came.
+    fn wait(&self, stop: &dyn Fn() -> bool) -> Option<Turn<'_>> {
+        let mut s = self.state.lock().unwrap_or_else(PoisonError::into_inner);
+        let turn = Turn(self, s.0);
+        s.0 += 1;
+        s.1.push_back(turn.1);
+        while s.1.front() != Some(&turn.1) {
+            s = self.moved.wait_timeout(s, Duration::from_millis(50)).unwrap_or_else(PoisonError::into_inner).0;
+            // `stop` may take its time (a pause): the queue is not locked meanwhile
+            drop(s);
+            if stop() {
+                return None;
+            }
+            s = self.state.lock().unwrap_or_else(PoisonError::into_inner);
+        }
+        Some(turn)
+    }
+}
+
+impl Drop for Turn<'_> {
+    fn drop(&mut self) {
+        self.0.state.lock().unwrap_or_else(PoisonError::into_inner).1.retain(|&n| n != self.1);
+        self.0.moved.notify_all();
+    }
+}
+
+/// The end of one replica: true shapes in the moving container's frame, overlaps not yet removed.
+#[derive(Clone, Debug)]
+pub struct Replica {
+    /// Which of the batch's starts it came from.
+    pub index: usize,
+    /// The container's size when the run ended; the legalised arrangement's is near it.
+    pub size: f64,
+    pub config: Config,
+}
+
+impl Gpu {
+    /// Open the machine's first GPU, or the first device whose name contains `wanted`.
+    pub fn open(wanted: Option<&str>) -> Result<Gpu, String> {
+        let device = vk::Device::open(wanted)?;
+        Ok(Gpu { turns: Turns::default(), name: device.name.clone(), limits: device.limits, lost: AtomicBool::new(false), inner: Mutex::new(Inner { device, pipelines: Vec::new() }) })
+    }
+
+    pub fn name(&self) -> &str {
+        &self.name
+    }
+
+    /// Replicas in one run of a problem; None when the device cannot run it.
+    pub fn replicas(&self, problem: &Problem) -> Option<usize> {
+        let shape = shader::layout(problem.p, &self.limits)?;
+        let bytes = 4 * (6 * problem.p + 2) as u64;
+        let most = (self.limits.buffer_bytes / bytes).min(self.limits.workgroups as u64 * shape.replicas as u64) as usize;
+        let groups = (PIECES_AT_ONCE / problem.p).min(most) / shape.replicas;
+        Some(groups.max(1) * shape.replicas)
+    }
+
+    /// Whether the device was lost: every run fails from then on.
+    pub fn lost(&self) -> bool {
+        self.lost.load(Ordering::Relaxed)
+    }
+
+    /// Harden `replicas(problem)` starts: random ones, or all from `start`, told apart by their
+    /// noise. The path must be "harden" or "rigid". A device too slow to end them all in `seconds`
+    /// (asked when the GPU is free for this batch) leaves some out. The ends come back smallest container first, without those left out or
+    /// diverged; none when `stop` answered true before the end, or when not even one workgroup's
+    /// runs fit the time.
+    pub fn harden(&self, problem: Problem, params: &Params, start: Option<&Config>, seed: u32, seconds: &dyn Fn() -> f64, stop: &dyn Fn() -> bool) -> Result<Vec<Replica>, String> {
+        params.check()?;
+        let rigid = match params.path.as_str() {
+            "harden" => false,
+            "rigid" => true,
+            other => return Err(format!("the GPU does not follow the path {other}")),
+        };
+        if !rigid && params.tau0 != 1.0 {
+            return Err("the GPU hardens from tau0 = 1 only".into());
+        }
+        let shape = shader::layout(problem.p, &self.limits).ok_or("the problem has too many pieces for this GPU")?;
+        let replicas = self.replicas(&problem).ok_or("the problem has too many pieces for this GPU")?;
+        let p = problem.p;
+        let stride = 6 * p + 2;
+        let mut state = vec![0f32; replicas * stride];
+        let mut stages = Stages::new(problem);
+        let mut rng = Rng::new(seed);
+        let adopted = start.map(|s| {
+            let (poses, size) = stages.adopt(s);
+            (poses.to_vec(), size)
+        });
+        for r in state.chunks_exact_mut(stride) {
+            let (poses, size) = match &adopted {
+                Some((poses, size)) => (&poses[..], *size),
+                None => stages.scatter(params.fill, &mut rng),
+            };
+            for (to, q) in r.chunks_exact_mut(6).zip(poses) {
+                to[..3].copy_from_slice(&[q.x as f32, q.y as f32, q.theta as f32]);
+            }
+            r[6 * p] = size as f32;
+        }
+
+        // a supplied arrangement is not compressed first
+        let compress = if start.is_some() { 0 } else { params.compress_steps };
+        let steps = compress + params.morph_steps + params.settle_steps;
+        let length = 2.0 * piece_inradius(problem.n);
+        let push = |first: u32, count: u32| {
+            let words = [
+                first,
+                count,
+                compress,
+                params.morph_steps,
+                params.settle_steps,
+                mix_seed(seed, 0x6770_7500),
+                ((params.pressure * length) as f32).to_bits(),
+                ((params.noise * length) as f32).to_bits(),
+            ];
+            let mut out = [0u8; vk::PUSH_BYTES];
+            for (to, w) in out.chunks_exact_mut(4).zip(words) {
+                to.copy_from_slice(&w.to_ne_bytes());
+            }
+            out
+        };
+        let ended = {
+            let Some(_turn) = self.turns.wait(stop) else { return Ok(Vec::new()) };
+            let mut inner = self.inner.lock().map_err(|_| {
+                // a run panicked: what it left behind is unknown
+                self.lost.store(true, Ordering::Relaxed);
+                "the GPU failed earlier"
+            })?;
+            let ended = inner
+                .pipeline((problem, rigid), shape)
+                .and_then(|pipeline| inner.device.run(pipeline, &mut state, (replicas / shape.replicas) as u32, steps, seconds(), &push, stop));
+            self.lost.store(inner.device.lost.get(), Ordering::Relaxed);
+            ended?
+        };
+        state.truncate(ended as usize * shape.replicas * stride);
+        let unit = polypack_flat::methods::harden::size_unit(problem.m);
+        let mut ends: Vec<Replica> = state
+            .chunks_exact(stride)
+            .enumerate()
+            .filter(|(_, r)| r.iter().all(|v| v.is_finite() && v.abs() < 1e5))
+            .map(|(index, r)| Replica {
+                index,
+                size: r[6 * p] as f64 / unit,
+                config: Config {
+                    n: problem.n,
+                    m: problem.m,
+                    pieces: r[..6 * p].chunks_exact(6).map(|q| Pose::new(q[0] as f64, q[1] as f64, q[2] as f64)).collect(),
+                    phi: 0.0,
+                },
+            })
+            .collect();
+        ends.sort_by(|a, b| a.size.total_cmp(&b.size));
+        Ok(ends)
+    }
+}
+
+impl Inner {
+    /// The pipeline of a problem, built when it is not among those kept.
+    fn pipeline(&mut self, key: Key, shape: shader::Shape) -> Result<ash::vk::Pipeline, String> {
+        if let Some(i) = self.pipelines.iter().position(|(k, _)| *k == key) {
+            let kept = self.pipelines.remove(i);
+            self.pipelines.push(kept);
+        } else {
+            let spirv = shader::compile(&shader::source(&key.0, key.1, shape))?;
+            let made = self.device.pipeline(&spirv)?;
+            if self.pipelines.len() == PIPELINES {
+                let (_, old) = self.pipelines.remove(0);
+                self.device.destroy_pipeline(old);
+            }
+            self.pipelines.push((key, made));
+        }
+        Ok(self.pipelines[self.pipelines.len() - 1].1)
+    }
+}
+
+impl Drop for Inner {
+    fn drop(&mut self) {
+        for (_, p) in self.pipelines.drain(..) {
+            self.device.destroy_pipeline(p);
+        }
+    }
+}

@@ -211,6 +211,27 @@ fn plan_phases(steps: i64, full: Phases, compression: bool) -> Phases {
     Phases { compress, morph: count - compress - settle, settle }
 }
 
+/// The shape, the pressure and the noise of one step: the phase, the progress u within it, and the
+/// reference's schedules; `length` turns the piece length units of the pressure and the noise into
+/// lengths.
+fn schedule(done: i64, plan: &Phases, path: Path, params: &Params, length: f64, n: u32) -> (Soft, f64, f64) {
+    let pressure = params.pressure * length;
+    let noise = params.noise * length;
+    let shape = |u: f64| {
+        let (g, t) = path_shape(path, u, n, params.tau0, params.gamma0);
+        soft_shape(n, g, t)
+    };
+    if done < plan.compress {
+        (shape(0.0), 3.0 * pressure, 0.015 * noise * (1.0 - done as f64 / plan.compress as f64))
+    } else if done < plan.compress + plan.morph {
+        let u = (done - plan.compress) as f64 / plan.morph as f64;
+        (shape(u), pressure, 0.004 * noise * (1.0 - u))
+    } else {
+        let past = (done - plan.compress - plan.morph) as f64;
+        (shape(1.0), pressure * math::pow(10f64, -4.0 * past / plan.settle as f64), 0.0)
+    }
+}
+
 /// Number of runs for an evaluation allowance: the requested number, or as many full-length runs
 /// as fit (at least one); every run needs one assessment.
 fn plan_runs(evals: f64, full_steps: f64, interval: f64, restarts: f64) -> f64 {
@@ -294,6 +315,21 @@ struct Report {
     size_gradient: f64,
 }
 
+/// The container's size variable per unit of its size: the variable is the radius for a circle,
+/// from M = 7 on the apothem, below that the side.
+pub fn size_unit(m: u32) -> f64 {
+    if m == 0 {
+        container_inradius(0)
+    } else {
+        1f64.max(inradius(m))
+    }
+}
+
+/// Largest translation of a piece, and largest change of the container, in one step.
+pub fn translation_cap(n: u32) -> f64 {
+    STEP_CAP * std::f64::consts::SQRT_2 * bounding_radius(n)
+}
+
 /// State of one run: poses and velocities, and a container centred at the origin with a
 /// horizontal bottom edge whose size variable L moves under inward pressure.
 ///
@@ -358,10 +394,9 @@ impl Dynamics {
             gt: vec![0.0; p],
             l: 1.0,
             vl: 0.0,
-            // L is the radius for a circle; from M = 7 on the apothem, below that the side
-            unit: if m == 0 { container_inradius(0) } else { 1f64.max(inradius(m)) },
+            unit: size_unit(m),
             length: 2.0 * piece_inradius(n),
-            cap: STEP_CAP * std::f64::consts::SQRT_2 * bounding_radius(n),
+            cap: translation_cap(n),
             apothem: container_inradius(m),
             pairs: Vec::new(),
             grid: NeighborGrid::new(),
@@ -899,7 +934,6 @@ pub fn execute(ctx: &mut Ctx) {
     let problem = ctx.problem;
     let (n, p) = (problem.n, problem.p);
     let path = Path::parse(&params.path);
-    let (tau0, gamma0) = (params.tau0, params.gamma0);
     let interval = params.evaluation_interval as i64;
     let full = Phases { compress: params.compress_steps as i64, morph: params.morph_steps as i64, settle: params.settle_steps as i64 };
     let full_steps = full.total();
@@ -932,12 +966,6 @@ pub fn execute(ctx: &mut Ctx) {
         } else {
             state.scatter(params.fill, &mut ctx.rng);
         }
-        // pressure and noise in piece length units
-        let pressure = params.pressure * state.length;
-        let noise = params.noise * state.length;
-        let (g, t) = path_shape(path, 0.0, n, tau0, gamma0);
-        let mut soft = soft_shape(n, g, t);
-
         // Until something valid has been scored, a stop would leave the run without a result and
         // the first steps of a large problem take a noticeable time. When the framework holds no
         // valid start and the run can afford it, one arrangement is therefore scored first: the
@@ -966,22 +994,7 @@ pub fn execute(ctx: &mut Ctx) {
             if ctx.should_stop() {
                 return;
             }
-            // phase, progress u within it, and the reference's pressure and noise for this step
-            let mut strength = pressure;
-            let mut sigma = 0.0;
-            if done < plan.compress {
-                strength = 3.0 * pressure;
-                sigma = 0.015 * noise * (1.0 - done as f64 / plan.compress as f64);
-            } else if done < plan.compress + plan.morph {
-                let u = (done - plan.compress) as f64 / plan.morph as f64;
-                let (g, t) = path_shape(path, u, n, tau0, gamma0);
-                soft = soft_shape(n, g, t);
-                sigma = 0.004 * noise * (1.0 - u);
-            } else {
-                let (g, t) = path_shape(path, 1.0, n, tau0, gamma0);
-                soft = soft_shape(n, g, t);
-                strength = pressure * math::pow(10f64, -4.0 * (done - plan.compress - plan.morph) as f64 / plan.settle as f64);
-            }
+            let (soft, strength, sigma) = schedule(done, &plan, path, &params, state.length, n);
             state.work = 0.0;
             let report = state.gradient(&soft);
             state.advance(&report, strength, sigma, &mut ctx.rng);
@@ -1002,6 +1015,52 @@ pub fn execute(ctx: &mut Ctx) {
             }
         }
         run += 1;
+    }
+}
+
+/// The method's stages on their own, for a run whose steps are taken elsewhere (native/gpu): the
+/// start of a run, and the legalisation of its end.
+pub struct Stages {
+    state: Dynamics,
+    tester: PairTester,
+}
+
+impl Stages {
+    pub fn new(problem: Problem) -> Self {
+        Stages { state: Dynamics::new(problem), tester: PairTester::new(problem.n) }
+    }
+
+    /// A random start in a container of `fill` times the pieces' area: the poses, and the
+    /// container's size variable.
+    pub fn scatter(&mut self, fill: f64, rng: &mut Rng) -> (&[Pose], f64) {
+        self.state.scatter(fill, rng);
+        (&self.state.poses, self.state.l)
+    }
+
+    /// The start a supplied arrangement gives.
+    pub fn adopt(&mut self, config: &Config) -> (&[Pose], f64) {
+        self.state.adopt(config);
+        (&self.state.poses, self.state.l)
+    }
+
+    /// Take a run's steps from the start last made, unscored; the poses and the size variable they
+    /// end at. The reference of the steps taken elsewhere.
+    pub fn follow(&mut self, params: &Params, compression: bool, rng: &mut Rng) -> (&[Pose], f64) {
+        let state = &mut self.state;
+        let compress = if compression { params.compress_steps as i64 } else { 0 };
+        let plan = Phases { compress, morph: params.morph_steps as i64, settle: params.settle_steps as i64 };
+        let path = Path::parse(&params.path);
+        for done in 0..plan.total() {
+            let (soft, pressure, noise) = schedule(done, &plan, path, params, state.length, state.n);
+            let report = state.gradient(&soft);
+            state.advance(&report, pressure, noise, rng);
+        }
+        (&state.poses, state.l)
+    }
+
+    /// The arrangement with true shapes, scaled about its centre to first contact.
+    pub fn legalise(&mut self, config: &Config) -> Option<Config> {
+        legalise_fast(config, &mut self.state.grid, &mut self.tester)
     }
 }
 

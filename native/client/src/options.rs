@@ -51,6 +51,8 @@ pub struct Options {
     /// first name --spaces), in the order of SPACE_NAMES ("all" names every one); None when the
     /// option is not given: then no problem of them is drawn or read.
     pub dimensions: Option<Vec<SpaceName>>,
+    /// The GPU to use (--gpu): "auto", or a part of its name.
+    pub gpu: Option<String>,
     /// --only-dimensions (or --only-spaces): no flat problem is drawn.
     pub only_dimensions: bool,
 }
@@ -112,6 +114,8 @@ Usage: polypack-native [options]
                            address's 120, and are paced at it
   --priority low|normal    CPU priority of the search threads (default low)
   --no-battery-pause       keep searching on battery power (by default it pauses)
+  --gpu auto|NAME          also harden flat problems on a GPU, through Vulkan: \"auto\" for the first
+                           one, or a part of a device's name. Needs a build with the gpu feature
   --once                   search one problem, then exit
   --help                   this text
   --version                the version
@@ -153,7 +157,7 @@ Target mode: re-search the low-effort records of one holder.
 The modes are meant to run as separate processes, each with its own --state directory.
 
 Benchmark (no server): polypack-native bench --N n --M m --P p [--seconds S] [--seed K]
-  [--lanes L] [--clock cpu|wall]: one problem's search, printed as JSON.
+  [--lanes L] [--clock cpu|wall] [--gpu auto|NAME]: one problem's search, printed as JSON.
 
 Stop it with Ctrl-C: it submits the current problem's best if that beats the leader, saves its
 state and exits within about 30 s. A second Ctrl-C exits at once.
@@ -290,6 +294,7 @@ const VALUE_OPTIONS: &[&str] = &[
     "target-margin",
     "dimensions",
     "spaces",
+    "gpu",
 ];
 const FLAG_OPTIONS: &[&str] = &[
     "dry-run",
@@ -432,6 +437,13 @@ pub fn parse_options(argv: &[String], machine: &Machine) -> Result<Parsed, Optio
     if only_dimensions && (get("N").is_some() || get("M").is_some()) {
         return Err(OptionError(format!("--N and --M filter the flat problems, which {only} leaves out")));
     }
+    let gpu = get("gpu").map(|g| g.trim().to_string());
+    if gpu.as_deref() == Some("") {
+        return Err(OptionError("--gpu is empty: give \"auto\" or a part of a device's name".into()));
+    }
+    if gpu.is_some() && only_dimensions {
+        return Err(OptionError(format!("--gpu searches flat problems, which {only} leaves out")));
+    }
     if target_holder.is_some() && dimensions.is_some() {
         return Err(OptionError(format!(
             "--target-holder searches flat problems only: leave out --{dim_flag}, or run a second process with its own --state directory"
@@ -528,6 +540,7 @@ pub fn parse_options(argv: &[String], machine: &Machine) -> Result<Parsed, Optio
         target_min_seconds,
         target_margin,
         dimensions,
+        gpu,
         only_dimensions,
     }))
 }
@@ -610,5 +623,9 @@ mod tests {
         assert!(run(&["--dimensions", "torus", "--only-dimensions", "--N", "4"]).unwrap_err().contains("leaves out"));
         assert!(run(&["--dimensions", "torus", "--target-holder", "x"]).unwrap_err().contains("flat problems only"));
         assert!(run(&["--space-method", "x"]).unwrap_err().contains("Auto"));
+        assert_eq!(run(&[]).unwrap().gpu, None);
+        assert_eq!(run(&["--gpu", "auto"]).unwrap().gpu.as_deref(), Some("auto"));
+        assert!(run(&["--gpu", " "]).unwrap_err().contains("empty"));
+        assert!(run(&["--gpu", "auto", "--dimensions", "all", "--only-dimensions"]).unwrap_err().contains("leaves out"));
     }
 }
