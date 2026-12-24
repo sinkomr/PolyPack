@@ -7,6 +7,8 @@ mod answers;
 mod engine;
 mod format;
 mod gpu;
+#[cfg(all(feature = "gpu", feature = "real-search"))]
+mod gpu_spaces;
 mod http;
 mod memory;
 mod options;
@@ -46,6 +48,42 @@ fn known_of_file(path: &str, problem: &Problem) -> Result<engine::Known, String>
     Ok(engine::Known { config: polypack_flat::shapes::Config { n: problem.n, m: problem.m, pieces, phi }, score })
 }
 
+/// `bench --id SPACE/...`: the same for a problem of the other kinds, whose searches only the clock
+/// ends; --from takes a file with `{"config": .., "score": ..}`.
+fn bench_space(id: &str, seconds: f64, seed: u32, lanes: usize, device: Option<String>, gpu_only: bool, from: Option<String>) -> i32 {
+    let space = id.split('/').next().unwrap_or("");
+    let run = || -> Result<(), String> {
+        let mut searcher = real_search::searcher()?;
+        if let Some(d) = &device {
+            searcher = gpu::open(d)?.spaces(searcher, gpu_only);
+        }
+        let known = match &from {
+            None => None,
+            Some(f) => {
+                let v: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(f).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
+                Some(space_engine::Known { config: v["config"].clone(), score: v["score"].as_f64().ok_or("no score")?, source: "site" })
+            }
+        };
+        let t = Instant::now();
+        let now = || t.elapsed().as_secs_f64();
+        let check = |_: &serde_json::Value, s: f64| Ok(s);
+        let input = space_engine::SpaceSearchInput { space, id, known: known.as_ref(), bound: None, max_seconds: seconds, lanes, seed, now: &now, check: &check, low_priority: false };
+        let mut trace = Vec::new();
+        let out = space_engine::search_space_problem(&input, searcher.as_ref(), &Control::new(), &mut |r, b| {
+            trace.push(json!([(t.elapsed().as_secs_f64() * 100.0).round() / 100.0, r.kind, r.score, b.map(|b| b.score), r.reason]));
+        });
+        println!("{}", json!({ "id": id, "score": out.best.as_ref().map(|b| b.score), "stopped": out.stopped, "jobs": out.jobs, "evaluations": out.evaluations, "engine_seconds": now(), "trace": trace, "config": out.best.map(|b| b.config) }));
+        Ok(())
+    };
+    match run() {
+        Ok(()) => 0,
+        Err(e) => {
+            eprintln!("bench: {e}");
+            1
+        }
+    }
+}
+
 /// `bench --N n --M m --P p [--seconds S] [--seed K] [--lanes L] [--clock cpu|wall] [--gpu auto|NAME] [--gpu-only]
 /// [--from FILE]`: the engine on one problem, from scratch or from the packing of a FILE like those
 /// in the state directory's `best`, as the volunteer client runs it, without a server.
@@ -62,6 +100,7 @@ fn bench(args: &[String]) -> i32 {
     let mut device = None;
     let mut gpu_only = false;
     let mut from = None;
+    let mut id: Option<String> = None;
     let mut i = 0;
     while i < args.len() {
         if args[i] == "--gpu-only" {
@@ -80,12 +119,16 @@ fn bench(args: &[String]) -> i32 {
             "--clock" => cpu = v == "cpu",
             "--gpu" => device = Some(v),
             "--from" => from = Some(v),
+            "--id" => id = Some(v),
             other => {
                 eprintln!("bench: unknown option {other}");
                 return 2;
             }
         }
         i += 2;
+    }
+    if let Some(id) = id {
+        return bench_space(&id, seconds, seed, lanes, device, gpu_only, from);
     }
     let (Some(n), Some(m), Some(p)) = (n, m, p) else {
         eprintln!("bench needs --N, --M and --P");

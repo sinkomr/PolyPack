@@ -364,6 +364,10 @@ pub fn run(o: Options) -> i32 {
             return 1;
         }
     };
+    let searcher = match (&gpu, searcher) {
+        (Some(g), Some(s)) => Some(g.spaces(s, o.gpu_only)),
+        (_, s) => s,
+    };
     let shared = Arc::new(Shared {
         clock: ActiveClock::new(),
         stop,

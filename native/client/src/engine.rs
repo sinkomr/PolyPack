@@ -853,6 +853,12 @@ mod tests {
         shaken: std::sync::atomic::AtomicUsize,
     }
 
+    impl crate::gpu::Spaces for FakeGpu {
+        fn spaces(&self, inner: Arc<dyn crate::space_engine::SpaceSearcher>, _: bool) -> Arc<dyn crate::space_engine::SpaceSearcher> {
+            inner
+        }
+    }
+
     impl Hardener for FakeGpu {
         fn name(&self) -> &str {
             "fake"

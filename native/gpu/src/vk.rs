@@ -441,6 +441,14 @@ fn fitting(workgroups: u32, needed: f64, left: f64) -> u32 {
 /// Bytes of push constants a shader takes (Vulkan guarantees 128).
 pub const PUSH_BYTES: usize = 36;
 
+pub fn push_words(words: &[u32; PUSH_BYTES / 4]) -> [u8; PUSH_BYTES] {
+    let mut out = [0u8; PUSH_BYTES];
+    for (to, w) in out.chunks_exact_mut(4).zip(words) {
+        to.copy_from_slice(&w.to_ne_bytes());
+    }
+    out
+}
+
 struct Opened {
     device: ash::Device,
     memory: vk::PhysicalDeviceMemoryProperties,

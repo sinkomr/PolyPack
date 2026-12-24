@@ -3,6 +3,7 @@
 //! precision, before the engine sees them. The build needs the `gpu` feature.
 
 use crate::engine::{policy, Job, JobResult};
+use crate::space_engine::SpaceSearcher;
 use polypack_flat::clock::ClockKind;
 use polypack_flat::enclose::enclose_fast;
 use polypack_flat::methods::harden::{Params, Stages};
@@ -15,7 +16,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 /// Hardens a batch of starts at once.
-pub trait Hardener: Send + Sync {
+pub trait Hardener: Spaces + Send + Sync {
     fn name(&self) -> &str;
     fn takes(&self, problem: &Problem) -> bool;
     /// The ends of a batch, smallest container first and not yet legalised: from random starts, or
@@ -24,6 +25,11 @@ pub trait Hardener: Send + Sync {
     /// or when `stop` ended it.
     #[allow(clippy::too_many_arguments)]
     fn harden(&self, problem: Problem, params: &Params, start: Option<&Config>, shake: bool, seed: u32, seconds: &dyn Fn() -> f64, stop: &dyn Fn() -> bool) -> Result<Vec<Config>, String>;
+}
+
+/// Whether this GPU, given the kinds' own searches, has a search of its own for some of them.
+pub trait Spaces {
+    fn spaces(&self, inner: Arc<dyn SpaceSearcher>, only: bool) -> Arc<dyn SpaceSearcher>;
 }
 
 /// Of a batch's ends, by the size the GPU gives, one in this many is legalised and scored (and at
@@ -155,7 +161,18 @@ pub fn run_gpu_job(job: Job, gpu: &dyn Hardener, control: &Control) -> JobResult
 /// Open the GPU --gpu names: "auto" for the machine's first one, else a part of its name.
 #[cfg(feature = "gpu")]
 pub fn open(which: &str) -> Result<Arc<dyn Hardener>, String> {
-    struct Vulkan(polypack_gpu::Gpu);
+    struct Vulkan(Arc<polypack_gpu::Gpu>);
+    impl Spaces for Vulkan {
+        fn spaces(&self, inner: Arc<dyn SpaceSearcher>, only: bool) -> Arc<dyn SpaceSearcher> {
+            #[cfg(feature = "real-search")]
+            return Arc::new(crate::gpu_spaces::GpuSpaces { gpu: self.0.clone(), inner, only, running: Default::default() });
+            #[cfg(not(feature = "real-search"))]
+            {
+                let _ = only;
+                inner
+            }
+        }
+    }
     impl Hardener for Vulkan {
         fn name(&self) -> &str {
             self.0.name()
@@ -178,7 +195,7 @@ pub fn open(which: &str) -> Result<Arc<dyn Hardener>, String> {
         return Err("no device named".into());
     }
     let wanted = if which.eq_ignore_ascii_case("auto") { None } else { Some(which) };
-    Ok(Arc::new(Vulkan(polypack_gpu::Gpu::open(wanted)?)))
+    Ok(Arc::new(Vulkan(Arc::new(polypack_gpu::Gpu::open(wanted)?))))
 }
 
 #[cfg(not(feature = "gpu"))]

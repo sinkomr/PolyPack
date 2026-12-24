@@ -6,7 +6,7 @@ use naga::valid::{Capabilities, ValidationFlags, Validator};
 use polypack_flat::shapes::{bounding_radius, circumradius, inradius, piece_inradius, Problem, DISK_RADIUS};
 use polypack_flat::methods::harden;
 
-const SOURCE: &str = include_str!("harden.wgsl");
+pub const SOURCE: &str = include_str!("harden.wgsl");
 
 /// Invocations a workgroup is filled up to with replicas of a small problem.
 const GROUP: usize = 128;
@@ -41,8 +41,8 @@ pub fn layout(p: usize, limits: &Limits) -> Option<Shape> {
     (neighbours >= FEWEST_NEIGHBOURS).then_some(Shape { replicas, neighbours })
 }
 
-/// The WGSL of a problem.
-pub fn source(problem: &Problem, rigid: bool, shape: Shape) -> String {
+/// A problem's constants, which come before harden.wgsl.
+pub fn constants(problem: &Problem, rigid: bool, shape: Shape) -> String {
     let n = problem.n;
     let (r1, i1) = if n == 0 { (0.0, DISK_RADIUS) } else { (circumradius(n), inradius(n)) };
     let mut s = format!(
@@ -63,7 +63,7 @@ pub fn source(problem: &Problem, rigid: bool, shape: Shape) -> String {
     ] {
         s.push_str(&format!("const {name}: f32 = {:?};\n", v as f32));
     }
-    s + SOURCE
+    s
 }
 
 /// Validated SPIR-V of a WGSL text with one entry point, `main`.

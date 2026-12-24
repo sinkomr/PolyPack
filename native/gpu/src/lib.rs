@@ -7,6 +7,7 @@
 //!
 //! See docs/GPU.md for the design and the measurements.
 
+pub mod balls;
 mod moves;
 mod shader;
 mod vk;
@@ -24,7 +25,8 @@ const PIECES_AT_ONCE: usize = 1 << 18;
 /// Pipelines kept for problems seen lately.
 const PIPELINES: usize = 16;
 
-type Key = (Problem, bool);
+/// A shader and the constants it was specialised with.
+type Key = (&'static str, String);
 
 struct Inner {
     device: vk::Device,
@@ -178,7 +180,7 @@ impl Gpu {
         let steps = compress + params.morph_steps + params.settle_steps;
         let length = 2.0 * piece_inradius(problem.n);
         let push = |first: u32, count: u32| {
-            let words = [
+            vk::push_words(&[
                 first,
                 count,
                 compress,
@@ -188,26 +190,10 @@ impl Gpu {
                 ((params.pressure * length) as f32).to_bits(),
                 ((params.noise * length) as f32).to_bits(),
                 if shaken { compress + params.morph_steps } else { 0 },
-            ];
-            let mut out = [0u8; vk::PUSH_BYTES];
-            for (to, w) in out.chunks_exact_mut(4).zip(words) {
-                to.copy_from_slice(&w.to_ne_bytes());
-            }
-            out
+            ])
         };
-        let ended = {
-            let Some(_turn) = self.turns.wait(stop) else { return Ok(Vec::new()) };
-            let mut inner = self.inner.lock().map_err(|_| {
-                // a run panicked: what it left behind is unknown
-                self.lost.store(true, Ordering::Relaxed);
-                "the GPU failed earlier"
-            })?;
-            let ended = inner
-                .pipeline((problem, rigid), shape)
-                .and_then(|pipeline| inner.device.run(pipeline, &mut state, (replicas / shape.replicas) as u32, steps, seconds(), &push, stop));
-            self.lost.store(inner.device.lost.get(), Ordering::Relaxed);
-            ended?
-        };
+        let constants = shader::constants(&problem, rigid, shape);
+        let ended = self.run_shader("harden", &constants, shader::SOURCE, &mut state, (replicas / shape.replicas) as u32, steps, seconds, &push, stop)?;
         state.truncate(ended as usize * shape.replicas * stride);
         let unit = polypack_flat::methods::harden::size_unit(problem.m);
         let mut ends: Vec<Replica> = state
@@ -228,16 +214,44 @@ impl Gpu {
         ends.sort_by(|a, b| a.size.total_cmp(&b.size));
         Ok(ends)
     }
+
+    /// Wait for a turn at the GPU, then run the shader made of `constants` and `source` over `state`
+    /// (vk::Device::run): the workgroups that ended, 0 when `stop` said so.
+    #[allow(clippy::too_many_arguments)]
+    fn run_shader(
+        &self,
+        name: &'static str,
+        constants: &str,
+        source: &str,
+        state: &mut [f32],
+        workgroups: u32,
+        steps: u32,
+        seconds: &dyn Fn() -> f64,
+        push: &dyn Fn(u32, u32) -> [u8; vk::PUSH_BYTES],
+        stop: &dyn Fn() -> bool,
+    ) -> Result<u32, String> {
+        let Some(_turn) = self.turns.wait(stop) else { return Ok(0) };
+        let mut inner = self.inner.lock().map_err(|_| {
+            // a run panicked: what it left behind is unknown
+            self.lost.store(true, Ordering::Relaxed);
+            "the GPU failed earlier"
+        })?;
+        let ended = inner
+            .pipeline((name, constants.to_string()), source)
+            .and_then(|pipeline| inner.device.run(pipeline, state, workgroups, steps, seconds(), push, stop));
+        self.lost.store(inner.device.lost.get(), Ordering::Relaxed);
+        ended
+    }
 }
 
 impl Inner {
-    /// The pipeline of a problem, built when it is not among those kept.
-    fn pipeline(&mut self, key: Key, shape: shader::Shape) -> Result<ash::vk::Pipeline, String> {
+    /// The pipeline of a shader, built when it is not among those kept.
+    fn pipeline(&mut self, key: Key, source: &str) -> Result<ash::vk::Pipeline, String> {
         if let Some(i) = self.pipelines.iter().position(|(k, _)| *k == key) {
             let kept = self.pipelines.remove(i);
             self.pipelines.push(kept);
         } else {
-            let spirv = shader::compile(&shader::source(&key.0, key.1, shape))?;
+            let spirv = shader::compile(&format!("{}{source}", key.1))?;
             let made = self.device.pipeline(&spirv)?;
             if self.pipelines.len() == PIPELINES {
                 let (_, old) = self.pipelines.remove(0);
