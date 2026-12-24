@@ -481,9 +481,12 @@ impl Terms<'_> {
                 contact_points(xp, xq, nv, d, &dir)
             };
             let c2 = 2.0 * wpq * o;
-            for k in 0..ct.ia.len() {
-                self.grad_vertex(p, ct.ia[k], false, &dir, c2 * ct.wa[k]);
-                self.grad_vertex(q, ct.ib[k], false, &dir, -c2 * ct.wb[k]);
+            // (two faces taken at their centroids can have different numbers of vertices)
+            for (&v, &w) in ct.ia.iter().zip(&ct.wa) {
+                self.grad_vertex(p, v, false, &dir, c2 * w);
+            }
+            for (&v, &w) in ct.ib.iter().zip(&ct.wb) {
+                self.grad_vertex(q, v, false, &dir, -c2 * w);
             }
         }
         Ok(())

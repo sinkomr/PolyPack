@@ -74,6 +74,8 @@ const CASES: Case[] = [
   { name: "10d-ball-ball-12", kind: "job", id: "ndim/10/ball/ball/12", seed: 14, evals: 8000 },
   { name: "4d-ball-ball-16", kind: "job", id: "ndim/4/ball/ball/16", seed: 15, evals: 20000 },
   { name: "4d-cube-cube-10", kind: "job", id: "ndim/4/cube/cube/10", seed: 16, evals: 800 },
+  // pieces whose touching faces have too many vertices to pair, and not always as many each
+  { name: "7d-cube-cube-2", kind: "job", id: "ndim/7/cube/cube/2", seed: 17, evals: 150 },
   // warm-started from the fresh results above
   { name: "4d-ball-ball-5-warm", kind: "job", id: "ndim/4/ball/ball/5", seed: 21, evals: 4000, from: "4d-ball-ball-5" },
   { name: "4d-cube-cube-6-warm", kind: "job", id: "ndim/4/cube/cube/6", seed: 22, evals: 1000, from: "4d-cube-cube-6" },
