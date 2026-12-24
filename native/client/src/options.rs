@@ -78,6 +78,10 @@ pub fn default_cores(m: &Machine) -> usize {
     m.available_parallelism.saturating_sub(1).max(1)
 }
 
+/// Problems searched at once with --gpu-only, when there are threads for them: the GPU works on one
+/// while the ends of the others are polished.
+const GPU_ONLY_PROBLEMS: usize = 4;
+
 pub fn default_parallel_problems(cores: usize) -> usize {
     ((cores as f64 / THREADS_PER_PROBLEM as f64).round() as usize).max(1)
 }
@@ -119,7 +123,7 @@ Usage: polypack-native [options]
   --gpu auto|NAME          also harden flat problems on a GPU, through Vulkan: \"auto\" for the first
                            one, or a part of a device's name. Needs a build with the gpu feature
   --gpu-only               with --gpu: search with the GPU's hardening alone. The CPU only prepares its
-                           starts and polishes its ends
+                           starts and polishes its ends, and searches 4 problems at once by default
   --once                   search one problem, then exit
   --help                   this text
   --version                the version
@@ -407,7 +411,9 @@ pub fn parse_options(argv: &[String], machine: &Machine) -> Result<Parsed, Optio
     if once && asked.map_or(false, |a| a > 1) {
         return Err(OptionError("--once searches one problem: leave out --parallel-problems, or give 1".into()));
     }
-    let parallel_problems = asked.unwrap_or(if once { 1 } else { default_parallel_problems(cores) });
+    // the CPU has little to do with --gpu-only: a thread is enough for a problem
+    let usual = if flag("gpu-only") { cores.min(GPU_ONLY_PROBLEMS) } else { default_parallel_problems(cores) };
+    let parallel_problems = asked.unwrap_or(if once { 1 } else { usual });
     if parallel_problems > cores {
         return Err(OptionError(format!(
             "--parallel-problems ({parallel_problems}) is more than the search threads (--cores {cores}): each problem needs a thread"
@@ -640,6 +646,9 @@ mod tests {
         assert_eq!(run(&[]).unwrap().gpu, None);
         assert_eq!(run(&["--gpu", "auto"]).unwrap().gpu.as_deref(), Some("auto"));
         assert!(run(&["--gpu", "auto", "--gpu-only"]).unwrap().gpu_only);
+        assert_eq!(run(&["--gpu", "auto", "--gpu-only", "--cores", "4"]).unwrap().parallel_problems, 4);
+        assert_eq!(run(&["--gpu", "auto", "--gpu-only", "--cores", "2"]).unwrap().parallel_problems, 2);
+        assert_eq!(run(&["--gpu", "auto", "--cores", "4"]).unwrap().parallel_problems, 1);
         assert!(run(&["--gpu-only"]).unwrap_err().contains("needs --gpu"));
         assert!(run(&["--gpu", " "]).unwrap_err().contains("empty"));
         assert!(run(&["--gpu", "auto", "--dimensions", "all", "--only-dimensions"]).unwrap_err().contains("leaves out"));

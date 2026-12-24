@@ -12,7 +12,7 @@ cargo build --release -p polypack-native --features gpu
 ./target/release/polypack-native --gpu auto --gpu-only --cores 4 --name "your name" --minutes-per-problem 0.25
 ```
 
-`--gpu auto` takes the machine's first GPU, a discrete one before an integrated one; `--gpu "RX 6800"` takes the first device whose name contains that text. The client stops with a message when the device cannot be opened. With `--gpu-only` none of the CPU's search methods runs: the CPU only prepares the GPU's starts and legalises, polishes and checks its ends, which leaves it almost free, and `--cores 4` is plenty for four problems at once. A problem the GPU cannot search is then left without a result. It needs a Vulkan 1.1 driver and nothing else: no SDK and no shader compiler.
+`--gpu auto` takes the machine's first GPU, a discrete one before an integrated one; `--gpu "RX 6800"` takes the first device whose name contains that text. The client stops with a message when the device cannot be opened. With `--gpu-only` none of the CPU's search methods runs: the CPU only prepares the GPU's starts and legalises, polishes and checks its ends, which leaves it almost free: `--cores 4` is plenty for the four problems it then searches at once. A problem the GPU cannot search is then left without a result. It needs a Vulkan 1.1 driver and nothing else: no SDK and no shader compiler.
 
 The downloads of the release `native` have no GPU support: the static Linux builds cannot load the system's Vulkan driver. [CALC] It was developed and measured on Linux with an AMD Radeon RX 6800 (Mesa RADV). [SPEC] Windows and other vendors' GPUs should work; macOS needs MoltenVK's portability extension, which the client does not ask for.
 
