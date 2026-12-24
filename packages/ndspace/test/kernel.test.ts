@@ -119,6 +119,30 @@ describe("the nD kernel", () => {
     }
   });
 
+  it("has a gradient where faces of different sizes meet that have too many vertices to pair", () => {
+    // a facet of a 7D hypercube (64 vertices) against an edge of codimension two (32), and the other way round
+    const k = ndKernel({ d: 7, piece: "cube", container: "cube", P: 2 });
+    for (const swap of [false, true]) {
+      const upright = new Array(7 + 21 + 1).fill(0);
+      const turned = [...upright];
+      turned[0] = 1.1;
+      turned[7] = Math.tan(Math.PI / 8); // an eighth of a turn in the plane of the first two axes
+      const s = k.fromConfig({ s: 9, pieces: swap ? [turned, upright] : [upright, turned] } as never)!;
+      const g = new Float64Array(2 * k.dim + 1);
+      expect(k.energy(s, g)).toBeCloseTo((0.5 + Math.SQRT1_2 - 1.1) ** 2, 9);
+      expect([...g].every(Number.isFinite)).toBe(true);
+      for (const i of [0, k.dim]) {
+        const p = k.clone(s);
+        const m = k.clone(s);
+        p.x[i] += 1e-6;
+        m.x[i] -= 1e-6;
+        const fd = (k.energy(p) - k.energy(m)) / 2e-6;
+        expect(Math.abs(fd)).toBeGreaterThan(0.1);
+        expect(Math.abs(fd - g[i])).toBeLessThan(1e-5);
+      }
+    }
+  });
+
   it("finishes to a valid configuration in the server's rule, the smallest by scaling, and keeps one that is already valid", () => {
     for (const [d, a, b, P] of [
       [4, "cube", "cube", 6],

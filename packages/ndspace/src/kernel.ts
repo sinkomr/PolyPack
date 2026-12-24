@@ -420,10 +420,9 @@ export function ndKernel(problem: NdProblemId): SpaceKernel {
         // the derivative of the separation along its optimal direction is taken at the contact points (contact.ts)
         const ct = contactPoints(P1.X, Q1.X, nV, d, dir);
         const c2 = 2 * wpq * o;
-        for (let k = 0; k < ct.ia.length; k++) {
-          vertexGrad(G, p, P1, ct.ia[k], tau, dir, c2 * ct.wa[k]);
-          vertexGrad(G, q, Q1, ct.ib[k], tau, dir, -c2 * ct.wb[k]);
-        }
+        // (two faces taken at their centroids can have different numbers of vertices)
+        for (let k = 0; k < ct.ia.length; k++) vertexGrad(G, p, P1, ct.ia[k], tau, dir, c2 * ct.wa[k]);
+        for (let k = 0; k < ct.ib.length; k++) vertexGrad(G, q, Q1, ct.ib[k], tau, dir, -c2 * ct.wb[k]);
       }
     };
 
