@@ -131,13 +131,19 @@ describe("the nD kernel", () => {
       const g = new Float64Array(2 * k.dim + 1);
       expect(k.energy(s, g)).toBeCloseTo((0.5 + Math.SQRT1_2 - 1.1) ** 2, 9);
       expect([...g].every(Number.isFinite)).toBe(true);
-      for (const i of [0, k.dim]) {
+      // along the axis they meet on, and turning in its plane, where the two lie symmetrically
+      for (const [i, least] of [
+        [0, 0.1],
+        [k.dim, 0.1],
+        [7, 0],
+        [k.dim + 7, 0],
+      ]) {
         const p = k.clone(s);
         const m = k.clone(s);
         p.x[i] += 1e-6;
         m.x[i] -= 1e-6;
         const fd = (k.energy(p) - k.energy(m)) / 2e-6;
-        expect(Math.abs(fd)).toBeGreaterThan(0.1);
+        expect(Math.abs(fd)).toBeGreaterThanOrEqual(least);
         expect(Math.abs(fd - g[i])).toBeLessThan(1e-5);
       }
     }

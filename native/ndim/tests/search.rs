@@ -142,14 +142,15 @@ fn faces_of_different_sizes_have_a_gradient() {
         let o = 0.5 + 0.5f64.sqrt() - 1.1;
         assert!((e - o * o).abs() < 1e-9, "{e}");
         assert!(g.iter().all(|v| v.is_finite()), "{g:?}");
-        for i in [0, kernel.dim()] {
+        // along the axis they meet on, and turning in its plane, where the two lie symmetrically
+        for (i, least) in [(0, 0.1), (kernel.dim(), 0.1), (7, 0.0), (kernel.dim() + 7, 0.0)] {
             let at = |kernel: &mut NdKernel, by: f64| {
                 let mut s = state.clone();
                 s.x[i] += by;
                 kernel.energy(&s, None, None).unwrap()
             };
             let slope = (at(&mut kernel, 1e-6) - at(&mut kernel, -1e-6)) / 2e-6;
-            assert!((g[i] - slope).abs() < 1e-5 && slope.abs() > 0.1, "{i}: {} against {slope}", g[i]);
+            assert!((g[i] - slope).abs() < 1e-5 && slope.abs() >= least, "{i}: {} against {slope}", g[i]);
         }
     }
 }
