@@ -4,6 +4,7 @@
 
 use crate::space_engine::{mix_seed, SpaceSearcher, Stream};
 use polypack_gpu::balls::{BallRun, BallStart, Room};
+use polypack_gpu::polytopes::{PolytopeRun, PolytopeStart, Polytopes, Shape};
 use polypack_gpu::solids::{SolidRun, SolidStart, Solids};
 use polypack_gpu::Gpu;
 use polypack_spaceauto::{AutoJob, AutoResult};
@@ -58,11 +59,12 @@ fn balls_of(id: &str) -> Option<(Room, usize)> {
     Some((Room { d, facets: Some((c.n.clone(), c.b.clone())) }, n.p as usize))
 }
 
-/// A problem the GPU has a shader for. A packing is a flat list of the pieces' numbers, as many for
-/// each as in the kind's configurations.
+/// A problem the GPU has a shader for. A packing is a flat list of the pieces' numbers: a ball's
+/// centre; a solid's centre and quaternion; a polytope's centre and rotation matrix.
 enum Shapes {
     Balls(Room),
     Solids(Solids),
+    Polytopes(Polytopes),
 }
 
 /// Where a batch starts.
@@ -77,20 +79,45 @@ impl Shapes {
     /// The problem of an id, and its number of pieces; None when no shader takes it.
     fn of(id: &str) -> Option<(Shapes, usize)> {
         balls_of(id).map(|(room, p)| (Shapes::Balls(room), p)).or_else(|| solids_of(id).map(|(s, p)| (Shapes::Solids(s), p)))
+            .or_else(|| polytopes_of(id).map(|(s, p)| (Shapes::Polytopes(s), p)))
     }
 
     fn width(&self) -> usize {
         match self {
             Shapes::Balls(room) => room.d,
             Shapes::Solids(_) => 7,
+            Shapes::Polytopes(s) => s.d + s.d * s.d,
         }
+    }
+
+    /// The packing of a configuration of the kind.
+    fn read(&self, config: &Value, p: usize) -> Option<Vec<f64>> {
+        let Shapes::Polytopes(s) = self else { return numbers(config, self.width(), p) };
+        let list = config.get("pieces")?.as_array().filter(|l| l.len() == p)?;
+        let mut x = Vec::with_capacity(p * self.width());
+        for q in list {
+            let Ok(polypack_ndim::Pose::Read(q)) = polypack_ndim::pose::read_pose_value(s.d, q, false) else { return None };
+            x.extend(q.t);
+            x.extend(q.r?);
+        }
+        Some(x)
+    }
+
+    /// The kind's configuration of a packing; None when a piece's rotation has no form there.
+    fn write(&self, size: f64, x: &[f64]) -> Option<Value> {
+        let pieces = x.chunks_exact(self.width());
+        let pieces: Vec<Vec<f64>> = match self {
+            Shapes::Polytopes(s) => pieces.map(|q| polypack_ndim::pose::pose_of_matrix(&q[..s.d], &q[s.d..], s.d).ok()).collect::<Option<_>>()?,
+            _ => pieces.map(<[f64]>::to_vec).collect(),
+        };
+        Some(json!({ "s": size, "pieces": pieces }))
     }
 
     /// How far (relative) polishing brings an end below the size it has.
     fn slack(&self) -> f64 {
         match self {
             Shapes::Balls(_) => 1e-3,
-            Shapes::Solids(_) => 0.03,
+            _ => 0.03,
         }
     }
 
@@ -98,11 +125,14 @@ impl Shapes {
         match self {
             Shapes::Balls(room) => gpu.ball_replicas(room, p).is_some(),
             Shapes::Solids(s) => gpu.solid_replicas(s, p).is_some(),
+            Shapes::Polytopes(s) => gpu.polytope_replicas(s, p).is_some(),
         }
     }
 
     /// The best ends of a batch, smallest first, by the size they will have as nearly as is known.
-    fn batch(&self, gpu: &Gpu, p: usize, from: From, seed: u32, seconds: &dyn Fn() -> f64, stop: &dyn Fn() -> bool) -> Result<(usize, Vec<(f64, Vec<f64>)>), String> {
+    /// `size` is that of the packing to start from.
+    #[allow(clippy::too_many_arguments)]
+    fn batch(&self, gpu: &Gpu, p: usize, from: From, size: f64, seed: u32, seconds: &dyn Fn() -> f64, stop: &dyn Fn() -> bool) -> Result<(usize, Vec<(f64, Vec<f64>)>), String> {
         let noise = match from {
             From::Packing(_, noise) => noise,
             From::Random => 1.0,
@@ -134,6 +164,33 @@ impl Shapes {
                 let runs = ends.len();
                 Ok((runs, ends.into_iter().take(LEGALISED).map(|e| (e.0, e.1.concat())).collect()))
             }
+            Shapes::Polytopes(s) => {
+                let start = match from {
+                    From::Packing(x, _) => PolytopeStart::From(x),
+                    From::Shaken(x) => PolytopeStart::Shaken(x),
+                    _ => PolytopeStart::Random,
+                };
+                let mut ends = gpu.pack_polytopes(s, p, &PolytopeRun { start, size, noise, long: 0.5 }, seed, seconds, stop)?;
+                let runs = ends.len();
+                ends.truncate(LEGALISED / 2);
+                if ends.is_empty() || stop() {
+                    return Ok((runs, Vec::new()));
+                }
+                // the kind's own search takes far too long to polish these: the GPU does it
+                let polish = PolytopeRun { start: PolytopeStart::Each(&ends), size: 0.0, noise: 0.0, long: 0.5 };
+                let mut polished = gpu.pack_polytopes(s, p, &polish, seed, seconds, stop)?;
+                if polished.is_empty() {
+                    polished = ends;
+                }
+                polished.truncate(POLISHED);
+                let next = AtomicUsize::new(0);
+                let some = || std::iter::from_fn(|| polished.get(next.fetch_add(1, Ordering::Relaxed))).filter_map(|e| s.legalise(&e.1)).collect::<Vec<_>>();
+                let legal = std::thread::scope(|t| {
+                    let threads: Vec<_> = (0..POLISHERS).map(|_| t.spawn(some)).collect();
+                    threads.into_iter().flat_map(|t| t.join().unwrap_or_default()).collect()
+                });
+                Ok((runs, legal))
+            }
         }
     }
 }
@@ -158,6 +215,24 @@ fn solids_of(id: &str) -> Option<(Solids, usize)> {
     Some((Solids { vertices: s.v.chunks_exact(3).map(|v| [v[0], v[1], v[2]]).collect(), inradius: s.inradius, facets }, p))
 }
 
+/// A problem of polytopes in 4 to 10 dimensions.
+fn polytopes_of(id: &str) -> Option<(Polytopes, usize)> {
+    let n = polypack_ndim::auto::parse_id(id)?;
+    let d = n.d as usize;
+    let load = |name: &str| polypack_ndim::polytope::load_polytope(&format!("{d}:{name}")).ok();
+    let piece = load(&n.piece)?;
+    let c = piece.v.iter().fold(0.0f64, |m, v| m.max(v.abs()));
+    let even = |v: &[f64]| v.iter().filter(|x| **x < 0.0).count() % 2 == 0;
+    let shape = match n.piece.as_str() {
+        "cube" => Shape::Cube(c),
+        "ortho" => Shape::Cross(c),
+        "demi" if piece.v.chunks_exact(d).all(even) => Shape::Demicube(c),
+        _ => Shape::Vertices(piece.v.clone()),
+    };
+    let facets = if n.container == "ball" { None } else { load(&n.container).map(|c| Some((c.n.clone(), c.b.clone())))? };
+    Some((Polytopes { d, shape, inradius: piece.inradius, circumradius: piece.circumradius, facets }, n.p as usize))
+}
+
 fn numbers(config: &Value, width: usize, p: usize) -> Option<Vec<f64>> {
     let list = config.get("pieces")?.as_array().filter(|l| l.len() == p)?;
     let x: Vec<f64> = list.iter().filter_map(|q| q.as_array()).flatten().filter_map(Value::as_f64).collect();
@@ -170,7 +245,8 @@ impl GpuSpaces {
         let left = || job.deadline.saturating_duration_since(Instant::now()).as_secs_f64();
         let mut random = Stream::new(mix_seed(job.seed, 0x67_7075));
         let mut best = AutoResult { config: None, score: None, evaluations: 0, stopped: "time".into(), method: String::new() };
-        let mut from = job.start.and_then(|c| numbers(c, shapes.width(), p));
+        let mut from = job.start.and_then(|c| shapes.read(c, p));
+        let mut size = job.start.and_then(|c| c.get("s")).and_then(Value::as_f64).unwrap_or(1.0);
         let fresh = from.is_none();
         let mut score = f64::INFINITY;
         for k in 0.. {
@@ -187,8 +263,12 @@ impl GpuSpaces {
                 Some(x) if random.next() < 0.75 => From::Shaken(x),
                 Some(x) => From::Packing(x, 0.03 * 12f64.powf(random.next())),
             };
-            let (runs, mut legal) = shapes.batch(&self.gpu, p, start, seed, &|| BATCH_SHARE * left(), &stop)?;
+            let (runs, mut legal) = shapes.batch(&self.gpu, p, start, size, seed, &|| BATCH_SHARE * left(), &stop)?;
             best.evaluations += runs as u64;
+            if k == 0 && runs == 0 && !stop() {
+                // too slow for the time there is: the CPU has the rest of it
+                return self.inner.search(space, job);
+            }
             legal.sort_by(|a, b| a.0.total_cmp(&b.0));
             legal.dedup_by(|next, kept| next.0 - kept.0 <= 1e-7 * kept.0);
             // what ends far behind the best will not pass it by polishing
@@ -198,11 +278,34 @@ impl GpuSpaces {
                 let deadline = Instant::now() + Duration::from_secs_f64(POLISH_SECONDS.min(left().max(0.1)));
                 self.inner.search(space, &AutoJob { id: job.id, start: Some(start), seed, max_evals: Some(evaluations), deadline, stop: job.stop })
             };
+            if let Shapes::Polytopes(_) = shapes {
+                // finished as they are: the kind's check is all they need
+                let id = polypack_ndim::auto::parse_id(job.id).ok_or("not an ndim problem")?;
+                for (found, x) in &legal {
+                    if *found >= score {
+                        break;
+                    }
+                    let Some(config) = shapes.write(*found, x) else { continue };
+                    let Some(c) = polypack_ndim::auto::read_config(&id, &config) else { continue };
+                    let v = polypack_ndim::auto::check_config(&id, &c);
+                    if let (true, Some(s)) = (v.valid, v.score) {
+                        score = s;
+                        size = s;
+                        from = Some(x.clone());
+                        (best.config, best.score) = (Some(config), Some(s));
+                        best.method = polypack_ndim::auto::METHOD.into();
+                        break;
+                    }
+                }
+                continue;
+            }
             let next = AtomicUsize::new(0);
             let some = || {
                 let mut done = Vec::new();
                 while let Some((size, x)) = legal.get(next.fetch_add(1, Ordering::Relaxed)) {
-                    done.push(polish(&json!({ "s": size, "pieces": x.chunks_exact(shapes.width()).collect::<Vec<_>>() }), POLISH_EVALUATIONS));
+                    if let Some(start) = shapes.write(*size, x) {
+                        done.push(polish(&start, POLISH_EVALUATIONS));
+                    }
                 }
                 done
             };
@@ -218,7 +321,8 @@ impl GpuSpaces {
                     if s < score {
                         score = s;
                         better = true;
-                        from = numbers(&c, shapes.width(), p).or(from.take());
+                        from = shapes.read(&c, p).or(from.take());
+                        size = s;
                         (best.config, best.score) = (Some(c), Some(s));
                     }
                 }
@@ -253,7 +357,7 @@ impl Drop for Place<'_> {
 impl SpaceSearcher for GpuSpaces {
     fn job_share(&self, id: &str) -> Option<f64> {
         // a batch and its polish need seconds, not the second a job starts with
-        matches!(Shapes::of(id), Some((Shapes::Solids(_), _))).then_some(0.45)
+        matches!(Shapes::of(id), Some((Shapes::Solids(_) | Shapes::Polytopes(_), _))).then_some(0.45)
     }
 
     fn search(&self, space: &str, job: &AutoJob) -> Result<AutoResult, String> {
