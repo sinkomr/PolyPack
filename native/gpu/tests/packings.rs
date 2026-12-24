@@ -1,6 +1,7 @@
-//! Balls on the GPU against known packings. Like dynamics.rs, it says so and passes without one.
+//! Balls and solids on the GPU against known packings. Like dynamics.rs, it says so and passes without one.
 
 use polypack_gpu::balls::{BallRun, BallStart, Room};
+use polypack_gpu::solids::{SolidRun, SolidStart, Solids};
 use polypack_gpu::Gpu;
 
 #[test]
@@ -21,5 +22,17 @@ fn known_packings_are_found() {
         let ends = gpu.pack_balls(&room, p, &run, 5, &|| 20.0, &|| false).unwrap();
         let best = ends.iter().take(64).filter_map(|e| room.legalise(&e.1)).map(|l| l.0).fold(f64::INFINITY, f64::min);
         assert!((best - size).abs() < 2e-4, "{p} balls in {} dimensions: {best}, not {size}", room.d);
+    }
+
+    let corner = |k: usize| std::array::from_fn(|a| 0.5 - (k >> a & 1) as f64);
+    let walls = (0..6).map(|f| (std::array::from_fn(|a| if a == f / 2 { 1.0 - 2.0 * (f % 2) as f64 } else { 0.0 }), 0.5)).collect();
+    // two cubes in a ball; eight in a cube
+    for (facets, p, size) in [(None, 2, 6f64.sqrt()), (Some(walls), 8, 2.0)] {
+        let cubes = Solids { vertices: (0..8).map(corner).collect(), inradius: 0.5, facets };
+        let run = SolidRun { start: SolidStart::Random, noise: 1.0, long: 0.5 };
+        let ends = gpu.pack_solids(&cubes, p, &run, 5, &|| 30.0, &|| false).unwrap();
+        let best = ends.iter().take(64).map(|e| cubes.size_of(&e.1)).fold(f64::INFINITY, f64::min);
+        // the cubes' corners were a little round
+        assert!((best / size - 1.0).abs() < 0.01, "{p} cubes: {best}, not {size}");
     }
 }

@@ -32,6 +32,10 @@ use std::time::{Duration, Instant};
 /// Runs one job of a space ("surface", "sphere" or "torus"); `job.id` says which problem.
 pub trait SpaceSearcher: Send + Sync {
     fn search(&self, space: &str, job: &AutoJob) -> Result<AutoResult, String>;
+    /// The share of a problem's time its jobs get, when it is not the engine's to grow.
+    fn job_share(&self, _id: &str) -> Option<f64> {
+        None
+    }
 }
 
 pub const FRESH_SHARE: f64 = 0.25;
@@ -189,7 +193,8 @@ pub fn search_space_problem(
     let mut random = Stream::new(mix_seed(input.seed, 0xfffffffe));
     let t0 = (input.now)();
     let elapsed = || (input.now)() - t0;
-    let base = BASE_MAX_SECONDS.min(BASE_MIN_SECONDS.max(max_seconds * BASE_SHARE));
+    let share = searcher.job_share(input.id);
+    let base = share.map_or(BASE_MAX_SECONDS, |_| f64::INFINITY).min(BASE_MIN_SECONDS.max(max_seconds * share.unwrap_or(BASE_SHARE)));
     let cap = base.max(max_seconds * CAP_SHARE);
     let known = input.known.filter(|k| k.score.is_finite() && k.score > 0.0);
     let mut kinds = [KindState::default(); 2];
@@ -230,7 +235,7 @@ pub fn search_space_problem(
                 }
                 let t = elapsed();
                 let available = max_seconds - t;
-                if available < base / 2.0 {
+                if available < base.min(BASE_MAX_SECONDS) / 2.0 {
                     stopped = "time";
                     break;
                 }

@@ -8,6 +8,7 @@
 //! See docs/GPU.md for the design and the measurements.
 
 pub mod balls;
+pub mod solids;
 mod moves;
 mod shader;
 mod vk;
