@@ -42,9 +42,6 @@ pub enum PolytopeStart<'a> {
     Random,
     From(&'a [f64]),
     Shaken(&'a [f64]),
-    /// Each run from the next of these packings, with their sizes, to be polished: the softness goes
-    /// down to a hundredth.
-    Each(&'a [(f64, Vec<f64>)]),
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -163,23 +160,15 @@ impl Gpu {
             PolytopeStart::Random => (None, false),
             PolytopeStart::From(x) => (Some(x), false),
             PolytopeStart::Shaken(x) => (Some(x), true),
-            PolytopeStart::Each(all) => (all.first().map(|x| &x.1[..]), false),
         };
         let wide = 0.5 * (p as f64 * 10.0).powf(1.0 / d as f64) + 0.5;
         let mut x = vec![0.0; p * width];
-        for (k, r) in state[head..].chunks_exact_mut(stride).enumerate() {
+        for r in state[head..].chunks_exact_mut(stride) {
             let mut size = (wide + 0.5) * unit / inner;
             if let Some(from) = from {
-                let mut start = run.size;
-                if let PolytopeStart::Each(all) = run.start {
-                    let one = &all[k % all.len()];
-                    start = one.0;
-                    x.copy_from_slice(&one.1);
-                } else {
-                    x.copy_from_slice(from);
-                }
+                x.copy_from_slice(from);
                 x.chunks_exact_mut(width).for_each(|q| q[..d].iter_mut().for_each(|v| *v *= scale));
-                size = start * unit * scale;
+                size = run.size * unit * scale;
                 if shaken {
                     size *= shake(d, circ, &mut x, &mut rng);
                 }
@@ -199,13 +188,12 @@ impl Gpu {
         let [compress, morph, settle] = STEPS.map(|n| (n as f64 * run.long) as u32);
         let compress = if from.is_some() { 0 } else { compress };
         let hold = if shaken { morph } else { 0 };
-        let least = if matches!(run.start, PolytopeStart::Each(_)) { LEAST / 100.0 } else { LEAST };
         let crowd = 1f64.max((p * d) as f64 / 6.0);
         let push = |first: u32, count: u32| {
-            vk::push_words(&[first, count, compress, morph, settle, mix_seed(seed, 0x6770_7500), ((PRESSURE * crowd) as f32).to_bits(), (run.noise as f32).to_bits(), hold, (least as f32).to_bits()])
+            vk::push_words(&[first, count, compress, morph, settle, mix_seed(seed, 0x6770_7500), ((PRESSURE * crowd) as f32).to_bits(), (run.noise as f32).to_bits(), hold])
         };
         let constants = format!(
-            "const D = {d}u;\nconst P = {p}u;\nconst G = {group}u;\nconst NV = {}u;\nconst SHAPE = {kind}u;\nconst CORNER: f32 = {:?};\nconst F = {facets}u;\nconst CIRC: f32 = {:?};\nconst UNIT: f32 = {:?};\nconst INNER: f32 = {:?};\nconst SIZE_RATE: f32 = 0.02;\nconst LEAST: f32 = {:?};\n",
+            "const D = {d}u;\nconst P = {p}u;\nconst G = {group}u;\nconst NV = {}u;\nconst SHAPE = {kind}u;\nconst CORNER: f32 = {:?};\nconst F = {facets}u;\nconst CIRC: f32 = {:?};\nconst UNIT: f32 = {:?};\nconst INNER: f32 = {:?};\nconst SIZE_RATE: f32 = 0.02;\nconst LEAST: f32 = {:?};\nconst YIELD: f32 = 0.2;\n",
             table.len() / d, (corner * scale) as f32, circ as f32, unit as f32, (inner / unit) as f32, LEAST as f32
         );
         let ended = self.run_shader("polytopes", &constants, SOURCE, &mut state, (replicas / group) as u32, compress + morph + settle, seconds, &push, stop)?;

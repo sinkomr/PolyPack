@@ -3,7 +3,8 @@
 // in the difference of their vertices, found on a few of them at a time (a pairwise Frank-Wolfe
 // descent), which is the same in every dimension.
 //
-// Written by polytopes.rs: D, P, G, F, CIRC, UNIT, INNER, SIZE_RATE, LEAST as in solids.wgsl; NV
+// Written by polytopes.rs: D, P, G, F, CIRC, UNIT, INNER, SIZE_RATE, LEAST as in solids.wgsl; YIELD, the
+// softness below which the pressure falls with it; NV
 // vertices, or none and SHAPE 1: a cube, 2: a cross-polytope, 3: a demicube (even number of minus
 // signs), whose coordinates have the size CORNER.
 
@@ -11,8 +12,9 @@ const POSE_RATE = 0.04;
 const MOMENTUM = 0.85;
 const CAP = 0.03;
 const FORCE_ONE = 4194304.0;
-const ACTIVE = 6u;
-const ROUNDS = 6u;
+// a nearest point can take D + 1 vertices to hold
+const ACTIVE = D + 1u;
+const ROUNDS = D + 2u;
 const PIECE = 2u * D + 2u * D * D;
 const PAIRS = PIECE * P + 2u;
 const STRIDE = PAIRS + P * P * D;
@@ -30,8 +32,6 @@ struct Run {
     pressure: f32,
     noise: f32,
     hold: u32,
-    // the softness at the end
-    least: f32,
 }
 
 var<immediate> run: Run;
@@ -206,16 +206,13 @@ fn main(@builtin(local_invocation_index) local: u32, @builtin(workgroup_id) grou
         } else if step < run.compress + run.morph {
             let left = 1.0 - f32(step - run.compress) / f32(run.morph);
             sigma = 0.004 * run.noise * left;
-            if run.compress > 0u { soft = max(0.5 * left, run.least); } else {
-                // from a packing: down from LEAST, and the pressure with it, or cores would meet
-                soft = LEAST * pow(run.least / LEAST, 1.0 - left);
-                pressure *= soft / LEAST;
-            }
+            soft = select(LEAST, max(0.5 * left, LEAST), run.compress > 0u);
         } else {
             pressure *= pow(10.0, -4.0 * f32(step - run.compress - run.morph) / f32(run.settle));
-            soft = run.least;
-            pressure *= select(1.0, run.least / LEAST, run.compress == 0u);
+            soft = LEAST;
         }
+        // hard pieces must not be pressed into each other further than they are round
+        pressure *= min(1.0, soft / YIELD);
         let k = 1.0 - 2.0 * soft;
         let ball = soft >= 0.4999;
         let old = half * G * P * PLACE + g * P * PLACE;

@@ -172,19 +172,9 @@ impl Shapes {
                 };
                 let mut ends = gpu.pack_polytopes(s, p, &PolytopeRun { start, size, noise, long: 0.5 }, seed, seconds, stop)?;
                 let runs = ends.len();
-                ends.truncate(LEGALISED / 2);
-                if ends.is_empty() || stop() {
-                    return Ok((runs, Vec::new()));
-                }
-                // the kind's own search takes far too long to polish these: the GPU does it
-                let polish = PolytopeRun { start: PolytopeStart::Each(&ends), size: 0.0, noise: 0.0, long: 0.5 };
-                let mut polished = gpu.pack_polytopes(s, p, &polish, seed, seconds, stop)?;
-                if polished.is_empty() {
-                    polished = ends;
-                }
-                polished.truncate(POLISHED);
+                ends.truncate(2 * POLISHED);
                 let next = AtomicUsize::new(0);
-                let some = || std::iter::from_fn(|| polished.get(next.fetch_add(1, Ordering::Relaxed))).filter_map(|e| s.legalise(&e.1)).collect::<Vec<_>>();
+                let some = || std::iter::from_fn(|| ends.get(next.fetch_add(1, Ordering::Relaxed))).filter_map(|e| s.legalise(&e.1)).collect::<Vec<_>>();
                 let legal = std::thread::scope(|t| {
                     let threads: Vec<_> = (0..POLISHERS).map(|_| t.spawn(some)).collect();
                     threads.into_iter().flat_map(|t| t.join().unwrap_or_default()).collect()
@@ -249,12 +239,24 @@ impl GpuSpaces {
         let mut size = job.start.and_then(|c| c.get("s")).and_then(Value::as_f64).unwrap_or(1.0);
         let fresh = from.is_none();
         let mut score = f64::INFINITY;
+        let length = left();
         for k in 0.. {
+            let seed = mix_seed(job.seed, k);
+            if let (Shapes::Polytopes(_), Some(c), true) = (shapes, &best.config, left() < 0.25 * length) {
+                let last = AutoJob { id: job.id, start: Some(c), seed, max_evals: None, deadline: job.deadline, stop: job.stop };
+                // that search can panic (two faces of different sizes in contact): the GPU's result stands
+                if let Ok(Ok(r)) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| self.inner.search(space, &last))) {
+                    best.evaluations += r.evaluations;
+                    if r.score.is_some_and(|s| s < score) {
+                        (best.config, best.score, best.method) = (r.config, r.score, r.method);
+                    }
+                }
+                break;
+            }
             // what is left at the end is too short for a batch and its polish
             if stop() || (k > 0 && left() < LEAST_SECONDS) {
                 break;
             }
-            let seed = mix_seed(job.seed, k);
             // from a packing, most batches shake it and some only stir it; which noise helps differs
             let start = match &from {
                 _ if fresh && k == 0 => From::Lattices,
@@ -279,7 +281,8 @@ impl GpuSpaces {
                 self.inner.search(space, &AutoJob { id: job.id, start: Some(start), seed, max_evals: Some(evaluations), deadline, stop: job.stop })
             };
             if let Shapes::Polytopes(_) = shapes {
-                // finished as they are: the kind's check is all they need
+                // the kind's own search takes too long to polish one of these: they are finished as they
+                // are, and it gets the end of the job for the best
                 let id = polypack_ndim::auto::parse_id(job.id).ok_or("not an ndim problem")?;
                 for (found, x) in &legal {
                     if *found >= score {
@@ -357,7 +360,11 @@ impl Drop for Place<'_> {
 impl SpaceSearcher for GpuSpaces {
     fn job_share(&self, id: &str) -> Option<f64> {
         // a batch and its polish need seconds, not the second a job starts with
-        matches!(Shapes::of(id), Some((Shapes::Solids(_) | Shapes::Polytopes(_), _))).then_some(0.45)
+        match Shapes::of(id)?.0 {
+            Shapes::Balls(_) => None,
+            Shapes::Solids(_) => Some(0.45),
+            Shapes::Polytopes(_) => Some(0.95),
+        }
     }
 
     fn search(&self, space: &str, job: &AutoJob) -> Result<AutoResult, String> {

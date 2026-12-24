@@ -192,7 +192,6 @@ impl Gpu {
                 ((params.pressure * length) as f32).to_bits(),
                 ((params.noise * length) as f32).to_bits(),
                 if shaken { compress + params.morph_steps } else { 0 },
-                0,
             ])
         };
         let constants = shader::constants(&problem, rigid, shape);

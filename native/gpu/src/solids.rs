@@ -185,7 +185,7 @@ impl Gpu {
         let hold = if shaken { morph } else { 0 };
         let crowd = 1f64.max(p as f64 / 1.5);
         let push = |first: u32, count: u32| {
-            vk::push_words(&[first, count, compress, morph, settle, mix_seed(seed, 0x6770_7500), ((PRESSURE * crowd) as f32).to_bits(), (run.noise as f32).to_bits(), hold, 0])
+            vk::push_words(&[first, count, compress, morph, settle, mix_seed(seed, 0x6770_7500), ((PRESSURE * crowd) as f32).to_bits(), (run.noise as f32).to_bits(), hold])
         };
         let size_rate = 0.02 / (p as f64 / 50.0).max(1.0);
         let constants = format!(

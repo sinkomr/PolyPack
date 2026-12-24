@@ -1,6 +1,7 @@
 //! Balls and solids on the GPU against known packings. Like dynamics.rs, it says so and passes without one.
 
 use polypack_gpu::balls::{BallRun, BallStart, Room};
+use polypack_gpu::polytopes::{PolytopeRun, PolytopeStart, Polytopes, Shape};
 use polypack_gpu::solids::{SolidRun, SolidStart, Solids};
 use polypack_gpu::Gpu;
 
@@ -35,4 +36,15 @@ fn known_packings_are_found() {
         // the cubes' corners were a little round
         assert!((best / size - 1.0).abs() < 0.01, "{p} cubes: {best}, not {size}");
     }
+
+    // two tesseracts side by side in the plane of their axes
+    let tesseracts = Polytopes { d: 4, shape: Shape::Cube(0.5), inradius: 0.5, circumradius: 1.0, facets: Some(cube4()) };
+    let run = PolytopeRun { start: PolytopeStart::Random, size: 0.0, noise: 1.0, long: 0.5 };
+    let ends = gpu.pack_polytopes(&tesseracts, 2, &run, 5, &|| 30.0, &|| false).unwrap();
+    let best = ends.iter().take(16).filter_map(|e| tesseracts.legalise(&e.1)).map(|l| l.0).fold(f64::INFINITY, f64::min);
+    assert!(best < 2.0 + 1e-3 && best > 1.7, "2 tesseracts: {best}");
+}
+
+fn cube4() -> (Vec<f64>, Vec<f64>) {
+    ((0..8).flat_map(|f| (0..4).map(move |k| if k == f / 2 { 1.0 - 2.0 * (f % 2) as f64 } else { 0.0 })).collect(), vec![0.5; 8])
 }

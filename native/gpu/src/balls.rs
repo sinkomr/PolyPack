@@ -161,7 +161,7 @@ impl Gpu {
         // the pressure is shared by the balls at the walls, D walls each in a corner
         let crowd = 1f64.max((p * d) as f64 / 15.0);
         let push = |first: u32, count: u32| {
-            vk::push_words(&[first, count, compress, morph, settle, mix_seed(seed, 0x6770_7500), ((PRESSURE * crowd) as f32).to_bits(), ((NOISE * run.noise) as f32).to_bits(), hold, 0])
+            vk::push_words(&[first, count, compress, morph, settle, mix_seed(seed, 0x6770_7500), ((PRESSURE * crowd) as f32).to_bits(), ((NOISE * run.noise) as f32).to_bits(), hold])
         };
         // a ball in a crowd touches the container's size more often: keep the size's descent stable
         let size_rate = 0.02 / (p as f64 / 50.0).max(1.0);
