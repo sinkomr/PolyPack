@@ -429,7 +429,7 @@ mod tests {
 
     #[test]
     fn legalising_finds_the_first_contact() {
-        let turn = |d: usize| (0..d * d).map(|k| f64::from(u8::from(k % (d + 1) == 0)));
+        let turn = |d: usize| (0..d * d).map(move |k| f64::from(u8::from(k % (d + 1) == 0)));
         let cubes = Polytopes { d: 4, shape: Shape::Cube(0.5), inradius: 0.5, circumradius: 1.0, facets: None };
         // faces met along an axis, then corner to corner
         for (t, f) in [([0.5, 0.1, 0.0, 0.0], 2.0), ([0.5, 0.5, 0.5, 0.5], 2.0), ([3.0, 0.0, 1.0, 0.0], 1.0 / 3.0)] {
