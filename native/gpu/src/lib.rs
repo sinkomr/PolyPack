@@ -7,6 +7,7 @@
 //!
 //! See docs/GPU.md for the design and the measurements.
 
+mod moves;
 mod shader;
 mod vk;
 
@@ -77,6 +78,17 @@ impl Drop for Turn<'_> {
     }
 }
 
+/// Where a batch's runs start.
+#[derive(Clone, Copy, Debug)]
+pub enum Start<'a> {
+    Random,
+    /// All from one arrangement, told apart by their noise.
+    From(&'a Config),
+    /// From one arrangement, each changed by a move of its own (moves.rs) and pressed into a
+    /// smaller container, which keeps its size until the settling phase.
+    Shaken(&'a Config),
+}
+
 /// The end of one replica: true shapes in the moving container's frame, overlaps not yet removed.
 #[derive(Clone, Debug)]
 pub struct Replica {
@@ -112,12 +124,11 @@ impl Gpu {
         self.lost.load(Ordering::Relaxed)
     }
 
-    /// Harden `replicas(problem)` starts: random ones, or all from `start`, told apart by their
-    /// noise. The path must be "harden" or "rigid". A device too slow to end them all in `seconds`
-    /// (asked when the GPU is free for this batch) leaves some out. The ends come back smallest container first, without those left out or
-    /// diverged; none when `stop` answered true before the end, or when not even one workgroup's
-    /// runs fit the time.
-    pub fn harden(&self, problem: Problem, params: &Params, start: Option<&Config>, seed: u32, seconds: &dyn Fn() -> f64, stop: &dyn Fn() -> bool) -> Result<Vec<Replica>, String> {
+    /// Harden `replicas(problem)` starts. The path must be "harden" or "rigid". A device too slow
+    /// to end them all in `seconds` (asked when the GPU is free for this batch) leaves some out.
+    /// The ends come back smallest container first, without those left out or diverged; none when
+    /// `stop` answered true before the end, or when not even one workgroup's runs fit the time.
+    pub fn harden(&self, problem: Problem, params: &Params, start: Start, seed: u32, seconds: &dyn Fn() -> f64, stop: &dyn Fn() -> bool) -> Result<Vec<Replica>, String> {
         params.check()?;
         let rigid = match params.path.as_str() {
             "harden" => false,
@@ -134,7 +145,12 @@ impl Gpu {
         let mut state = vec![0f32; replicas * stride];
         let mut stages = Stages::new(problem);
         let mut rng = Rng::new(seed);
-        let adopted = start.map(|s| {
+        let from = match start {
+            Start::Random => None,
+            Start::From(c) | Start::Shaken(c) => Some(c),
+        };
+        let shaken = matches!(start, Start::Shaken(_));
+        let adopted = from.map(|s| {
             let (poses, size) = stages.adopt(s);
             (poses.to_vec(), size)
         });
@@ -147,10 +163,18 @@ impl Gpu {
                 to[..3].copy_from_slice(&[q.x as f32, q.y as f32, q.theta as f32]);
             }
             r[6 * p] = size as f32;
+            if shaken {
+                let mut pieces = poses.to_vec();
+                let f = moves::shake(problem.n, &mut pieces, &mut rng);
+                for (to, q) in r.chunks_exact_mut(6).zip(&pieces) {
+                    to[..3].copy_from_slice(&[(q.x * f) as f32, (q.y * f) as f32, q.theta as f32]);
+                }
+                r[6 * p] = (size * f) as f32;
+            }
         }
 
         // a supplied arrangement is not compressed first
-        let compress = if start.is_some() { 0 } else { params.compress_steps };
+        let compress = if from.is_some() { 0 } else { params.compress_steps };
         let steps = compress + params.morph_steps + params.settle_steps;
         let length = 2.0 * piece_inradius(problem.n);
         let push = |first: u32, count: u32| {
@@ -163,6 +187,7 @@ impl Gpu {
                 mix_seed(seed, 0x6770_7500),
                 ((params.pressure * length) as f32).to_bits(),
                 ((params.noise * length) as f32).to_bits(),
+                if shaken { compress + params.morph_steps } else { 0 },
             ];
             let mut out = [0u8; vk::PUSH_BYTES];
             for (to, w) in out.chunks_exact_mut(4).zip(words) {

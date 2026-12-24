@@ -9,7 +9,7 @@ use polypack_flat::enclose::enclose;
 use polypack_flat::methods::harden::{Params, Stages};
 use polypack_flat::rng::{mix_seed, Rng};
 use polypack_flat::shapes::{Config, Problem};
-use polypack_gpu::Gpu;
+use polypack_gpu::{Gpu, Start};
 use std::time::Instant;
 
 fn score(stages: &mut Stages, config: &Config) -> Option<f64> {
@@ -40,7 +40,7 @@ fn main() {
         eprintln!("{e}");
         std::process::exit(1);
     });
-    let run = |seed: u32| gpu.harden(problem, &params, None, seed, &|| f64::INFINITY, &|| false).expect("a run");
+    let run = |seed: u32| gpu.harden(problem, &params, Start::Random, seed, &|| f64::INFINITY, &|| false).expect("a run");
     // the first batch also builds the shader
     run(seed.wrapping_add(1));
     let t = Instant::now();

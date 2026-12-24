@@ -899,6 +899,7 @@ fn candidate_of_file(v: &Value, problem: &Problem) -> Option<Candidate> {
                 _ => "fresh",
             },
             gpu: false,
+            shake: false,
         },
         params: v.get("params").cloned().unwrap_or(Value::Null),
     })

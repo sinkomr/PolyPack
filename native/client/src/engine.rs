@@ -49,6 +49,8 @@ pub struct Job {
     pub kind: &'static str,
     /// Hardens a batch of starts on the GPU and polishes the best.
     pub gpu: bool,
+    /// Such a batch's runs start from `start` after a move of their own each.
+    pub shake: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -221,6 +223,7 @@ enum ParamsKind {
     Rigid,
     RigidNoise,
     RigidAnyNoise,
+    Shake,
     MorphFamily,
 }
 
@@ -261,13 +264,16 @@ fn recipes() -> Vec<Recipe> {
     ]
 }
 
-/// The GPU's arms: the `harden` arms, a batch at a time.
+/// The GPU's arms: the `harden` arms, a batch at a time, and `gpu-shake`, whose runs begin with
+/// moves of `basin_hopping` in a container made smaller as in `shrink_repair`. Those that improve
+/// a packing come first: with one to start from, they are what beats it.
 fn gpu_recipes() -> Vec<Recipe> {
     use Start::*;
     vec![
+        Recipe { name: "gpu-shake", method: Method::Harden, starts: &[Warm, Iterate], params: ParamsKind::Shake, when: |_| true },
+        Recipe { name: "gpu-refine", method: Method::Harden, starts: &[Warm, Iterate], params: ParamsKind::RigidAnyNoise, when: |_| true },
         Recipe { name: "gpu-harden", method: Method::Harden, starts: &[Fresh], params: ParamsKind::None, when: |_| true },
         Recipe { name: "gpu-rigid", method: Method::Harden, starts: &[Fresh], params: ParamsKind::Rigid, when: |p| p.n != 0 },
-        Recipe { name: "gpu-refine", method: Method::Harden, starts: &[Warm, Iterate], params: ParamsKind::RigidAnyNoise, when: |_| true },
     ]
 }
 
@@ -295,6 +301,7 @@ fn arm_params(kind: ParamsKind, rng: &mut Rng) -> Value {
         ParamsKind::RigidNoise => json!({ "path": "rigid", "noise": 1 }),
         // which noise finds something better differs between problems and between their packings
         ParamsKind::RigidAnyNoise => json!({ "path": "rigid", "noise": 0.25 * 12f64.powf(rng.next()) }),
+        ParamsKind::Shake => json!({ "path": "rigid", "noise": 0.3 }),
         ParamsKind::MorphFamily => json!({ "family": if rng.next() < 0.5 { "inscribed" } else { "circumscribed" } }),
     }
 }
@@ -677,6 +684,7 @@ pub fn search(input: SearchInput, runner: &mut dyn Runner) -> SearchOutcome {
                 final_polish: true,
                 kind: states[i].arm.start.as_str(),
                 gpu,
+                shake: states[i].arm.params == ParamsKind::Shake,
             };
             let id = jobs;
             jobs += 1;
@@ -786,6 +794,7 @@ pub fn search(input: SearchInput, runner: &mut dyn Runner) -> SearchOutcome {
                     final_polish: false,
                     kind: "polish",
                     gpu: false,
+                    shake: false,
                 };
                 let id = jobs;
                 jobs += 1;
@@ -841,6 +850,7 @@ mod tests {
     struct FakeGpu {
         fault: &'static str,
         batches: std::sync::atomic::AtomicUsize,
+        shaken: std::sync::atomic::AtomicUsize,
     }
 
     impl Hardener for FakeGpu {
@@ -850,9 +860,12 @@ mod tests {
         fn takes(&self, _: &Problem) -> bool {
             true
         }
-        fn harden(&self, problem: Problem, params: &harden::Params, start: Option<&Config>, _: u32, _: &dyn Fn() -> f64, _: &dyn Fn() -> bool) -> Result<Vec<Config>, String> {
+        fn harden(&self, problem: Problem, params: &harden::Params, start: Option<&Config>, shake: bool, _: u32, _: &dyn Fn() -> f64, _: &dyn Fn() -> bool) -> Result<Vec<Config>, String> {
             self.batches.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
             assert_eq!(params.morph_steps % 7500, 0);
+            // only a packing can be shaken
+            assert!(start.is_some() || !shake);
+            self.shaken.fetch_add(usize::from(shake), std::sync::atomic::Ordering::Relaxed);
             match self.fault {
                 "fails" => return Err("out of order".into()),
                 "slow" => return Ok(Vec::new()),
@@ -894,10 +907,11 @@ mod tests {
     /// The GPU's arms stand in for the CPU's harden arms, and its results are the polish of its ends.
     #[test]
     fn gpu_jobs_run_beside_the_cpu_s() {
-        let gpu = Arc::new(FakeGpu { fault: "", batches: Default::default() });
+        let gpu = Arc::new(FakeGpu { fault: "", batches: Default::default(), shaken: Default::default() });
         let (outcome, seen) = search_with(gpu.clone(), false);
         assert!(outcome.best.unwrap().strict);
         assert!(gpu.batches.load(std::sync::atomic::Ordering::Relaxed) > 2);
+        assert!(gpu.shaken.load(std::sync::atomic::Ordering::Relaxed) > 0);
         assert!(seen.iter().any(|(m, on_gpu, valid)| *on_gpu && *valid && m == "polish"));
         assert!(seen.iter().any(|(_, on_gpu, valid)| !on_gpu && *valid));
         assert!(!seen.iter().any(|(m, _, _)| m == "harden"));
@@ -906,18 +920,18 @@ mod tests {
     /// With --gpu-only nothing but GPU jobs and the final polish runs, and a GPU given up ends it.
     #[test]
     fn gpu_only_runs_no_method_of_the_cpu() {
-        let gpu = Arc::new(FakeGpu { fault: "", batches: Default::default() });
+        let gpu = Arc::new(FakeGpu { fault: "", batches: Default::default(), shaken: Default::default() });
         let (outcome, seen) = search_with(gpu, true);
         assert!(outcome.best.unwrap().strict);
         assert_eq!(seen.iter().filter(|(_, on_gpu, _)| !on_gpu).count(), 1);
-        let (outcome, seen) = search_with(Arc::new(FakeGpu { fault: "slow", batches: Default::default() }), true);
+        let (outcome, seen) = search_with(Arc::new(FakeGpu { fault: "slow", batches: Default::default(), shaken: Default::default() }), true);
         assert!(outcome.best.is_none() && seen.iter().all(|(_, on_gpu, _)| *on_gpu));
     }
 
     /// A GPU that keeps failing is given up, and the CPU hardens in its place.
     #[test]
     fn a_failing_gpu_is_given_up() {
-        let gpu = Arc::new(FakeGpu { fault: "fails", batches: Default::default() });
+        let gpu = Arc::new(FakeGpu { fault: "fails", batches: Default::default(), shaken: Default::default() });
         let (outcome, seen) = search_with(gpu.clone(), false);
         assert!(outcome.best.unwrap().strict);
         // two arms can run without a packing, and one from the best
@@ -928,7 +942,7 @@ mod tests {
     /// So is one that ends no run in its time, at once.
     #[test]
     fn a_slow_gpu_is_given_up() {
-        let gpu = Arc::new(FakeGpu { fault: "slow", batches: Default::default() });
+        let gpu = Arc::new(FakeGpu { fault: "slow", batches: Default::default(), shaken: Default::default() });
         let (outcome, seen) = search_with(gpu.clone(), false);
         assert!(outcome.best.unwrap().strict);
         assert!(gpu.batches.load(std::sync::atomic::Ordering::Relaxed) <= 3);

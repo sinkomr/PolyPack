@@ -35,8 +35,20 @@ fn machine() -> Machine {
     Machine { available_parallelism: platform::available_parallelism(), home: platform::home_dir() }
 }
 
-/// `bench --N n --M m --P p [--seconds S] [--seed K] [--lanes L] [--clock cpu|wall] [--gpu auto|NAME] [--gpu-only]`:
-/// the engine on one problem from scratch, as the volunteer client runs it, without a server.
+/// The packing of a file of the state directory's `best`, as a search's start.
+fn known_of_file(path: &str, problem: &Problem) -> Result<engine::Known, String> {
+    let text = std::fs::read_to_string(path).map_err(|e| e.to_string())?;
+    let v: serde_json::Value = serde_json::from_str(&text).map_err(|e| e.to_string())?;
+    let config = &v["config"];
+    let pieces = answers::read_pieces(&config["pieces"], problem.p).ok_or("no pieces of this problem")?;
+    let phi = config["container_phi"].as_f64().unwrap_or(0.0);
+    let score = v["score"].as_f64().ok_or("no score")?;
+    Ok(engine::Known { config: polypack_flat::shapes::Config { n: problem.n, m: problem.m, pieces, phi }, score })
+}
+
+/// `bench --N n --M m --P p [--seconds S] [--seed K] [--lanes L] [--clock cpu|wall] [--gpu auto|NAME] [--gpu-only]
+/// [--from FILE]`: the engine on one problem, from scratch or from the packing of a FILE like those
+/// in the state directory's `best`, as the volunteer client runs it, without a server.
 /// With one lane and the CPU clock the jobs run on the calling thread, whose CPU time is the
 /// engine's clock (a fair measure on a loaded machine). With a GPU the clock is the wall's.
 fn bench(args: &[String]) -> i32 {
@@ -49,6 +61,7 @@ fn bench(args: &[String]) -> i32 {
     let mut cpu = true;
     let mut device = None;
     let mut gpu_only = false;
+    let mut from = None;
     let mut i = 0;
     while i < args.len() {
         if args[i] == "--gpu-only" {
@@ -66,6 +79,7 @@ fn bench(args: &[String]) -> i32 {
             "--lanes" => lanes = v.parse().unwrap_or(1),
             "--clock" => cpu = v == "cpu",
             "--gpu" => device = Some(v),
+            "--from" => from = Some(v),
             other => {
                 eprintln!("bench: unknown option {other}");
                 return 2;
@@ -89,6 +103,13 @@ fn bench(args: &[String]) -> i32 {
         eprintln!("bench: --gpu-only needs --gpu, and a problem the GPU can hold");
         return 2;
     }
+    let known = match from.map(|f| known_of_file(&f, &problem)).transpose() {
+        Ok(k) => k,
+        Err(e) => {
+            eprintln!("bench: --from: {e}");
+            return 1;
+        }
+    };
     let control = Control::new();
     let clock_kind = if cpu && lanes == 1 && gpu.is_none() { ClockKind::ThreadCpu } else { ClockKind::Wall };
     let wall0 = Instant::now();
@@ -124,7 +145,7 @@ fn bench(args: &[String]) -> i32 {
     let outcome = search(
         SearchInput {
             problem,
-            known: None,
+            known,
             area_bound: area_lower_bound(n, m, p),
             max_seconds: seconds,
             lanes,

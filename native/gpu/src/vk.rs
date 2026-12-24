@@ -439,7 +439,7 @@ fn fitting(workgroups: u32, needed: f64, left: f64) -> u32 {
 }
 
 /// Bytes of push constants a shader takes (Vulkan guarantees 128).
-pub const PUSH_BYTES: usize = 32;
+pub const PUSH_BYTES: usize = 36;
 
 struct Opened {
     device: ash::Device,

@@ -19,9 +19,11 @@ pub trait Hardener: Send + Sync {
     fn name(&self) -> &str;
     fn takes(&self, problem: &Problem) -> bool;
     /// The ends of a batch, smallest container first and not yet legalised: from random starts, or
-    /// all from `start`; as many as the GPU can bring to an end in `seconds`, asked when their turn has come. Empty
-    /// when that is none, or when `stop` ended it.
-    fn harden(&self, problem: Problem, params: &Params, start: Option<&Config>, seed: u32, seconds: &dyn Fn() -> f64, stop: &dyn Fn() -> bool) -> Result<Vec<Config>, String>;
+    /// all from `start`, each after a move of its own when `shake` asks for it; as many as the GPU
+    /// can bring to an end in `seconds`, asked when their turn has come. Empty when that is none,
+    /// or when `stop` ended it.
+    #[allow(clippy::too_many_arguments)]
+    fn harden(&self, problem: Problem, params: &Params, start: Option<&Config>, shake: bool, seed: u32, seconds: &dyn Fn() -> f64, stop: &dyn Fn() -> bool) -> Result<Vec<Config>, String>;
 }
 
 /// Of a batch's ends, by the size the GPU gives, one in this many is legalised and scored (and at
@@ -79,7 +81,7 @@ pub fn run_gpu_job(job: Job, gpu: &dyn Hardener, control: &Control) -> JobResult
         Value::Null => Params::default(),
         given => serde_json::from_value(given.clone()).expect("the engine's own parameters"),
     };
-    let ends = match gpu.harden(job.problem, &params, job.start.as_ref(), job.seed, &|| (policy::GPU_MOST * job.time_s).min(left()), &stop) {
+    let ends = match gpu.harden(job.problem, &params, job.start.as_ref(), job.shake, job.seed, &|| (policy::GPU_MOST * job.time_s).min(left()), &stop) {
         Ok(ends) => ends,
         Err(why) => {
             crate::volunteer::log(&format!("The GPU failed: {why}"));
@@ -161,7 +163,13 @@ pub fn open(which: &str) -> Result<Arc<dyn Hardener>, String> {
         fn takes(&self, problem: &Problem) -> bool {
             !self.0.lost() && self.0.replicas(problem).is_some()
         }
-        fn harden(&self, problem: Problem, params: &Params, start: Option<&Config>, seed: u32, seconds: &dyn Fn() -> f64, stop: &dyn Fn() -> bool) -> Result<Vec<Config>, String> {
+        fn harden(&self, problem: Problem, params: &Params, start: Option<&Config>, shake: bool, seed: u32, seconds: &dyn Fn() -> f64, stop: &dyn Fn() -> bool) -> Result<Vec<Config>, String> {
+            use polypack_gpu::Start;
+            let start = match start {
+                None => Start::Random,
+                Some(c) if shake => Start::Shaken(c),
+                Some(c) => Start::From(c),
+            };
             let ends = self.0.harden(problem, params, start, seed, seconds, stop)?;
             Ok(ends.into_iter().map(|e| e.config).collect())
         }

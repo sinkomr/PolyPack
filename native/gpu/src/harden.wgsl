@@ -44,6 +44,8 @@ struct Run {
     seed: u32,
     pressure: f32,
     noise: f32,
+    // steps at the start through which the container keeps its size
+    hold: u32,
 }
 
 var<immediate> run: Run;
@@ -309,6 +311,7 @@ fn main(@builtin(local_invocation_index) local: u32, @builtin(workgroup_id) grou
         rebuild = atomicLoad(&stale[slot * G + g]) != 0u;
         size_speed = MOMENTUM * size_speed - SIZE_RATE * (pressure - push * APOTHEM / UNIT);
         size_speed = clamp(size_speed, -CAP, CAP);
+        if step < run.hold { size_speed = 0.0; }
         size += size_speed;
         if i == 0u {
             let old = (slot + 2u) % 3u;

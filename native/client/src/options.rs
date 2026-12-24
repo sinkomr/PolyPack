@@ -161,7 +161,8 @@ Target mode: re-search the low-effort records of one holder.
 The modes are meant to run as separate processes, each with its own --state directory.
 
 Benchmark (no server): polypack-native bench --N n --M m --P p [--seconds S] [--seed K]
-  [--lanes L] [--clock cpu|wall] [--gpu auto|NAME] [--gpu-only]: one problem's search, printed as JSON.
+  [--lanes L] [--clock cpu|wall] [--gpu auto|NAME] [--gpu-only]
+  [--from FILE]: one problem's search, printed as JSON.
 
 Stop it with Ctrl-C: it submits the current problem's best if that beats the leader, saves its
 state and exits within about 30 s. A second Ctrl-C exits at once.

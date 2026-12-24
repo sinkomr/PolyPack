@@ -5,7 +5,7 @@
 use polypack_flat::methods::harden::{size_unit, Params, Stages};
 use polypack_flat::rng::Rng;
 use polypack_flat::shapes::{bounding_radius, Problem};
-use polypack_gpu::Gpu;
+use polypack_gpu::{Gpu, Start};
 
 fn gpu() -> Option<Gpu> {
     let wanted = std::env::var("POLYPACK_GPU").ok();
@@ -25,7 +25,7 @@ fn gpu() -> Option<Gpu> {
 fn apart(gpu: &Gpu, problem: Problem, path: &str, steps: [u32; 3], starts: usize) -> Vec<f64> {
     let [compress_steps, morph_steps, settle_steps] = steps;
     let params = Params { path: path.into(), noise: 0.0, fill: 1.3, compress_steps, morph_steps, settle_steps, ..Params::default() };
-    let ends = gpu.harden(problem, &params, None, 7, &|| f64::INFINITY, &|| false).expect("a run");
+    let ends = gpu.harden(problem, &params, Start::Random, 7, &|| f64::INFINITY, &|| false).expect("a run");
     let mut stages = Stages::new(problem);
     // the starts are drawn one after another from the seed
     let mut rng = Rng::new(7);
