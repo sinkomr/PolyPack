@@ -556,6 +556,9 @@ impl Drop for Place<'_> {
 impl SpaceSearcher for GpuSpaces {
     fn job_share(&self, id: &str) -> Option<f64> {
         // a batch and its polish need seconds, not the second a job starts with
+        if crate::gpu_faces::of(id).is_some() {
+            return Some(0.95);
+        }
         match Shapes::of(id)?.0 {
             Shapes::Balls(_) => None,
             Shapes::Solids(_) => Some(0.45),
@@ -568,6 +571,12 @@ impl SpaceSearcher for GpuSpaces {
         let place = Place(&self.running);
         let before = self.running.fetch_add(1, Ordering::Relaxed);
         if (before < AT_ONCE || self.only) && !self.gpu.lost() {
+            if let Some(faces) = crate::gpu_faces::of(job.id) {
+                match faces.search(&self.gpu, self.inner.as_ref(), space, job) {
+                    Err(why) => crate::volunteer::log(&format!("The GPU failed: {why}")),
+                    r => return r,
+                }
+            }
             if let Some((shapes, p)) = Shapes::of(job.id).filter(|(s, p)| s.fits(&self.gpu, *p)) {
                 let r = self.run(space, job, &shapes, p);
                 match r {

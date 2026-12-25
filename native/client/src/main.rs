@@ -8,6 +8,8 @@ mod engine;
 mod format;
 mod gpu;
 #[cfg(all(feature = "gpu", feature = "real-search"))]
+mod gpu_faces;
+#[cfg(all(feature = "gpu", feature = "real-search"))]
 mod gpu_spaces;
 mod http;
 mod memory;
