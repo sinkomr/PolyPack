@@ -82,10 +82,12 @@ impl Gpu {
             vk::push_words(&[first, count, compress, morph, settle, mix_seed(seed, 0x6770_7500), ((PRESSURE * length * crowd) as f32).to_bits(), ((NOISE * length * noise) as f32).to_bits(), hold])
         };
         let few = (p as f64 * piece_area(n)).sqrt() < 4.5 * bounding_radius(n);
+        // the widest reach is two pieces and the skin; a free cell can be narrower one way
+        let wide = (p as f64 * piece_area(n)).sqrt() * if shape.is_some() { 0.86 } else { 0.55 } > 2.0 * (2.0 * bounding_radius(n) + 1.5 * bounding_radius(n));
         let s = shape.unwrap_or([1.0, 0.0, 1.0]);
         // the plane's constants, with a container that is not used
         let mut constants = shader::constants(&Problem { n, m: 4, p }, from.is_some(), layout);
-        constants.push_str(&format!("const FREE = {};\nconst FEW = {few};\nconst SHAPE = vec3f({:?}, {:?}, {:?});\n", shape.is_none(), s[0] as f32, s[1] as f32, s[2] as f32));
+        constants.push_str(&format!("const FREE = {};\nconst FEW = {few};\nconst WIDE = {wide};\nconst SHAPE = vec3f({:?}, {:?}, {:?});\n", shape.is_none(), s[0] as f32, s[1] as f32, s[2] as f32));
         let (shared, _) = shader::SOURCE.split_once("@compute").ok_or("harden.wgsl has no entry point")?;
         let ended = self.run_shader("torus", &constants, &format!("{shared}{SOURCE}"), &mut state, (replicas / layout.replicas) as u32, compress + morph + settle, seconds, &push, stop)?;
         let mut ends: Vec<(Basis, Vec<Pose>)> = state[..ended as usize * layout.replicas * stride]
