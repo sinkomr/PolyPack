@@ -34,7 +34,7 @@ const BATCH_SHARE: f64 = 0.6;
 const LEAST_SECONDS: f64 = 0.8;
 /// Of a job's time, what the polishing of one batch may take before it starts no more.
 const POLISH_SHARE: f64 = 0.06;
-/// Threads that polish.
+/// Threads that polish the ends of one batch, at most.
 const POLISHERS: usize = 3;
 /// Jobs on the GPU at once: one runs there while the other's ends are polished.
 const AT_ONCE: usize = 2;
@@ -45,6 +45,42 @@ pub struct GpuSpaces {
     /// No job of the CPU's own search runs where the GPU can.
     pub only: bool,
     pub running: AtomicUsize,
+    pub crew: Crew,
+}
+
+/// Threads that finish what the GPU found, on every problem together no more than the cores the
+/// client was given (but one for each batch).
+pub struct Crew {
+    cores: usize,
+    low_priority: bool,
+    busy: AtomicUsize,
+}
+
+impl Crew {
+    pub fn new(cores: usize, low_priority: bool) -> Crew {
+        Crew { cores, low_priority, busy: AtomicUsize::new(0) }
+    }
+
+    /// What `work` returns on up to `POLISHERS` threads; nothing of one that panics.
+    fn run<T: Send>(&self, work: &(dyn Fn() -> Vec<T> + Sync)) -> Vec<T> {
+        std::thread::scope(|s| {
+            let mut threads = Vec::new();
+            for k in 0..POLISHERS {
+                let one = Place(&self.busy);
+                if self.busy.fetch_add(1, Ordering::Relaxed) >= self.cores && k > 0 {
+                    break;
+                }
+                threads.push(s.spawn(move || {
+                    let _one = one;
+                    if self.low_priority {
+                        crate::platform::lower_thread_priority();
+                    }
+                    work()
+                }));
+            }
+            threads.into_iter().flat_map(|t| t.join().unwrap_or_default()).collect()
+        })
+    }
 }
 
 /// The container and the number of balls of a problem of balls; None for any other problem.
@@ -201,7 +237,7 @@ impl Shapes {
     /// The best ends of a batch, smallest first, by the size they will have as nearly as is known.
     /// `size` is that of the packing to start from.
     #[allow(clippy::too_many_arguments)]
-    fn batch(&self, gpu: &Gpu, p: usize, from: From, size: f64, seed: u32, seconds: &dyn Fn() -> f64, stop: &dyn Fn() -> bool) -> Result<(usize, Vec<(f64, Vec<f64>)>), String> {
+    fn batch(&self, gpu: &Gpu, crew: &Crew, p: usize, from: From, size: f64, seed: u32, seconds: &dyn Fn() -> f64, stop: &dyn Fn() -> bool) -> Result<(usize, Vec<(f64, Vec<f64>)>), String> {
         let noise = match from {
             From::Packing(_, noise) => noise,
             From::Random => 1.0,
@@ -318,11 +354,7 @@ impl Shapes {
                 ends.truncate(2 * POLISHED);
                 let next = AtomicUsize::new(0);
                 let some = || std::iter::from_fn(|| ends.get(next.fetch_add(1, Ordering::Relaxed))).filter_map(|e| s.legalise(&e.1)).collect::<Vec<_>>();
-                let legal = std::thread::scope(|t| {
-                    let threads: Vec<_> = (0..POLISHERS).map(|_| t.spawn(some)).collect();
-                    threads.into_iter().flat_map(|t| t.join().unwrap_or_default()).collect()
-                });
-                Ok((runs, legal))
+                Ok((runs, crew.run(&some)))
             }
         }
     }
@@ -441,7 +473,7 @@ pub fn probe(gpu: &Gpu, id: &str, seed: u32) -> Option<f64> {
         f.probe(gpu, seed)?;
     } else {
         let (shapes, p) = Shapes::of(id)?;
-        let (runs, _) = shapes.batch(gpu, p, From::Random, 1.0, seed, &|| PROBE_SECONDS, &|| false).ok()?;
+        let (runs, _) = shapes.batch(gpu, &Crew::new(POLISHERS, true), p, From::Random, 1.0, seed, &|| PROBE_SECONDS, &|| false).ok()?;
         if runs == 0 {
             return None;
         }
@@ -457,7 +489,7 @@ impl GpuSpaces {
             return Some(0.95);
         }
         match Shapes::of(id)?.0 {
-            Shapes::Balls(_) => None,
+            Shapes::Balls(_) => Some(0.25),
             Shapes::Solids(_) => Some(0.45),
             Shapes::Polytopes(_) => Some(0.95),
             Shapes::Curved(_) | Shapes::Sphere(_) | Shapes::Face(_) | Shapes::Torus(..) => Some(0.45),
@@ -506,7 +538,7 @@ impl GpuSpaces {
                 Some(x) if random.next() < 0.75 => From::Shaken(x),
                 Some(x) => From::Packing(x, 0.03 * 12f64.powf(random.next())),
             };
-            let (runs, mut legal) = match shapes.batch(&self.gpu, p, start, size, seed, &|| BATCH_SHARE * left(), &stop) {
+            let (runs, mut legal) = match shapes.batch(&self.gpu, &self.crew, p, start, size, seed, &|| BATCH_SHARE * left(), &stop) {
                 Err(why) if best.config.is_some() => {
                     crate::volunteer::log(&format!("The GPU failed: {why}"));
                     break;
@@ -564,10 +596,7 @@ impl GpuSpaces {
                 }
                 done
             };
-            let done: Vec<_> = std::thread::scope(|s| {
-                let threads: Vec<_> = (0..POLISHERS).map(|_| s.spawn(some)).collect();
-                threads.into_iter().flat_map(|t| t.join().unwrap_or_default()).collect()
-            });
+            let done = self.crew.run(&some);
             let mut keep = |r: AutoResult, best: &mut AutoResult| {
                 let mut better = false;
                 best.evaluations += r.evaluations;
@@ -600,7 +629,7 @@ impl GpuSpaces {
     }
 }
 
-/// A place among the jobs on the GPU (`keep_place`), given back when dropped.
+/// A place among the jobs on the GPU (`keep_place`) or in the crew, given back when dropped.
 struct Place<'a>(&'a AtomicUsize);
 
 impl Drop for Place<'_> {

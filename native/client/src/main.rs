@@ -58,7 +58,7 @@ fn bench_space(id: &str, seconds: f64, seed: u32, lanes: usize, device: Option<S
     let run = || -> Result<(), String> {
         let mut searcher = real_search::searcher()?;
         if let Some(d) = &device {
-            searcher = gpu::open(d)?.spaces(searcher, gpu_only);
+            searcher = gpu::open(d)?.spaces(searcher, gpu_only, platform::available_parallelism(), false);
         }
         let known = match &from {
             None => None,

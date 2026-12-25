@@ -379,7 +379,7 @@ pub fn run(o: Options) -> i32 {
         }
     };
     let searcher = match (&gpu, searcher) {
-        (Some(g), Some(s)) => Some(g.spaces(s, o.gpu_only)),
+        (Some(g), Some(s)) => Some(g.spaces(s, o.gpu_only, o.cores, o.low_priority)),
         (_, s) => s,
     };
     let mut o = o;
@@ -387,7 +387,7 @@ pub fn run(o: Options) -> i32 {
         let kept = if o.calibrate { None } else { crate::pace::Pace::read(&state.read_gpu(), g.as_ref(), o.dimensions.is_none()) };
         kept.or_else(|| {
             log(&format!("Measuring how fast {} is, to choose the time for each problem (once, about a minute; longer if it is slow)", g.name()));
-            let made = crate::pace::Pace::measure(g.as_ref(), o.dimensions.is_none(), o.cores, &|| stop.load(Ordering::Relaxed))?;
+            let made = crate::pace::Pace::measure(g.as_ref(), o.dimensions.is_none(), &|| stop.load(Ordering::Relaxed))?;
             if let Err(e) = state.write_gpu(&made.json()) {
                 log(&format!("could not save what was measured: {e}"));
             }
@@ -607,6 +607,7 @@ fn banner(s: &Shared) {
     let searches = match (&o.dimensions, o.only_dimensions) {
         (None, _) if o.gpu_only => "search method harden, on the GPU".to_string(),
         (None, _) => format!("search methods {}", methods.join(", ")),
+        (Some(_), only) if o.gpu_only => format!("{}the other kinds' shaders, on the GPU", if only { "" } else { "search method harden for flat problems, " }),
         (Some(_), true) => "each kind's own search (Auto)".to_string(),
         (Some(_), false) => format!("search methods {} for flat problems, each other kind's own search (Auto)", methods.join(", ")),
     };

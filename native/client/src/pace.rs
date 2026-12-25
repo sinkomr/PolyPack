@@ -47,6 +47,7 @@ fn batches(kind: &str) -> f64 {
 pub struct Pace {
     /// The client's version and the GPU's name.
     made_by: String,
+    /// Problems at once, however many cores there are.
     pub parallel: usize,
     /// Seconds of a batch by problem.
     batch: BTreeMap<String, f64>,
@@ -90,7 +91,7 @@ impl Pace {
     }
 
     /// Measure the machine: about a minute, less when only flat problems are drawn.
-    pub fn measure(gpu: &dyn Hardener, flat_only: bool, threads: usize, stop: &dyn Fn() -> bool) -> Option<Pace> {
+    pub fn measure(gpu: &dyn Hardener, flat_only: bool, stop: &dyn Fn() -> bool) -> Option<Pace> {
         let mut batch = BTreeMap::new();
         for id in MEASURED.iter().filter(|id| !flat_only || id.starts_with("flat/")) {
             if stop() {
@@ -101,7 +102,7 @@ impl Pace {
             }
         }
         let (mut parallel, mut most) = (1, 0.0);
-        for n in AT_ONCE.into_iter().filter(|n| *n <= threads) {
+        for n in AT_ONCE {
             // the work done, in seconds of the GPU alone: every number of threads gets the same mix
             let done = Mutex::new(0.0);
             let t = Instant::now();
@@ -129,7 +130,7 @@ impl Pace {
         // [CALC] these batches keep a GPU busy that searches leave waiting: their ends are polished, and
         // the server asked, in between. Where two of them do on an RX 6800, four searches at once
         // took a quarter more leads an hour than two, and eight no more than four.
-        let parallel = (parallel * 2).clamp(4, MOST_AT_ONCE).min(threads.max(1));
+        let parallel = (parallel * 2).clamp(4, MOST_AT_ONCE);
         // a GPU lost on the way has measured nothing worth keeping
         (!batch.is_empty() && !stop() && gpu.takes(&Problem::new(7, 9, 20))).then_some(Pace { made_by: Self::maker(gpu), parallel, batch })
     }

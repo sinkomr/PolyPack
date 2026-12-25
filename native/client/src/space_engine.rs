@@ -21,8 +21,8 @@
 //! searches build their own start), and the generic methods (--space-method).
 //!
 //! Jobs on a GPU may need a share of the problem's time that a level would not give them
-//! (`keep_place`). One such job without an improvement does not end the search: it is most of what
-//! the problem's time allows, and the next one starts elsewhere.
+//! (`keep_place`). The search does not stagnate while one runs, nor when only one has ended: that is
+//! much of what the problem's time allows, and the next one starts elsewhere.
 //!
 //! A pause (battery power) holds back new jobs and ends those on the GPU; jobs already running on
 //! the CPU end at their deadline.
@@ -185,6 +185,8 @@ struct KindState {
 }
 
 struct Flight {
+    /// Runs on the GPU: its evaluations are no measure of the CPU's.
+    placed: bool,
     /// Has the time its searcher asked for (`keep_place`).
     long: bool,
     kind: Kind,
@@ -253,7 +255,7 @@ pub fn search_space_problem(
                     stopped = "time";
                     break;
                 }
-                if longs != 1 && t - last_progress >= (max_seconds * STAGNATION_SHARE).max(t / 2.0) {
+                if longs != 1 && !flights.values().any(|f| f.long) && t - last_progress >= (max_seconds * STAGNATION_SHARE).max(t / 2.0) {
                     stopped = "stagnation";
                     break;
                 }
@@ -264,11 +266,11 @@ pub fn search_space_problem(
                 let long = place.filter(|share| *share > 0.0);
                 let seconds = long.map_or(cap.min(base * 2f64.powi(st.level)), |share| max_seconds * share).min(available);
                 let rate = if st.seconds >= 1.0 { Some(st.evaluations / st.seconds) } else { None };
-                let evals = rate.map(|r| MIN_EVALUATIONS.max((r * seconds * EVALUATION_FILL).floor() as u64));
+                let evals = rate.filter(|_| place.is_none()).map(|r| MIN_EVALUATIONS.max((r * seconds * EVALUATION_FILL).floor() as u64));
                 let seed = mix_seed(input.seed, jobs as u32);
                 let id = jobs;
                 jobs += 1;
-                flights.insert(id, Flight { long: long.is_some(), kind, level: st.level, started_at: elapsed(), seconds, evals, seed });
+                flights.insert(id, Flight { placed: place.is_some(), long: long.is_some(), kind, level: st.level, started_at: elapsed(), seconds, evals, seed });
                 let tx = tx.clone();
                 let start = if kind == Kind::Iterate { start } else { None };
                 let deadline = Instant::now() + Duration::from_secs_f64(seconds);
@@ -350,12 +352,14 @@ pub fn search_space_problem(
             let st = &mut kinds[flight.kind as usize];
             longs += usize::from(flight.long);
             failures = if r.failed { failures + 1 } else { 0 };
-            empties = if !r.failed && !r.valid && r.evaluations == 0 { empties + 1 } else { 0 };
+            // neither a pause nor a job that spent its time waiting for the GPU says so
+            let at_once = t - flight.started_at < 0.5 * flight.seconds && !control.paused.load(Ordering::Relaxed);
+            empties = if !r.failed && !r.valid && r.evaluations == 0 { empties + u32::from(at_once) } else { 0 };
             if r.crashed {
                 crashed += 1;
             }
             evaluations += r.evaluations;
-            if !r.failed && r.evaluations > 0 {
+            if !r.failed && r.evaluations > 0 && !flight.placed {
                 st.evaluations += r.evaluations as f64;
                 st.seconds += (t - flight.started_at).max(0.0);
             }
@@ -485,6 +489,32 @@ pub mod tests {
         let lengths = searcher.0.lock().unwrap();
         assert_eq!(lengths.len(), 2, "{lengths:?}");
         assert!(lengths.iter().all(|l| (0.8..=0.9).contains(l)), "{lengths:?}");
+    }
+
+    #[test]
+    fn jobs_that_waited_for_the_gpu_in_vain_do_not_end_the_search() {
+        /// The first four jobs get no turn in their time.
+        struct Busy(Mutex<usize>);
+        impl SpaceSearcher for Busy {
+            fn search(&self, _: &str, _: &AutoJob) -> Result<AutoResult, String> {
+                panic!("a job with a place runs there")
+            }
+            fn keep_place(&self, _: &str) -> Option<f64> {
+                Some(0.1)
+            }
+            fn search_in_place(&self, _: &str, job: &AutoJob, _: &AtomicBool) -> Result<AutoResult, String> {
+                std::thread::sleep(job.deadline.saturating_duration_since(Instant::now()));
+                let mut n = self.0.lock().unwrap();
+                *n += 1;
+                let found = (*n > 4).then_some(5.0);
+                Ok(AutoResult { config: found.map(|s| json!({ "s": s })), score: found, evaluations: u64::from(found.is_some()), stopped: "time".into(), method: "test auto".into() })
+            }
+        }
+        let begun = Instant::now();
+        let now = || begun.elapsed().as_secs_f64();
+        let input = SpaceSearchInput { space: "balls", id: "balls/ballinball/5", known: None, bound: None, max_seconds: 3.0, lanes: 2, seed: 1, now: &now, check: &ok_check, low_priority: false };
+        let out = search_space_problem(&input, &Busy(Mutex::new(0)), &SpaceControl::default(), &mut |_, _| {});
+        assert_eq!(out.best.map(|b| b.score), Some(5.0), "{}", out.stopped);
     }
 
     #[test]

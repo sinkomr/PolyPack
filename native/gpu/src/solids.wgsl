@@ -143,6 +143,8 @@ fn near(qa: vec4f, qb: vec4f, d: vec3f, k: f32, first: vec3f, limit: f32) -> Nea
     var n = 0u;
     var u = first;
     var best = Near(first, -1e9, vec3f(0.0));
+    // the point of a that is nearest, by the points kept
+    var foot = vec3f(0.0);
     var length2 = 1e18;
     for (var round = 0u; round < 5u; round++) {
         let a = k * furthest(qa, u);
@@ -198,12 +200,13 @@ fn near(qa: vec4f, qb: vec4f, d: vec3f, k: f32, first: vec3f, limit: f32) -> Nea
         if next < 1e-10 { return best; }
         // the nearest point of a face or an edge is the contact, wherever u's own vertex is
         best.at = at;
+        foot = at;
         if next >= length2 * 0.999999 { break; }
         length2 = next;
         u = p / sqrt(next);
         if n == 4u { break; }
     }
-    if length2 < 1e17 { return Near(u, sqrt(length2), best.at); }
+    if length2 < 1e17 { return Near(u, sqrt(length2), foot); }
     return best;
 }
 

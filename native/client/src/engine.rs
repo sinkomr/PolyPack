@@ -854,7 +854,7 @@ mod tests {
     }
 
     impl crate::gpu::Spaces for FakeGpu {
-        fn spaces(&self, inner: Arc<dyn crate::space_engine::SpaceSearcher>, _: bool) -> Arc<dyn crate::space_engine::SpaceSearcher> {
+        fn spaces(&self, inner: Arc<dyn crate::space_engine::SpaceSearcher>, _: bool, _: usize, _: bool) -> Arc<dyn crate::space_engine::SpaceSearcher> {
             inner
         }
     }

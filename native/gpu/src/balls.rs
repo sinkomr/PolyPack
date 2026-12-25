@@ -182,8 +182,11 @@ impl Gpu {
 
 /// Different cuts in one batch; runs from the same cut differ in their noise.
 const CUTS: usize = 768;
+/// Products of numbers the cuts of one batch may take, about half a second of one core.
+const CUT_WORK: usize = 500_000_000;
+const FEWEST_CUTS: usize = 8;
 
-/// `count` cuts of `p` balls from dense lattices about random points, as sizes and centres: the
+/// Up to `count` cuts of `p` balls from dense lattices about random points, as sizes and centres: the
 /// points the container reaches first.
 fn lattice_cuts(room: &Room, p: usize, count: usize, rng: &mut Rng) -> Vec<(f64, Vec<f64>)> {
     let d = room.d;
@@ -206,7 +209,9 @@ fn lattice_cuts(room: &Room, p: usize, count: usize, rng: &mut Rng) -> Vec<(f64,
     if d == 3 {
         lattices.push(hexagonal());
     }
-    (0..count)
+    // a container of ten dimensions may have a thousand facets, each to be held against every point
+    let work = lattices[0].len() * d * room.facets.as_ref().map_or(1, |f| f.1.len());
+    (0..count.min((CUT_WORK / work).max(FEWEST_CUTS)))
         .filter_map(|n| {
             let points = &lattices[if n % 4 == 3 { 1 } else if n % 2 == 1 && lattices.len() > 2 { 2 } else { 0 }];
             let turn = if n % 5 < 2 { None } else { Some(rotation(d, rng)) };

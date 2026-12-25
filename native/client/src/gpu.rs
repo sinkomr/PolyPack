@@ -37,7 +37,9 @@ pub const PROBE_SECONDS: f64 = 8.0;
 
 /// Whether this GPU, given the kinds' own searches, has a search of its own for some of them.
 pub trait Spaces {
-    fn spaces(&self, inner: Arc<dyn SpaceSearcher>, only: bool) -> Arc<dyn SpaceSearcher>;
+    /// `only`: no job of the CPU's own search runs where the GPU can; `cores` and `low_priority` are for
+    /// the threads that polish what the GPU found.
+    fn spaces(&self, inner: Arc<dyn SpaceSearcher>, only: bool, cores: usize, low_priority: bool) -> Arc<dyn SpaceSearcher>;
 }
 
 /// Of a batch's ends, by the size the GPU gives, one in this many is legalised and scored (and at
@@ -171,12 +173,12 @@ pub fn run_gpu_job(job: Job, gpu: &dyn Hardener, control: &Control) -> JobResult
 pub fn open(which: &str) -> Result<Arc<dyn Hardener>, String> {
     struct Vulkan(Arc<polypack_gpu::Gpu>);
     impl Spaces for Vulkan {
-        fn spaces(&self, inner: Arc<dyn SpaceSearcher>, only: bool) -> Arc<dyn SpaceSearcher> {
+        fn spaces(&self, inner: Arc<dyn SpaceSearcher>, only: bool, cores: usize, low_priority: bool) -> Arc<dyn SpaceSearcher> {
             #[cfg(feature = "real-search")]
-            return Arc::new(crate::gpu_spaces::GpuSpaces { gpu: self.0.clone(), inner, only, running: Default::default() });
+            return Arc::new(crate::gpu_spaces::GpuSpaces { gpu: self.0.clone(), inner, only, running: Default::default(), crew: crate::gpu_spaces::Crew::new(cores, low_priority) });
             #[cfg(not(feature = "real-search"))]
             {
-                let _ = only;
+                let _ = (only, cores, low_priority);
                 inner
             }
         }
