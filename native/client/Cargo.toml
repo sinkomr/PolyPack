@@ -22,6 +22,7 @@ polypack-ndim = { path = "../ndim", optional = true }
 polypack-sphere = { path = "../sphere", optional = true }
 polypack-torus = { path = "../torus", optional = true }
 polypack-surface = { path = "../surface", optional = true }
+polypack-gpu = { path = "../gpu", optional = true }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 ureq = { version = "2", default-features = false, features = ["json"] }
@@ -31,6 +32,9 @@ ctrlc = "3"
 # HTTPS through rustls (ring); without it the client speaks plain HTTP only (a local server)
 default = ["tls", "real-search"]
 tls = ["ureq/tls"]
+# --gpu: hardens flat problems on a GPU through Vulkan (docs/GPU.md). Off by default: the static
+# Linux builds cannot open the system's Vulkan driver
+gpu = ["dep:polypack-gpu"]
 # calls the Auto searches of the kinds beyond Flat (src/real_search.rs); without it --dimensions
 # refuses to start
 real-search = [

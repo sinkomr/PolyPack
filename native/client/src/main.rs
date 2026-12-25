@@ -6,9 +6,15 @@
 mod answers;
 mod engine;
 mod format;
+mod gpu;
+#[cfg(all(feature = "gpu", feature = "real-search"))]
+mod gpu_faces;
+#[cfg(all(feature = "gpu", feature = "real-search"))]
+mod gpu_spaces;
 mod http;
 mod memory;
 mod options;
+mod pace;
 mod pick;
 mod platform;
 #[cfg_attr(not(feature = "real-search"), allow(dead_code))]
@@ -34,10 +40,58 @@ fn machine() -> Machine {
     Machine { available_parallelism: platform::available_parallelism(), home: platform::home_dir() }
 }
 
-/// `bench --N n --M m --P p [--seconds S] [--seed K] [--lanes L] [--clock cpu|wall] [--memory FILE]`:
-/// the engine on one problem from scratch, as the volunteer client runs it, without a server.
+/// The packing of a file of the state directory's `best`, as a search's start.
+fn known_of_file(path: &str, problem: &Problem) -> Result<engine::Known, String> {
+    let text = std::fs::read_to_string(path).map_err(|e| e.to_string())?;
+    let v: serde_json::Value = serde_json::from_str(&text).map_err(|e| e.to_string())?;
+    let config = &v["config"];
+    let pieces = answers::read_pieces(&config["pieces"], problem.p).ok_or("no pieces of this problem")?;
+    let phi = config["container_phi"].as_f64().unwrap_or(0.0);
+    let score = v["score"].as_f64().ok_or("no score")?;
+    Ok(engine::Known { config: polypack_flat::shapes::Config { n: problem.n, m: problem.m, pieces, phi }, score })
+}
+
+/// `bench --id SPACE/...`: the same for a problem of the other kinds, whose searches only the clock
+/// ends; --from takes a file with `{"config": .., "score": ..}`.
+fn bench_space(id: &str, seconds: f64, seed: u32, lanes: usize, device: Option<String>, gpu_only: bool, from: Option<String>) -> i32 {
+    let space = id.split('/').next().unwrap_or("");
+    let run = || -> Result<(), String> {
+        let mut searcher = real_search::searcher()?;
+        if let Some(d) = &device {
+            searcher = gpu::open(d)?.spaces(searcher, gpu_only, platform::available_parallelism(), false);
+        }
+        let known = match &from {
+            None => None,
+            Some(f) => {
+                let v: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(f).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
+                Some(space_engine::Known { config: v["config"].clone(), score: v["score"].as_f64().ok_or("no score")?, source: "site" })
+            }
+        };
+        let t = Instant::now();
+        let now = || t.elapsed().as_secs_f64();
+        let check = |_: &serde_json::Value, s: f64| Ok(s);
+        let input = space_engine::SpaceSearchInput { space, id, known: known.as_ref(), bound: None, max_seconds: seconds, lanes, seed, now: &now, check: &check, low_priority: false };
+        let mut trace = Vec::new();
+        let out = space_engine::search_space_problem(&input, searcher.as_ref(), &Control::new(), &mut |r, b| {
+            trace.push(json!([(t.elapsed().as_secs_f64() * 100.0).round() / 100.0, r.kind, r.score, b.map(|b| b.score), r.reason]));
+        });
+        println!("{}", json!({ "id": id, "score": out.best.as_ref().map(|b| b.score), "stopped": out.stopped, "jobs": out.jobs, "evaluations": out.evaluations, "engine_seconds": now(), "trace": trace, "config": out.best.map(|b| b.config) }));
+        Ok(())
+    };
+    match run() {
+        Ok(()) => 0,
+        Err(e) => {
+            eprintln!("bench: {e}");
+            1
+        }
+    }
+}
+
+/// `bench --N n --M m --P p [--seconds S] [--seed K] [--lanes L] [--clock cpu|wall] [--gpu auto|NAME] [--gpu-only]
+/// [--from FILE]`: the engine on one problem, from scratch or from the packing of a FILE like those
+/// in the state directory's `best`, as the volunteer client runs it, without a server.
 /// With one lane and the CPU clock the jobs run on the calling thread, whose CPU time is the
-/// engine's clock (a fair measure on a loaded machine).
+/// engine's clock (a fair measure on a loaded machine). With a GPU the clock is the wall's.
 fn bench(args: &[String]) -> i32 {
     let mut n = None;
     let mut m = None;
@@ -46,8 +100,17 @@ fn bench(args: &[String]) -> i32 {
     let mut seed = 1u32;
     let mut lanes = 1usize;
     let mut cpu = true;
+    let mut device = None;
+    let mut gpu_only = false;
+    let mut from = None;
+    let mut id: Option<String> = None;
     let mut i = 0;
     while i < args.len() {
+        if args[i] == "--gpu-only" {
+            gpu_only = true;
+            i += 1;
+            continue;
+        }
         let v = args.get(i + 1).cloned().unwrap_or_default();
         match args[i].as_str() {
             "--N" => n = v.parse::<u32>().ok(),
@@ -57,6 +120,9 @@ fn bench(args: &[String]) -> i32 {
             "--seed" => seed = v.parse().unwrap_or(1),
             "--lanes" => lanes = v.parse().unwrap_or(1),
             "--clock" => cpu = v == "cpu",
+            "--gpu" => device = Some(v),
+            "--from" => from = Some(v),
+            "--id" => id = Some(v),
             other => {
                 eprintln!("bench: unknown option {other}");
                 return 2;
@@ -64,13 +130,38 @@ fn bench(args: &[String]) -> i32 {
         }
         i += 2;
     }
+    if gpu_only && device.is_none() {
+        eprintln!("bench: --gpu-only needs --gpu");
+        return 2;
+    }
+    if let Some(id) = id {
+        return bench_space(&id, seconds, seed, lanes, device, gpu_only, from);
+    }
     let (Some(n), Some(m), Some(p)) = (n, m, p) else {
         eprintln!("bench needs --N, --M and --P");
         return 2;
     };
     let problem = Problem::new(n, m, p);
+    let gpu = match device.map(|d| gpu::open(&d)).transpose() {
+        Ok(g) => g.filter(|g| g.takes(&problem)),
+        Err(e) => {
+            eprintln!("bench: {e}");
+            return 1;
+        }
+    };
+    if gpu_only && gpu.is_none() {
+        eprintln!("bench: --gpu-only needs --gpu, and a problem the GPU can hold");
+        return 2;
+    }
+    let known = match from.map(|f| known_of_file(&f, &problem)).transpose() {
+        Ok(k) => k,
+        Err(e) => {
+            eprintln!("bench: --from: {e}");
+            return 1;
+        }
+    };
     let control = Control::new();
-    let clock_kind = if cpu && lanes == 1 { ClockKind::ThreadCpu } else { ClockKind::Wall };
+    let clock_kind = if cpu && lanes == 1 && gpu.is_none() { ClockKind::ThreadCpu } else { ClockKind::Wall };
     let wall0 = Instant::now();
     let cpu0 = thread_cpu_seconds();
     let now = move || match clock_kind {
@@ -83,6 +174,7 @@ fn bench(args: &[String]) -> i32 {
             "t": now(),
             "method": r.job.method.name(),
             "kind": r.job.kind,
+            "gpu": r.job.gpu,
             "time_s": r.job.time_s,
             "evaluations": r.evaluations,
             "score": r.score,
@@ -93,20 +185,22 @@ fn bench(args: &[String]) -> i32 {
     let memory_now = || Memory::empty();
     let mut inline;
     let mut threaded;
-    let runner: &mut dyn Runner = if lanes == 1 {
+    let runner: &mut dyn Runner = if lanes == 1 && gpu.is_none() {
         inline = InlineRunner::new(control.clone(), clock_kind);
         &mut inline
     } else {
-        threaded = ThreadRunner::new(control.clone(), clock_kind, false);
+        threaded = ThreadRunner::new(control.clone(), clock_kind, false, gpu.clone());
         &mut threaded
     };
     let outcome = search(
         SearchInput {
             problem,
-            known: None,
+            known,
             area_bound: area_lower_bound(n, m, p),
             max_seconds: seconds,
             lanes,
+            gpu_lanes: gpu::lanes(gpu.as_ref(), &problem, 1),
+            gpu_only,
             seed,
             memory: Memory::empty(),
             now: &now,
@@ -121,7 +215,7 @@ fn bench(args: &[String]) -> i32 {
     println!(
         "{}",
         json!({
-            "N": n, "M": m, "P": p, "seed": seed, "seconds": seconds, "lanes": lanes,
+            "N": n, "M": m, "P": p, "seed": seed, "seconds": seconds, "lanes": lanes, "gpu": gpu.as_ref().map(|g| g.name()),
             "clock": if clock_kind == ClockKind::ThreadCpu { "cpu" } else { "wall" },
             "score": outcome.best.as_ref().map(|b| b.score),
             "method": outcome.best.as_ref().map(|b| b.job.method.name()),

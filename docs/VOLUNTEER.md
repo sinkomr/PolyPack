@@ -105,6 +105,8 @@ cargo build --release -p polypack-native
 
 The program is then `native/target/release/polypack-native`. It keeps its state in `~/.polypack-native` (`--state` changes that), apart from the JavaScript client's.
 
+With `--features gpu` the build can also search Flat problems, and most of the other kinds, on a GPU, through Vulkan, when it is started with `--gpu auto`: see [GPU.md](GPU.md).
+
 ### Version 0.4.0
 
 Version 0.4.0 (2026-11-07) searches faster, and on flat problems spends its time better. [CALC] Per CPU second it makes about 2 to 4 times as many evaluations on flat problems with up to about 50 pieces and 3 to 10 times as many at 55 to 100, and 1.3 to 4 times as many on the sphere, torus, curved and polyhedral-surface problems, measured on the client's own job path. Each method, with a given seed and evaluation budget, ends where it did before, except that a fresh sphere search starts disks from a Fibonacci spiral. On flat problems the engine also starts with shrink-repair, drops the methods that rarely improved the best (`asc`, `basin_hopping` and `morph` from scratch, `ls_growth`, and `basin_hopping` and `morph` from a start), and lets one job take up to half of a problem's time instead of a sixth, so the same seed now gives different jobs than before. [CALC] On one thread at 60 CPU seconds, the median gap to the best known on a panel of 24 flat problems fell from 0.151 % to 0.017 % (`apps/volunteer/scripts/bench-engine`). The engine's memory (see [State directory](#state-directory)) keeps what it learned about which methods pay, ignoring the dropped ones, but drops the evaluation rates it had measured, which would size the first jobs for the older, slower code. Version 0.3.x keeps working: the server still accepts clients from 0.3.0.
@@ -244,7 +246,7 @@ node polypack-volunteer.mjs --name "your name" --dimensions boundary --only-dime
   - the `method`, `seed` and `budget` of the job that produced the packing;
   - the method's resolved parameters as `method_params`, when they fit the server's 4096-byte limit;
   - `software: "polypack-volunteer/<version>"`.
-- **What the provenance does not hold.** It describes the last job only. Many jobs start from a packing: the leader's or the published one ("warm"), the engine's own best so far ("iterate"), or the best for a final "polish". Their entries record that last job's method, seed and budget but not its starting packing, so they cannot be replayed from their provenance alone.
+- **What the provenance does not hold.** It describes the last job only. Many jobs start from a packing: the leader's or the published one ("warm"), the engine's own best so far ("iterate"), or the best for a final "polish". Their entries record that last job's method, seed and budget but not its starting packing, so they cannot be replayed from their provenance alone. A result of the native client's GPU is such an entry: it records the `polish` that finished it (see [GPU.md](GPU.md#what-an-entry-records)).
 - **On the board.** The entry shows your name and "PolyPack optimizer". The full record is at `GET /api/submissions/{id}`. [EST] the API page, `native/server/data/docs.json`.
 - **Older servers.** A server from before 2026-10-22 refuses `software` with optimizer entries and answers 400 with `software needs found_with "external"`. On exactly that answer the client sends the packing once more without `software`.
 - **No score is trusted.** The server checks every packing and computes its score itself. [EST] the API page, `native/server/data/docs.json`.

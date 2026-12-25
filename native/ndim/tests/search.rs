@@ -16,7 +16,7 @@
 
 use polypack_methods::basin::run_basin_hopping;
 use polypack_methods::framework::{run_method, RunOptions, Stopped};
-use polypack_methods::kernel::Validation;
+use polypack_methods::kernel::{FamilyKernel, Validation};
 use polypack_ndim::auto::{auto_search, check_config, parse_id, read_config};
 use polypack_ndim::kernel::{load_problem, NdKernel};
 use polypack_ndim::problem::NdConfig;
@@ -113,4 +113,44 @@ fn matches_the_typescript_search_bit_for_bit() {
     }
     assert!(jobs >= 15 && methods >= 4 && warm >= 4, "{jobs} jobs, {methods} methods, {warm} warm");
     assert_eq!(dims.len(), 7, "dimensions {dims:?}");
+}
+
+/// Two hypercubes in 7 dimensions, a facet (64 vertices) against an edge of codimension two (32): too
+/// many pairs of vertices for the contact's points, which are then the two faces' centroids, over
+/// lists of different lengths.
+#[test]
+fn faces_of_different_sizes_have_a_gradient() {
+    let p = parse_id("ndim/7/cube/cube/2").unwrap();
+    load_problem(&p).unwrap();
+    // the first, and with the edge on the other side
+    for swap in [false, true] {
+        let mut upright = vec![0.0; 7 + 21 + 1];
+        let mut turned = upright.clone();
+        turned[0] = 1.1;
+        // the Cayley parameter of an eighth of a turn in the plane of the first two axes
+        turned[7] = (std::f64::consts::PI / 8.0).tan();
+        if swap {
+            std::mem::swap(&mut upright, &mut turned);
+        }
+        // a roomy container: the pair is all the energy there is
+        let config = NdConfig { s: 9.0, pieces: vec![upright, turned] };
+        let mut kernel = NdKernel::new(&p).unwrap();
+        let state = kernel.from_config(&config).unwrap();
+        let mut g = vec![0.0; 2 * kernel.dim() + 1];
+        let e = kernel.energy(&state, Some(&mut g), None).unwrap();
+        // they overlap by 1/2 + sqrt(1/2) - 1.1, and the energy is its square
+        let o = 0.5 + 0.5f64.sqrt() - 1.1;
+        assert!((e - o * o).abs() < 1e-9, "{e}");
+        assert!(g.iter().all(|v| v.is_finite()), "{g:?}");
+        // along the axis they meet on, and turning in its plane, where the two lie symmetrically
+        for (i, least) in [(0, 0.1), (kernel.dim(), 0.1), (7, 0.0), (kernel.dim() + 7, 0.0)] {
+            let at = |kernel: &mut NdKernel, by: f64| {
+                let mut s = state.clone();
+                s.x[i] += by;
+                kernel.energy(&s, None, None).unwrap()
+            };
+            let slope = (at(&mut kernel, 1e-6) - at(&mut kernel, -1e-6)) / 2e-6;
+            assert!((g[i] - slope).abs() < 1e-5 && slope.abs() >= least, "{i}: {} against {slope}", g[i]);
+        }
+    }
 }

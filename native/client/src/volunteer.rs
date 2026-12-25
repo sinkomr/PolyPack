@@ -134,6 +134,9 @@ pub(crate) struct Shared {
     kinds: Vec<Kind>,
     /// The kinds' own searches (real_search.rs); None without --dimensions.
     pub(crate) searcher: Option<Arc<dyn SpaceSearcher>>,
+    gpu: Option<Arc<dyn crate::gpu::Hardener>>,
+    /// With --gpu-only, the time a problem gets, unless --minutes-per-problem says.
+    pace: Option<crate::pace::Pace>,
     /// Target mode's list and the leaders' search times (--target-max-budget).
     targets: Mutex<Option<TargetPool>>,
     budgets: Mutex<Option<BudgetCache>>,
@@ -217,8 +220,20 @@ impl Shared {
         false
     }
 
-    pub(crate) fn max_seconds(&self) -> f64 {
-        let mut s = (self.o.minutes_per_problem * 60.0).max(1.0);
+    /// With --gpu-only, whether a problem of another kind has no search on the GPU.
+    pub(crate) fn gpu_passes_over(&self, id: &str) -> bool {
+        let Some(g) = self.gpu.as_ref().filter(|g| self.o.gpu_only && !g.takes_space(id)) else { return false };
+        if g.takes_space("balls/ballinball/3") {
+            self.skip_until.lock().unwrap().insert(id.to_string(), i64::MAX);
+        } else {
+            self.request_stop("The GPU was lost, and --gpu-only leaves nothing else to search with");
+        }
+        true
+    }
+
+    /// The seconds to search a problem for; its id is "flat/N/M/P" or another kind's.
+    pub(crate) fn max_seconds(&self, id: &str) -> f64 {
+        let mut s = self.pace.as_ref().map_or(self.o.minutes_per_problem * 60.0, |p| p.seconds(id, self.o.parallel_problems)).max(1.0);
         if self.o.hours.is_finite() {
             s = s.min(self.deadline_left().max(1.0));
         }
@@ -356,6 +371,36 @@ pub fn run(o: Options) -> i32 {
     } else {
         None
     };
+    let gpu = match o.gpu.as_deref().map(crate::gpu::open).transpose() {
+        Ok(g) => g,
+        Err(why) => {
+            log(&format!("Cannot use --gpu: {why}"));
+            return 1;
+        }
+    };
+    let searcher = match (&gpu, searcher) {
+        (Some(g), Some(s)) => Some(g.spaces(s, o.gpu_only, o.cores, o.low_priority)),
+        (_, s) => s,
+    };
+    let mut o = o;
+    let pace = gpu.as_ref().filter(|_| o.gpu_only && (o.calibrate || !o.minutes_given || !o.parallel_given)).and_then(|g| {
+        let kept = if o.calibrate { None } else { crate::pace::Pace::read(&state.read_gpu(), g.as_ref(), o.dimensions.is_none()) };
+        kept.or_else(|| {
+            log(&format!("Measuring how fast {} is, to choose the time for each problem (once, about a minute; longer if it is slow)", g.name()));
+            let made = crate::pace::Pace::measure(g.as_ref(), o.dimensions.is_none(), &|| stop.load(Ordering::Relaxed))?;
+            if let Err(e) = state.write_gpu(&made.json()) {
+                log(&format!("could not save what was measured: {e}"));
+            }
+            Some(made)
+        })
+    });
+    if let Some(p) = &pace {
+        if !o.parallel_given {
+            o.parallel_problems = p.parallel.min(o.cores).max(1);
+        }
+        log(&if o.minutes_given { format!("Measured: {} problem(s) at once", p.parallel) } else { format!("Measured: {}", p.describe(o.parallel_problems)) });
+    }
+    let pace = pace.filter(|_| !o.minutes_given);
     let shared = Arc::new(Shared {
         clock: ActiveClock::new(),
         stop,
@@ -374,6 +419,8 @@ pub fn run(o: Options) -> i32 {
         rng: Mutex::new(Rng::new(random_u32())),
         kinds,
         searcher,
+        gpu,
+        pace,
         targets: Mutex::new(None),
         budgets: Mutex::new(None),
         reloading: AtomicBool::new(false),
@@ -553,15 +600,20 @@ fn banner(s: &Shared) {
             )
         }
     ));
+    if let Some(g) = &s.gpu {
+        log(&format!("GPU: {}{}", g.name(), if o.gpu_only { "; no search method of the CPU runs (--gpu-only)" } else { "" }));
+    }
     let methods: Vec<&str> = polypack_flat::methods::ALL.iter().filter(|m| m.available() && !matches!(m, Method::Identity | Method::Seed | Method::Polish)).map(|m| m.name()).collect();
     let searches = match (&o.dimensions, o.only_dimensions) {
+        (None, _) if o.gpu_only => "search method harden, on the GPU".to_string(),
         (None, _) => format!("search methods {}", methods.join(", ")),
+        (Some(_), only) if o.gpu_only => format!("{}the other kinds' shaders, on the GPU", if only { "" } else { "search method harden for flat problems, " }),
         (Some(_), true) => "each kind's own search (Auto)".to_string(),
         (Some(_), false) => format!("search methods {} for flat problems, each other kind's own search (Auto)", methods.join(", ")),
     };
     log(&format!(
         "Up to {} per problem; state in {}; {}{}; {searches}",
-        format_duration(o.minutes_per_problem * 60.0),
+        if s.pace.is_some() { "the measured time".into() } else { format_duration(o.minutes_per_problem * 60.0) },
         o.state_dir.display(),
         if o.battery_pause { "pauses on battery power" } else { "keeps running on battery power" },
         if o.hours.is_finite() { format!("; stops after {} h", o.hours) } else { String::new() },
@@ -885,6 +937,8 @@ fn candidate_of_file(v: &Value, problem: &Problem) -> Option<Candidate> {
                 Some("polish") => "polish",
                 _ => "fresh",
             },
+            gpu: false,
+            shake: false,
         },
         params: v.get("params").cloned().unwrap_or(Value::Null),
     })
@@ -968,6 +1022,15 @@ fn search_one(s: &Arc<Shared>, problem: Problem, lanes: usize) -> Searched {
             return r;
         }
     }
+    if let Some(g) = s.gpu.as_ref().filter(|g| s.o.gpu_only && !g.takes(&problem)) {
+        // nothing would search it: do not ask the server for it, and with the GPU lost for any
+        if !g.takes(&Problem::new(4, 4, 1)) {
+            s.request_stop("The GPU was lost, and --gpu-only leaves nothing else to search with");
+            return Searched::Done(false);
+        }
+        s.skip_until.lock().unwrap().insert(key, i64::MAX);
+        return Searched::Skipped;
+    }
     let (info, answer) = s.read_problem(&s.reader, &problem);
     if s.stopped() {
         return Searched::Done(false);
@@ -1033,7 +1096,7 @@ fn search_one(s: &Arc<Shared>, problem: Problem, lanes: usize) -> Searched {
         return Searched::Done(false);
     }
     let known = build_known(&info, &problem, stored);
-    let max_seconds = s.max_seconds();
+    let max_seconds = s.max_seconds(&format!("flat/{}/{}/{}", problem.n, problem.m, problem.p));
     let engine_seed = random_u32();
     let control = Control::new();
     control.aborted.store(s.stopped(), Ordering::Relaxed);
@@ -1071,13 +1134,14 @@ fn search_one(s: &Arc<Shared>, problem: Problem, lanes: usize) -> Searched {
             if cb.map_or(true, |x| b.score < x * (1.0 - 1e-9)) {
                 *cb = Some(b.score);
                 let vs = cur.leader.lock().unwrap().map_or(String::new(), |l| format!(", {} against the leader", relative_percent(b.score, l)));
-                log(&format!("{sub}best so far {} ({}, {}, seed {}){vs}", format_score(b.score), b.job.method.name(), b.job.kind, b.job.seed));
+                let on = if b.job.gpu { ", GPU" } else { "" };
+                log(&format!("{sub}best so far {} ({}, {}{on}, seed {}){vs}", format_score(b.score), b.job.method.name(), b.job.kind, b.job.seed));
             }
         }
     };
     let now = || s.clock.now();
     let memory_now = || s.memory.lock().unwrap().clone();
-    let mut runner = ThreadRunner::new(control.clone(), ClockKind::Wall, s.o.low_priority);
+    let mut runner = ThreadRunner::new(control.clone(), ClockKind::Wall, s.o.low_priority, s.gpu.clone());
     let started_at = s.clock.now();
     // target mode: the search ends early once it is ahead of the holder by --target-margin, after
     // --target-min-seconds (checked every EARLY_CHECK_MS on a thread of its own)
@@ -1118,6 +1182,8 @@ fn search_one(s: &Arc<Shared>, problem: Problem, lanes: usize) -> Searched {
                 area_bound: info.area_bound,
                 max_seconds,
                 lanes,
+                gpu_lanes: crate::gpu::lanes(s.gpu.as_ref(), &problem, s.o.parallel_problems),
+                gpu_only: s.o.gpu_only,
                 seed: engine_seed,
                 memory,
                 now: &now,

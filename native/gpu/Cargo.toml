@@ -1,0 +1,13 @@
+[package]
+name = "polypack-gpu"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Soft-to-rigid hardening of flat problems on a GPU, through Vulkan compute"
+
+[dependencies]
+polypack-flat = { path = "../flat" }
+# the Vulkan loader is opened at run time: a machine without one gets an error, not a missing library
+ash = { version = "0.38", default-features = false, features = ["std", "debug", "loaded"] }
+# WGSL to SPIR-V at run time: the shader is specialised to each problem, and no shader compiler is needed
+naga = { version = "31", default-features = false, features = ["wgsl-in", "spv-out"] }
