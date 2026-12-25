@@ -11,6 +11,7 @@ pub mod balls;
 pub mod curved;
 pub mod polytopes;
 pub mod solids;
+pub mod torus;
 mod moves;
 mod shader;
 mod vk;

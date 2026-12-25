@@ -8,6 +8,7 @@ use polypack_flat::shapes::Pose;
 use polypack_flat::methods::harden::{Params, Stages};
 use polypack_flat::shapes::Config;
 use polypack_gpu::curved::{Curved, CurvedRun, CurvedStart, SphereStart};
+use polypack_gpu::torus::{Basis, TorusStart};
 use polypack_surface::nofold_planar::{self as nofold, NofoldProblem};
 use polypack_gpu::polytopes::{PolytopeRun, PolytopeStart, Polytopes, Shape};
 use polypack_gpu::solids::{SolidRun, SolidStart, Solids};
@@ -73,6 +74,8 @@ enum Shapes {
     Curved(Curved),
     /// n-gons on a whole sphere; quaternions.
     Sphere(u32),
+    /// n-gons on a torus, of the shape given or of any; the basis (gpu::torus), then poses.
+    Torus(u32, Option<Basis>),
     /// Nothing across an edge of a Platonic solid: the fullest face's packing, in the plane.
     Face(NofoldProblem),
 }
@@ -92,6 +95,7 @@ impl Shapes {
             .or_else(|| polytopes_of(id).map(|(s, p)| (Shapes::Polytopes(s), p)))
             .or_else(|| curved_of(id).map(|(s, p)| (Shapes::Curved(s), p)))
             .or_else(|| polypack_sphere::auto::parse_id(id).filter(|q| q.1 > 2).map(|(n, p)| (Shapes::Sphere(n as u32), p)))
+            .or_else(|| torus_of(id))
             .or_else(|| nofold::parse_problem(id).ok().map(|f| (f.p, f)).map(|(p, f)| (Shapes::Face(f), p)))
     }
 
@@ -100,7 +104,7 @@ impl Shapes {
             Shapes::Balls(room) => room.d,
             Shapes::Solids(_) => 7,
             Shapes::Polytopes(s) => s.d + s.d * s.d,
-            Shapes::Curved(_) | Shapes::Face(_) => 3,
+            Shapes::Curved(_) | Shapes::Face(_) | Shapes::Torus(..) => 3,
             Shapes::Sphere(_) => 4,
         }
     }
@@ -113,6 +117,9 @@ impl Shapes {
                 let l = q.q.iter().map(|v| v * v).sum::<f64>().sqrt().max(1e-300);
                 q.q.iter().map(move |v| v / l)
             }).collect());
+        }
+        if let Shapes::Torus(_, shape) = self {
+            return read_torus(config, *shape, p);
         }
         if let Shapes::Face(f) = self {
             let start = nofold::read_space_config(f, config)?;
@@ -139,6 +146,11 @@ impl Shapes {
         if let Shapes::Sphere(_) = self {
             let pieces: Vec<Value> = x.chunks_exact(4).map(|q| json!({ "q": q })).collect();
             return Some(json!({ "rho": size, "pieces": pieces }));
+        }
+        if let Shapes::Torus(_, shape) = self {
+            let (b, x) = x.split_at(3);
+            let lattice = if shape.is_some() { json!({ "L": b[0] }) } else { json!({ "b1": [b[0], 0.0], "b2": [b[1], b[2]] }) };
+            return Some(json!({ "lattice": lattice, "poses": x.chunks_exact(3).collect::<Vec<_>>() }));
         }
         if let Shapes::Face(f) = self {
             let pieces = x.chunks_exact(3).map(|q| Pose::new(q[0], q[1], q[2])).collect();
@@ -178,6 +190,7 @@ impl Shapes {
             Shapes::Solids(s) => gpu.solid_replicas(s, p).is_some(),
             Shapes::Polytopes(s) => gpu.polytope_replicas(s, p).is_some(),
             Shapes::Curved(_) | Shapes::Sphere(_) => gpu.curved_replicas(p).is_some(),
+            Shapes::Torus(..) => gpu.torus_replicas(p).is_some(),
             Shapes::Face(f) => gpu.replicas(&nofold::face_problem(f, None).problem).is_some(),
         }
     }
@@ -230,6 +243,24 @@ impl Shapes {
                 };
                 let ends = gpu.pack_sphere(*n, p, start, noise, 1.0, seed, seconds, stop)?;
                 Ok((ends.len(), ends.iter().take(LEGALISED).map(|e| (e.0, e.1.concat())).collect()))
+            }
+            Shapes::Torus(n, shape) => {
+                let split = |x: &[f64]| (x[3..].chunks_exact(3).map(|q| Pose::new(q[0], q[1], q[2])).collect::<Vec<_>>(), [x[0], x[1], x[2]]);
+                let (packing, basis) = match from {
+                    From::Packing(x, _) | From::Shaken(x) => split(x),
+                    _ => (Vec::new(), [1.0, 0.0, 1.0]),
+                };
+                let start = match from {
+                    From::Packing(..) => TorusStart::From(&packing, basis),
+                    From::Shaken(_) => TorusStart::Shaken(&packing, basis),
+                    _ => TorusStart::Random,
+                };
+                let ends = gpu.pack_torus(*n, p, *shape, start, noise, 1.0, seed, seconds, stop)?;
+                let flat = |(b, x): &(Basis, Vec<Pose>)| {
+                    let size = if shape.is_some() { b[0] } else { (b[0] * b[2]).sqrt() };
+                    (size, b.iter().copied().chain(x.iter().flat_map(|q| [q.x, q.y, q.theta])).collect())
+                };
+                Ok((ends.len(), ends.iter().take(LEGALISED).map(flat).collect()))
             }
             Shapes::Face(f) => {
                 let face = nofold::face_problem(f, None).problem;
@@ -330,6 +361,54 @@ fn polytopes_of(id: &str) -> Option<(Polytopes, usize)> {
     };
     let facets = if n.container == "ball" { None } else { load(&n.container).map(|c| Some((c.n.clone(), c.b.clone())))? };
     Some((Polytopes { d, shape, inradius: piece.inradius, circumradius: piece.circumradius, facets }, n.p as usize))
+}
+
+/// A problem on a flat torus.
+fn torus_of(id: &str) -> Option<(Shapes, usize)> {
+    use polypack_torus::TorusFamily;
+    let t = polypack_torus::auto::parse_id(id)?;
+    let shape = match t.family {
+        TorusFamily::Sq => Some([1.0, 0.0, 1.0]),
+        TorusFamily::Hex => Some([1.0, 0.5, 0.75f64.sqrt()]),
+        TorusFamily::Free => None,
+    };
+    Some((Shapes::Torus(t.n as u32, shape), t.p))
+}
+
+/// A torus's configuration as basis and poses; a free basis is reduced and turned to have b1 along x.
+fn read_torus(config: &Value, shape: Option<Basis>, p: usize) -> Option<Vec<f64>> {
+    let lattice = config.get("lattice")?;
+    let poses = config.get("poses")?.as_array().filter(|l| l.len() == p)?;
+    let two = |v: &Value| Some([v.get(0)?.as_f64()?, v.get(1)?.as_f64()?]);
+    let (basis, turn) = match shape {
+        Some(s) => (s.map(|v| v * lattice.get("L").and_then(Value::as_f64).unwrap_or(f64::NAN)), 0.0f64),
+        None => {
+            let (mut a, mut b) = (two(lattice.get("b1")?)?, two(lattice.get("b2")?)?);
+            let dot = |a: [f64; 2], b: [f64; 2]| a[0] * b[0] + a[1] * b[1];
+            for _ in 0..100 {
+                if dot(a, a) > dot(b, b) {
+                    (a, b) = (b, a);
+                }
+                let k = (dot(a, b) / dot(a, a)).round();
+                if k == 0.0 || !k.is_finite() {
+                    break;
+                }
+                b = [b[0] - k * a[0], b[1] - k * a[1]];
+            }
+            if a[0] * b[1] - a[1] * b[0] < 0.0 {
+                b = [-b[0], -b[1]];
+            }
+            let l = dot(a, a).sqrt();
+            ([l, dot(a, b) / l, (a[0] * b[1] - a[1] * b[0]) / l], -a[1].atan2(a[0]))
+        }
+    };
+    let (s, c) = turn.sin_cos();
+    let mut x = basis.to_vec();
+    for q in poses {
+        let (u, v, t) = (q.get(0)?.as_f64()?, q.get(1)?.as_f64()?, q.get(2)?.as_f64()?);
+        x.extend([c * u - s * v, s * u + c * v, t + turn]);
+    }
+    x.iter().all(|v| v.is_finite()).then_some(x)
 }
 
 /// A problem at constant curvature.
@@ -481,7 +560,7 @@ impl SpaceSearcher for GpuSpaces {
             Shapes::Balls(_) => None,
             Shapes::Solids(_) => Some(0.45),
             Shapes::Polytopes(_) => Some(0.95),
-            Shapes::Curved(_) | Shapes::Sphere(_) | Shapes::Face(_) => Some(0.45),
+            Shapes::Curved(_) | Shapes::Sphere(_) | Shapes::Face(_) | Shapes::Torus(..) => Some(0.45),
         }
     }
 
