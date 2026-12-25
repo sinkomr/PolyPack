@@ -14,6 +14,7 @@ mod gpu_spaces;
 mod http;
 mod memory;
 mod options;
+mod pace;
 mod pick;
 mod platform;
 #[cfg_attr(not(feature = "real-search"), allow(dead_code))]

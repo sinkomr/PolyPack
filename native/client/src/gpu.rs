@@ -19,6 +19,11 @@ use std::time::{Duration, Instant};
 pub trait Hardener: Spaces + Send + Sync {
     fn name(&self) -> &str;
     fn takes(&self, problem: &Problem) -> bool;
+    /// The seconds a batch of runs from nothing takes on a problem ("flat/N/M/P", or the id of another
+    /// kind's), its turn at the GPU waited for; None when it cannot run.
+    fn probe(&self, id: &str, seed: u32) -> Option<f64>;
+    /// Whether a problem of another kind has a search on the GPU.
+    fn takes_space(&self, id: &str) -> bool;
     /// The ends of a batch, smallest container first and not yet legalised: from random starts, or
     /// all from `start`, each after a move of its own when `shake` asks for it; as many as the GPU
     /// can bring to an end in `seconds`, asked when their turn has come. Empty when that is none,
@@ -179,6 +184,28 @@ pub fn open(which: &str) -> Result<Arc<dyn Hardener>, String> {
         }
         fn takes(&self, problem: &Problem) -> bool {
             !self.0.lost() && self.0.replicas(problem).is_some()
+        }
+        fn probe(&self, id: &str, seed: u32) -> Option<f64> {
+            let t = Instant::now();
+            if let Some(flat) = id.strip_prefix("flat/") {
+                let q: Vec<u32> = flat.split('/').filter_map(|x| x.parse().ok()).collect();
+                let problem = Problem::new(*q.first()?, *q.get(1)?, *q.get(2)? as usize);
+                let ends = self.0.harden(problem, &Params::default(), polypack_gpu::Start::Random, seed, &|| f64::INFINITY, &|| false).ok()?;
+                return (!ends.is_empty()).then(|| t.elapsed().as_secs_f64());
+            }
+            #[cfg(feature = "real-search")]
+            return crate::gpu_spaces::probe(&self.0, id, seed);
+            #[cfg(not(feature = "real-search"))]
+            None
+        }
+        fn takes_space(&self, id: &str) -> bool {
+            #[cfg(feature = "real-search")]
+            return !self.0.lost() && crate::gpu_spaces::takes(&self.0, id);
+            #[cfg(not(feature = "real-search"))]
+            {
+                let _ = id;
+                false
+            }
         }
         fn harden(&self, problem: Problem, params: &Params, start: Option<&Config>, shake: bool, seed: u32, seconds: &dyn Fn() -> f64, stop: &dyn Fn() -> bool) -> Result<Vec<Config>, String> {
             use polypack_gpu::Start;

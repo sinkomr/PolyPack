@@ -105,7 +105,7 @@ cargo build --release -p polypack-native
 
 The program is then `native/target/release/polypack-native`. It keeps its state in `~/.polypack-native` (`--state` changes that), apart from the JavaScript client's.
 
-With `--features gpu` the build can also search Flat problems on a GPU, through Vulkan, when it is started with `--gpu auto`: see [GPU.md](GPU.md).
+With `--features gpu` the build can also search Flat problems, and most of the other kinds, on a GPU, through Vulkan, when it is started with `--gpu auto`: see [GPU.md](GPU.md).
 
 ### Version 0.4.0
 

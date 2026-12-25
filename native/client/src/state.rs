@@ -122,6 +122,15 @@ impl StateDir {
         fs::read_to_string(self.dir.join("memory.json")).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or(Value::Null)
     }
 
+    /// What pace.rs measured.
+    pub fn read_gpu(&self) -> Value {
+        fs::read_to_string(self.dir.join("gpu.json")).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or(Value::Null)
+    }
+
+    pub fn write_gpu(&self, pace: &Value) -> std::io::Result<()> {
+        write_atomic(&self.dir.join("gpu.json"), &format!("{pace}\n"))
+    }
+
     pub fn write_memory(&self, memory: &Value) -> std::io::Result<()> {
         write_atomic(&self.dir.join("memory.json"), &format!("{memory}\n"))
     }

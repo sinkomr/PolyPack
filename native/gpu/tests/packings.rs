@@ -1,9 +1,10 @@
 //! Balls and solids on the GPU against known packings. Like dynamics.rs, it says so and passes without one.
 
 use polypack_gpu::balls::{BallRun, BallStart, Room};
-use polypack_gpu::curved::{Curved, CurvedRun, CurvedStart};
+use polypack_gpu::curved::{Curved, CurvedRun, CurvedStart, SphereStart};
 use polypack_gpu::polytopes::{PolytopeRun, PolytopeStart, Polytopes, Shape};
 use polypack_gpu::solids::{SolidRun, SolidStart, Solids};
+use polypack_gpu::torus::TorusStart;
 use polypack_gpu::Gpu;
 
 #[test]
@@ -57,6 +58,15 @@ fn known_packings_are_found() {
         let size = if m == 0 { apothem } else { ((1.882_764f64 / 2.0).tan() / 3f64.sqrt()).asin() };
         assert!((ends[0].0 / size - 1.0).abs() < 1e-3, "curvature {curvature}: {}, not {size}", ends[0].0);
     }
+
+    let ends = gpu.pack_sphere(3, 8, SphereStart::Random, 1.0, 0.5, 5, &|| 30.0, &|| false).unwrap();
+    // eight are the octahedron's: their side is a quarter of a great circle
+    let size = 2.0 / std::f64::consts::PI;
+    assert!((ends[0].0 / size - 1.0).abs() < 1e-3, "8 triangles on a sphere: {}, not {size}", ends[0].0);
+
+    // five squares tile the square torus of side sqrt 5
+    let ends = gpu.pack_torus(4, 5, Some([1.0, 0.0, 1.0]), TorusStart::Random, 1.0, 0.5, 5, &|| 30.0, &|| false).unwrap();
+    assert!((ends[0].0[0] / 5f64.sqrt() - 1.0).abs() < 1e-3, "5 squares on a torus: {:?}", ends[0].0);
 }
 
 fn cube4() -> (Vec<f64>, Vec<f64>) {

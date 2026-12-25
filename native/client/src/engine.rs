@@ -866,6 +866,12 @@ mod tests {
         fn takes(&self, _: &Problem) -> bool {
             true
         }
+        fn probe(&self, _: &str, _: u32) -> Option<f64> {
+            None
+        }
+        fn takes_space(&self, _: &str) -> bool {
+            false
+        }
         fn harden(&self, problem: Problem, params: &harden::Params, start: Option<&Config>, shake: bool, _: u32, _: &dyn Fn() -> f64, _: &dyn Fn() -> bool) -> Result<Vec<Config>, String> {
             self.batches.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
             assert_eq!(params.morph_steps % 7500, 0);

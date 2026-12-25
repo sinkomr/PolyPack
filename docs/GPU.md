@@ -1,6 +1,6 @@
 # Searching on a GPU
 
-`polypack-native` can search Flat problems on a GPU as well as on the CPU. The GPU runs soft-to-rigid hardening ([methods/harden.md](methods/harden.md), after Yohei Nakajima) on thousands of independent starts at once; the CPU checks, scores and refines what comes out. It is off by default, in the build and in the options.
+`polypack-native` can search Flat problems, and most of the other kinds, on a GPU as well as on the CPU. The GPU runs soft-to-rigid hardening ([methods/harden.md](methods/harden.md), after Yohei Nakajima) on thousands of independent starts at once; the CPU checks, scores and refines what comes out. It is off by default, in the build and in the options.
 
 Labels: [EST] established, with its source; [CALC] measured or computed here; [SPEC] a judgement or expectation not yet measured.
 
@@ -9,10 +9,12 @@ Labels: [EST] established, with its source; [CALC] measured or computed here; [S
 ```sh
 cd native
 cargo build --release -p polypack-native --features gpu
-./target/release/polypack-native --gpu auto --gpu-only --cores 4 --name "your name" --minutes-per-problem 0.25
+./target/release/polypack-native --gpu auto --gpu-only --cores 4 --name "your name"
 ```
 
-`--gpu auto` takes the machine's first GPU, a discrete one before an integrated one; `--gpu "RX 6800"` takes the first device whose name contains that text. The client stops with a message when the device cannot be opened. With `--gpu-only` none of the CPU's search methods runs: the CPU only prepares the GPU's starts and legalises, polishes and checks its ends, which leaves it almost free: `--cores 4` is plenty for the four problems it then searches at once. A problem the GPU cannot search is then left without a result. It needs a Vulkan 1.1 driver and nothing else: no SDK and no shader compiler.
+`--gpu auto` takes the machine's first GPU, a discrete one before an integrated one; `--gpu "RX 6800"` takes the first device whose name contains that text. The client stops with a message when the device cannot be opened. With `--gpu-only` none of the CPU's search methods runs: the CPU only prepares the GPU's starts and legalises, polishes and checks its ends, which leaves it almost free: `--cores 4` is plenty for the four problems it then searches at once. `--dimensions all` adds the other kinds (below).
+
+**The time of a problem** depends on the GPU, on the kind of problem and on its size. The first start with `--gpu-only` measures the machine for about a minute: the seconds of a batch of runs for some problems of each kind, and how many batches at once keep the GPU busy. From then on a problem gets the time of a fixed number of batches, and as many problems are searched at once as were found worth it. It is kept in the state directory (`gpu.json`) until the GPU or the client's version changes; `--calibrate` measures again, and `--minutes-per-problem` and `--parallel-problems` take precedence. A problem the GPU cannot search is then left without a result. It needs a Vulkan 1.1 driver and nothing else: no SDK and no shader compiler.
 
 The downloads of the release `native` have no GPU support: the static Linux builds cannot load the system's Vulkan driver. [CALC] It was developed and measured on Linux with an AMD Radeon RX 6800 (Mesa RADV). [SPEC] Windows and other vendors' GPUs should work; macOS needs MoltenVK's portability extension, which the client does not ask for.
 
@@ -25,7 +27,41 @@ The downloads of the release `native` have no GPU support: the static Linux buil
 - **The desktop stays usable.** Work goes to the GPU's compute-only queue where it has one, at the lowest priority, in pieces of about 25 ms, between which a stop or a pause is answered.
 - **Several problems at once** take turns at the GPU, in the order they asked.
 
-A slower GPU hardens fewer starts at once, as many as end in a quarter of the time left. One that fails is reported; when it fails for good, or ends no run in its time, its lanes and the `harden` arms go back to the CPU. Problems it cannot hold (more pieces than a workgroup of the device may have, 1,024 on the RX 6800) are searched on the CPU alone, and so are the kinds of `--dimensions`.
+A slower GPU hardens fewer starts at once, as many as end in a quarter of the time left. One that fails is reported; when it fails for good, or ends no run in its time, its lanes and the `harden` arms go back to the CPU. Problems it cannot hold (more pieces than a workgroup of the device may have, 1,024 on the RX 6800) are searched on the CPU alone.
+
+## The other kinds
+
+With `--dimensions` the GPU also searches these; each has a shader of its own on the same dynamics:
+
+| Kind | On the GPU | How |
+|---|---|---|
+| balls; ndim with balls | all | `balls.wgsl`: any dimension from 3 to 10, in a ball or a polytope given by its facets; starts from random places and from cuts of dense lattices |
+| polyhedra; solids in a ball | all | `solids.wgsl`: solids a little rounded, whose distance GJK finds |
+| ndim with polytopes | all but the largest | `polytopes.wgsl`: rotation matrices, and the least norm of the vertices' differences; ends finished by an exact first contact in double precision |
+| curved | all | `curved.wgsl`: one set of formulas for every curvature, on isometries that multiply like quaternions |
+| sphere | all from 3 pieces | `curved.wgsl` with the sphere's radius as the size |
+| torus | all | `torus.wgsl`: the plane's geometry with translates in place of walls; a free lattice's basis moves too |
+| surface, without folds | solids with regular faces | each kind of face is a flat problem; the client finds how many pieces each holds (`gpu_faces.rs`) |
+| surface, with folds | no | the CPU's search, started from the packing without folds |
+| boundary | no | the CPU's search |
+
+As with Flat, the GPU only proposes: the kind's own search or its validator, in double precision, polishes and checks what comes out, and the entry names that search as its method. With `--gpu-only`, problems of the last two rows and of solids with irregular faces are passed over.
+
+[CALC] From nothing, the GPU alone (one or two lanes) against 15 threads of the CPU, on problems chosen at random or by hand, one seed each, 2026-12-24 and 25:
+
+| Kind | Seconds, GPU / CPU | Better | Level | Worse | Differences |
+|---|---:|---:|---:|---:|---|
+| balls, in 3 to 10 dimensions | 5 / 20 | 4 | 9 | 3 | -0.8% to +0.001% |
+| polyhedra, solids in a ball | 15 / 30 | 9 | 1 | 2 | -11.7% to +0.04% |
+| polytopes, in 4 to 9 dimensions | 30 / 30 | 6 | 0 | 2 | -8.6% to +1.3% |
+| curved | 12 / 24 | 6 | 2 | 0 | -19.3% to 0 |
+| sphere | 10 / 20 | 6 | 1 | 0 | -18.8% to 0 |
+| torus, up to 60 pieces | 10 / 20 | 3 | 5 | 0 | -9.9% to 0 |
+| torus, 60 to 500 pieces, with neighbour lists | 10 / 20 | 8 | 0 | 0 | -80% to -7% |
+| surface without folds, Platonic | 10 / 20 | 0 | 5 | 0 | 0 |
+| surface without folds, other solids | 12 / 20 | 5 | 0 | 0 | -13.7% to -1.7% |
+
+Results are "level" within 1e-8 relative. Polytopes in 7 dimensions and more take seconds a batch and need a minute or more.
 
 ## What an entry records
 
@@ -86,7 +122,7 @@ In a twelfth of the time the search with the GPU ends about where the CPU's does
 | 15 s | 3,624 | 90% | 1,219 |
 | 36 s | 2,607 | 88% | 437 |
 
-Hence the `--minutes-per-problem 0.25` above. It holds while most leaders have seen little search. Up to 20 pieces the lead was taken in 24 to 40% of the problems only, and a problem without a leader needs longer: from nothing, 250 pieces and more took 16 to 32 s of the whole GPU to end within 1% of the best found.
+A batch of a problem of 250 pieces takes about half a second there, so 15 s for each of four problems are about seven batches. With the measured times, about five batches each, dry runs of 170 s took the lead in 97, 94 and 93% of the problems with 2, 4 and 8 of them at once, which is 1,376, 1,705 and 1,673 leads an hour. This holds while most leaders have seen little search. Up to 20 pieces the lead was taken in 24 to 40% of the problems only, and a problem without a leader needs longer: from nothing, 250 pieces and more took 16 to 32 s of the whole GPU to end within 1% of the best found.
 
 **What `gpu-shake` adds.** [CALC] The same 40 problems for both versions, 2026-12-24, one at a time with `--gpu-only`; 4 s alone is about 15 s with four at once. The gain is on the packing started from, in the mean:
 
@@ -100,4 +136,4 @@ Hence the `--minutes-per-problem 0.25` above. It holds while most leaders have s
 
 ## Tests
 
-`cargo test --release -p polypack-gpu` compares the shader with `harden`'s double-precision steps on 19 problems, without noise, where both must go the same way from the same start. Without a GPU it says so and passes; `POLYPACK_GPU=llvmpipe` runs it on Mesa's software renderer.
+`cargo test --release -p polypack-gpu` compares the Flat shader with `harden`'s double-precision steps on 19 problems, without noise, where both must go the same way from the same start, and the other kinds' shaders with packings that are known exactly. Without a GPU it says so and passes; `POLYPACK_GPU=llvmpipe` runs it on Mesa's software renderer.

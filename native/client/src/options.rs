@@ -24,6 +24,12 @@ pub struct Options {
     /// Hours before the client stops; INFINITY for never.
     pub hours: f64,
     pub minutes_per_problem: f64,
+    /// Whether --minutes-per-problem and --parallel-problems were given: with --gpu-only what was not
+    /// is measured (pace.rs).
+    pub minutes_given: bool,
+    pub parallel_given: bool,
+    /// --calibrate: measure again.
+    pub calibrate: bool,
     pub n: Option<Vec<u32>>,
     pub m: Option<Vec<u32>>,
     /// The numbers of pieces allowed (--P and --max-P together); None for 1 to 500.
@@ -120,10 +126,14 @@ Usage: polypack-native [options]
                            address's 120, and are paced at it
   --priority low|normal    CPU priority of the search threads (default low)
   --no-battery-pause       keep searching on battery power (by default it pauses)
-  --gpu auto|NAME          also harden flat problems on a GPU, through Vulkan: \"auto\" for the first
+  --gpu auto|NAME          also search on a GPU, through Vulkan: \"auto\" for the first
                            one, or a part of a device's name. Needs a build with the gpu feature
   --gpu-only               with --gpu: search with the GPU's hardening alone. The CPU only prepares its
-                           starts and polishes its ends, and searches 4 problems at once by default
+                           starts and polishes its ends, and problems the GPU cannot search are
+                           passed over. The first start measures the machine for about a minute, and
+                           so chooses the time of each problem and how many to search at once, where
+                           --minutes-per-problem and --parallel-problems do not say
+  --calibrate              measure the machine again
   --once                   search one problem, then exit
   --help                   this text
   --version                the version
@@ -307,6 +317,7 @@ const VALUE_OPTIONS: &[&str] = &[
 ];
 const FLAG_OPTIONS: &[&str] = &[
     "gpu-only",
+    "calibrate",
     "dry-run",
     "no-battery-pause",
     "once",
@@ -457,11 +468,9 @@ pub fn parse_options(argv: &[String], machine: &Machine) -> Result<Parsed, Optio
     if gpu_only && gpu.is_none() {
         return Err(OptionError("--gpu-only needs --gpu".into()));
     }
-    if gpu_only && dimensions.is_some() {
-        return Err(OptionError(format!("--gpu-only searches flat problems only: leave out --{dim_flag}")));
-    }
-    if gpu.is_some() && only_dimensions {
-        return Err(OptionError(format!("--gpu searches flat problems, which {only} leaves out")));
+    let calibrate = flag("calibrate");
+    if calibrate && !gpu_only {
+        return Err(OptionError("--calibrate needs --gpu-only".into()));
     }
     if target_holder.is_some() && dimensions.is_some() {
         return Err(OptionError(format!(
@@ -534,6 +543,9 @@ pub fn parse_options(argv: &[String], machine: &Machine) -> Result<Parsed, Optio
             None => f64::INFINITY,
         },
         minutes_per_problem,
+        minutes_given: get("minutes-per-problem").is_some(),
+        parallel_given: asked.is_some() || once,
+        calibrate,
         n: match get("N") {
             Some(v) => Some(parse_int_list(&v, "N", 0, MAX_SIDES, is_shape)?),
             None => None,
@@ -651,6 +663,8 @@ mod tests {
         assert_eq!(run(&["--gpu", "auto", "--cores", "4"]).unwrap().parallel_problems, 1);
         assert!(run(&["--gpu-only"]).unwrap_err().contains("needs --gpu"));
         assert!(run(&["--gpu", " "]).unwrap_err().contains("empty"));
-        assert!(run(&["--gpu", "auto", "--dimensions", "all", "--only-dimensions"]).unwrap_err().contains("leaves out"));
+        assert!(run(&["--gpu", "auto", "--gpu-only", "--dimensions", "all", "--only-dimensions"]).unwrap().gpu_only);
+        assert!(run(&["--calibrate", "--gpu", "auto"]).unwrap_err().contains("--gpu-only"));
+        assert!(!run(&[]).unwrap().minutes_given && run(&["--minutes-per-problem", "1"]).unwrap().minutes_given);
     }
 }

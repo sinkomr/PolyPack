@@ -17,7 +17,9 @@ fn on_sphere(r: f32) {
     CSR = cs(R1); SNR = sn(R1); CSI = cs(I1); SNI = sn(I1);
 }
 ";
-const PIECES_AT_ONCE: usize = 1 << 17;
+const PIECES_AT_ONCE: usize = 1 << 16;
+/// With more pieces than this each keeps a list of the others near it.
+const LISTS_FROM: usize = 40;
 const GROUP: usize = 128;
 const STEPS: [u32; 3] = [2500, 7500, 1500];
 const PRESSURE: f64 = 0.16;
@@ -121,7 +123,7 @@ impl Gpu {
         }
         let waste = |g: usize| (g * p).next_multiple_of(vk::SUBGROUP as usize) as f64 / (g * p) as f64;
         let g = (1..=GROUP.min(most) / p).min_by(|&a, &b| waste(a).total_cmp(&waste(b))).unwrap_or(1);
-        (32 * g * p + 12 * g <= self.limits.workgroup_memory as usize).then_some(g)
+        (32 * g * p + 24 * g + if p > LISTS_FROM { 64 * g * p } else { 4 } <= self.limits.workgroup_memory as usize).then_some(g)
     }
 
     pub fn curved_replicas(&self, p: usize) -> Option<usize> {
@@ -172,6 +174,7 @@ impl Gpu {
             }
             r[7 * p] = size as f32;
         }
+        let lists = p > LISTS_FROM;
         let [compress, morph, settle] = STEPS.map(|n| (n as f64 * run.long) as u32);
         let compress = if from.is_some() { 0 } else { compress };
         let hold = if shaken { morph } else { 0 };
@@ -181,7 +184,7 @@ impl Gpu {
             vk::push_words(&[first, count, compress, morph, settle, mix_seed(seed, 0x6770_7500), ((PRESSURE * length * crowd) as f32).to_bits(), ((NOISE * length * run.noise) as f32).to_bits(), hold])
         };
         let constants = format!(
-            "const WHOLE = false;\nconst CURV: f32 = {:?};\nconst ROOT: f32 = {:?};\nconst N = {}u;\nconst M = {}u;\nconst P = {p}u;\nconst G = {group}u;\nconst R1: f32 = {:?};\nconst I1: f32 = {:?};\nconst CSR: f32 = {:?};\nconst SNR: f32 = {:?};\nconst CSI: f32 = {:?};\nconst SNI: f32 = {:?};\nconst TMOST: f32 = {:?};\nconst CAP: f32 = {:?};\nconst SIZE_RATE: f32 = 0.02;\n",
+            "const WHOLE = false;\nconst CURV: f32 = {:?};\nconst ROOT: f32 = {:?};\nconst N = {}u;\nconst M = {}u;\nconst P = {p}u;\nconst LISTS = {lists};\nconst K = 32u;\nconst G = {group}u;\nconst R1: f32 = {:?};\nconst I1: f32 = {:?};\nconst CSR: f32 = {:?};\nconst SNR: f32 = {:?};\nconst CSI: f32 = {:?};\nconst SNI: f32 = {:?};\nconst TMOST: f32 = {:?};\nconst CAP: f32 = {:?};\nconst SIZE_RATE: f32 = 0.02;\n",
             k as f32, k.abs().sqrt() as f32, s.n, s.m, s.circumradius as f32, s.inradius as f32, cs(k, s.circumradius) as f32, sn(k, s.circumradius) as f32, cs(k, s.inradius) as f32, sn(k, s.inradius) as f32,
             most.min(1e6) as f32, (0.05 * 2f64.sqrt() * s.circumradius) as f32
         );
@@ -236,6 +239,7 @@ impl Gpu {
             }
             r[7 * p] = size as f32;
         }
+        let lists = p > LISTS_FROM;
         let [compress, morph, settle] = STEPS.map(|n| (n as f64 * long) as u32);
         let compress = if from.is_some() { 0 } else { compress };
         let hold = if shaken { morph } else { 0 };
@@ -245,7 +249,7 @@ impl Gpu {
             vk::push_words(&[first, count, compress, morph, settle, mix_seed(seed, 0x6770_7500), ((PRESSURE * length * crowd) as f32).to_bits(), ((NOISE * length * noise) as f32).to_bits(), hold])
         };
         let constants = format!(
-            "const WHOLE = true;\nvar<private> CURV: f32;\nvar<private> ROOT: f32;\nvar<private> R1: f32;\nvar<private> I1: f32;\nvar<private> CSR: f32;\nvar<private> SNR: f32;\nvar<private> CSI: f32;\nvar<private> SNI: f32;\nfn set_curvature(root: f32) {{ ROOT = root; CURV = root * root; }}\nconst N = {n}u;\nconst M = 0u;\nconst P = {p}u;\nconst G = {group}u;\nconst TMOST: f32 = {:?};\nconst CAP: f32 = {:?};\nconst SIZE_RATE: f32 = {:?};\n",
+            "const WHOLE = true;\nvar<private> CURV: f32;\nvar<private> ROOT: f32;\nvar<private> R1: f32;\nvar<private> I1: f32;\nvar<private> CSR: f32;\nvar<private> SNR: f32;\nvar<private> CSI: f32;\nvar<private> SNI: f32;\nfn set_curvature(root: f32) {{ ROOT = root; CURV = root * root; }}\nconst N = {n}u;\nconst M = 0u;\nconst P = {p}u;\nconst LISTS = {lists};\nconst K = 32u;\nconst G = {group}u;\nconst TMOST: f32 = {:?};\nconst CAP: f32 = {:?};\nconst SIZE_RATE: f32 = {:?};\n",
             least as f32, (0.05 * 2f64.sqrt() * big) as f32, (0.02 / (p as f64 / 50.0).max(1.0)) as f32
         );
         let ended = self.run_shader("sphere", &constants, &format!("{SOURCE}{ON_SPHERE}"), &mut state, (replicas / group) as u32, compress + morph + settle, seconds, &push, stop)?;

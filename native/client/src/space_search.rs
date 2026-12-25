@@ -83,6 +83,9 @@ pub(crate) fn search_space(s: &Arc<Shared>, space_name: SpaceName, id: &str, lan
         log(&format!("{id} is not a problem id of the spaces: skipping it"));
         return Searched::Skipped;
     };
+    if s.gpu_passes_over(id) {
+        return Searched::Skipped;
+    }
     let (info, answer) = read_problem(&s.reader, space_name, id);
     if s.stopped() {
         return Searched::Done(false);
@@ -115,7 +118,7 @@ pub(crate) fn search_space(s: &Arc<Shared>, space_name: SpaceName, id: &str, lan
     let before = best_ref(&info);
     let known = build_known(&info);
     let rule = Rule { bound: info.bound, certified: info.certified.as_ref().map(|c| c.0), no_record: info.no_record };
-    let max_seconds = s.max_seconds();
+    let max_seconds = s.max_seconds(id);
     let engine_seed = random_u32();
     let control = Control::new();
     control.aborted.store(s.stopped(), Ordering::Relaxed);

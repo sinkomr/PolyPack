@@ -14,7 +14,10 @@
 // CURV and the pieces' numbers change with it; places keep (a, b) per unit of the radius, so that
 // the pieces stay where they are on the sphere while it shrinks.
 //
-// Written by curved.rs: WHOLE, N, M, P, G, TMOST (largest container; the smallest sphere), CAP,
+// LISTS: with many pieces each keeps a list of up to K others near it, made again when it may lack
+// one, as in harden.wgsl.
+//
+// Written by curved.rs: WHOLE, LISTS, K, N, M, P, G, TMOST (largest container; the smallest sphere), CAP,
 // SIZE_RATE; and as constants, or as variables on a whole sphere: CURV, ROOT = sqrt |CURV|, CSR,
 // SNR, R1 (the circumradius with its curved cosine and sine), CSI, SNI, I1 (the inradius)
 
@@ -45,6 +48,8 @@ var<immediate> run: Run;
 @group(0) @binding(0) var<storage, read_write> state: array<f32>;
 var<workgroup> places: array<vec4f, 2u * G * P>;
 var<workgroup> forces: array<atomic<u32>, 3u * G>;
+var<workgroup> lists: array<u32, select(1u, G * P * (K / 2u), LISTS)>;
+var<workgroup> stale: array<atomic<u32>, 3u * G>;
 
 fn pcg4d(seed: vec4u) -> vec4u {
     var v = seed * 1664525u + 1013904223u;
@@ -145,7 +150,11 @@ fn main(@builtin(local_invocation_index) local: u32, @builtin(workgroup_id) grou
     var slot = 0u;
     on_sphere(size);
     places[local] = g * vec4f(1.0, vec2f(select(1.0, 1.0 / size, WHOLE)), 1.0);
-    for (var k = i; k < 3u; k += P) { atomicStore(&forces[k * G + g_], 0u); }
+    var rebuild = true;
+    var listed = 0u;
+    var list_reach = 0.0;
+    var moved = 0.0;
+    for (var k = i; k < 3u; k += P) { atomicStore(&forces[k * G + g_], 0u); atomicStore(&stale[k * G + g_], 0u); }
     workgroupBarrier();
 
     for (var step = run.first; step < run.first + run.count; step++) {
@@ -169,8 +178,33 @@ fn main(@builtin(local_invocation_index) local: u32, @builtin(workgroup_id) grou
         let wide = vec4f(1.0, vec2f(select(1.0, size, WHOLE)), 1.0);
         var force = 0.0;
         var pull = vec3f(0.0);
-        let reach = sn(select(I1, R1, hard > 0.0));
-        for (var j = 0u; j < P; j++) {
+        let round = select(I1, R1, hard > 0.0);
+        let reach = sn(round);
+        if LISTS && rebuild {
+            moved = 0.0;
+            // a list that overflows is made again without skin: it holds for this step only
+            for (var skin = min(0.15 * R1 + 25.0 * sigma, 1.5 * R1); ; skin = 0.0) {
+                list_reach = 2.0 * round + skin;
+                let wide_reach = sn(0.5 * list_reach);
+                listed = 0u;
+                var full = false;
+                for (var j = 0u; j < P; j++) {
+                    if j == i { continue; }
+                    let o = places[old + j] * wide;
+                    let near = vec2f(back.x * o.y + back.y * o.x + back.z * o.w - back.w * o.z, back.x * o.z + back.z * o.x - back.y * o.w + back.w * o.y);
+                    if dot(near, near) < wide_reach * wide_reach {
+                        if listed == K { full = true; break; }
+                        let word = local * (K / 2u) + listed / 2u;
+                        if listed % 2u == 0u { lists[word] = j; } else { lists[word] |= j << 16u; }
+                        listed++;
+                    }
+                }
+                if !full || skin == 0.0 { break; }
+            }
+        }
+        for (var at_ = 0u; at_ < select(P, listed, LISTS); at_++) {
+            var j = at_;
+            if LISTS { j = (lists[local * (K / 2u) + at_ / 2u] >> (16u * (at_ % 2u))) & 0xffffu; }
             if j == i { continue; }
             let o = places[old + j] * wide;
             // the part of the relative place that says how far
@@ -268,10 +302,18 @@ fn main(@builtin(local_invocation_index) local: u32, @builtin(workgroup_id) grou
         if sigma > 0.0 { by += sigma * normals(replica, i, step) * vec3f(1.0, 1.0, select(1.5 / (2.0 * I1), 0.0, N == 0u)); }
         g = mul(g, vec4f(1.0, 0.5 * by));
         g /= sqrt(max(g.x * g.x + g.w * g.w + CURV * dot(g.yz, g.yz), 1e-9));
+        if LISTS {
+            // the list holds while no two pieces can have met that it does not name; the pieces also
+            // grow from their inscribed disks when they start to harden
+            moved += length(by.xy) + select(0.0, abs(size_speed) * list_reach / size, WHOLE);
+            let soon = select(I1, R1, N > 0u && step + 1u >= run.compress);
+            if 2.0 * moved + 2.0 * soon > list_reach { atomicStore(&stale[slot * G + g_], 1u); }
+        }
         half = 1u - half;
         places[half * G * P + local] = g * vec4f(1.0, vec2f(select(1.0, 1.0 / size, WHOLE)), 1.0);
         workgroupBarrier();
 
+        rebuild = atomicLoad(&stale[slot * G + g_]) != 0u;
         let total = f32(atomicLoad(&forces[slot * G + g_])) / FORCE_ONE;
         size_speed = clamp(MOMENTUM * size_speed - SIZE_RATE * (pressure - total), -CAP, CAP);
         if step < run.hold { size_speed = 0.0; }
@@ -281,7 +323,7 @@ fn main(@builtin(local_invocation_index) local: u32, @builtin(workgroup_id) grou
             g = vec4f(g.x, g.yz * (size / before), g.w);
             on_sphere(size);
         } else { size = clamp(size + size_speed, 0.01, TMOST); }
-        if i == 0u { atomicStore(&forces[((slot + 2u) % 3u) * G + g_], 0u); }
+        if i == 0u { atomicStore(&forces[((slot + 2u) % 3u) * G + g_], 0u); atomicStore(&stale[((slot + 2u) % 3u) * G + g_], 0u); }
         slot = (slot + 1u) % 3u;
     }
 

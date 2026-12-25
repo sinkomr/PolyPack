@@ -135,6 +135,8 @@ pub(crate) struct Shared {
     /// The kinds' own searches (real_search.rs); None without --dimensions.
     pub(crate) searcher: Option<Arc<dyn SpaceSearcher>>,
     gpu: Option<Arc<dyn crate::gpu::Hardener>>,
+    /// With --gpu-only, the time a problem gets, unless --minutes-per-problem says.
+    pace: Option<crate::pace::Pace>,
     /// Target mode's list and the leaders' search times (--target-max-budget).
     targets: Mutex<Option<TargetPool>>,
     budgets: Mutex<Option<BudgetCache>>,
@@ -218,8 +220,14 @@ impl Shared {
         false
     }
 
-    pub(crate) fn max_seconds(&self) -> f64 {
-        let mut s = (self.o.minutes_per_problem * 60.0).max(1.0);
+    /// With --gpu-only, whether a problem of another kind has no search on the GPU.
+    pub(crate) fn gpu_passes_over(&self, id: &str) -> bool {
+        self.o.gpu_only && self.gpu.as_ref().is_some_and(|g| !g.takes_space(id))
+    }
+
+    /// The seconds to search a problem for; its id is "flat/N/M/P" or another kind's.
+    pub(crate) fn max_seconds(&self, id: &str) -> f64 {
+        let mut s = self.pace.as_ref().map_or(self.o.minutes_per_problem * 60.0, |p| p.seconds(id, self.o.parallel_problems)).max(1.0);
         if self.o.hours.is_finite() {
             s = s.min(self.deadline_left().max(1.0));
         }
@@ -368,6 +376,24 @@ pub fn run(o: Options) -> i32 {
         (Some(g), Some(s)) => Some(g.spaces(s, o.gpu_only)),
         (_, s) => s,
     };
+    let mut o = o;
+    let pace = gpu.as_ref().filter(|_| o.gpu_only && !o.minutes_given).and_then(|g| {
+        let kept = if o.calibrate { None } else { crate::pace::Pace::read(&state.read_gpu(), g.as_ref()) };
+        kept.or_else(|| {
+            log(&format!("Measuring how fast {} is, to choose the time for each problem (once, about a minute)", g.name()));
+            let made = crate::pace::Pace::measure(g.as_ref(), o.dimensions.is_none(), o.cores, &|| stop.load(Ordering::Relaxed))?;
+            if let Err(e) = state.write_gpu(&made.json()) {
+                log(&format!("could not save what was measured: {e}"));
+            }
+            Some(made)
+        })
+    });
+    if let Some(p) = &pace {
+        if !o.parallel_given {
+            o.parallel_problems = p.parallel.min(o.cores).max(1);
+        }
+        log(&format!("Measured: {}", p.describe()));
+    }
     let shared = Arc::new(Shared {
         clock: ActiveClock::new(),
         stop,
@@ -387,6 +413,7 @@ pub fn run(o: Options) -> i32 {
         kinds,
         searcher,
         gpu,
+        pace,
         targets: Mutex::new(None),
         budgets: Mutex::new(None),
         reloading: AtomicBool::new(false),
@@ -567,7 +594,7 @@ fn banner(s: &Shared) {
         }
     ));
     if let Some(g) = &s.gpu {
-        log(&format!("GPU: {}, for flat problems{}", g.name(), if o.gpu_only { "; no search method of the CPU runs (--gpu-only)" } else { "" }));
+        log(&format!("GPU: {}{}", g.name(), if o.gpu_only { "; no search method of the CPU runs (--gpu-only)" } else { "" }));
     }
     let methods: Vec<&str> = polypack_flat::methods::ALL.iter().filter(|m| m.available() && !matches!(m, Method::Identity | Method::Seed | Method::Polish)).map(|m| m.name()).collect();
     let searches = match (&o.dimensions, o.only_dimensions) {
@@ -578,7 +605,7 @@ fn banner(s: &Shared) {
     };
     log(&format!(
         "Up to {} per problem; state in {}; {}{}; {searches}",
-        format_duration(o.minutes_per_problem * 60.0),
+        if s.pace.is_some() { "the measured time".into() } else { format_duration(o.minutes_per_problem * 60.0) },
         o.state_dir.display(),
         if o.battery_pause { "pauses on battery power" } else { "keeps running on battery power" },
         if o.hours.is_finite() { format!("; stops after {} h", o.hours) } else { String::new() },
@@ -1061,7 +1088,7 @@ fn search_one(s: &Arc<Shared>, problem: Problem, lanes: usize) -> Searched {
         return Searched::Done(false);
     }
     let known = build_known(&info, &problem, stored);
-    let max_seconds = s.max_seconds();
+    let max_seconds = s.max_seconds(&format!("flat/{}/{}/{}", problem.n, problem.m, problem.p));
     let engine_seed = random_u32();
     let control = Control::new();
     control.aborted.store(s.stopped(), Ordering::Relaxed);

@@ -31,6 +31,8 @@ const POLISH_SECONDS: f64 = 1.0;
 /// Of a job's time left, a batch may take this much: the rest is for polishing its ends.
 const BATCH_SHARE: f64 = 0.6;
 const LEAST_SECONDS: f64 = 0.8;
+/// Of a job's time, what the polishing of one batch may take before it starts no more.
+const POLISH_SHARE: f64 = 0.06;
 /// Threads that polish.
 const POLISHERS: usize = 3;
 /// Jobs on the GPU at once: one runs there while the other's ends are polished.
@@ -425,6 +427,27 @@ fn numbers(config: &Value, width: usize, p: usize) -> Option<Vec<f64>> {
     (x.len() == width * p).then_some(x)
 }
 
+/// Whether the GPU has a search for a problem. Pieces folded over a solid's edges are searched by the
+/// CPU, though from a packing the GPU made.
+pub fn takes(gpu: &Gpu, id: &str) -> bool {
+    crate::gpu_faces::of(id).is_some_and(|f| !f.folds()) || Shapes::of(id).is_some_and(|(s, p)| s.fits(gpu, p))
+}
+
+/// The seconds of a batch from nothing (`Hardener::probe`).
+pub fn probe(gpu: &Gpu, id: &str, seed: u32) -> Option<f64> {
+    let t = Instant::now();
+    if let Some(f) = crate::gpu_faces::of(id) {
+        f.probe(gpu, seed)?;
+    } else {
+        let (shapes, p) = Shapes::of(id)?;
+        let (runs, _) = shapes.batch(gpu, p, From::Random, 1.0, seed, &|| f64::INFINITY, &|| false).ok()?;
+        if runs == 0 {
+            return None;
+        }
+    }
+    Some(t.elapsed().as_secs_f64())
+}
+
 impl GpuSpaces {
     fn run(&self, space: &str, job: &AutoJob, shapes: &Shapes, p: usize) -> Result<AutoResult, String> {
         let stop = || job.should_stop();
@@ -499,9 +522,14 @@ impl GpuSpaces {
                 continue;
             }
             let next = AtomicUsize::new(0);
+            let begun = Instant::now();
             let some = || {
                 let mut done = Vec::new();
                 while let Some((size, x)) = legal.get(next.fetch_add(1, Ordering::Relaxed)) {
+                    // the best few in any case; the others while they do not hold up the next batch
+                    if !done.is_empty() && begun.elapsed().as_secs_f64() > POLISH_SHARE * length {
+                        break;
+                    }
                     if let Some(start) = shapes.write(*size, x) {
                         done.push(polish(&start, shapes.effort(POLISH_EVALUATIONS)));
                     }

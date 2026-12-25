@@ -20,8 +20,9 @@ use std::time::Instant;
 /// Of a job with folds, the share spent without them.
 const FLAT_SHARE: f64 = 0.35;
 /// The densest a face not tried yet is taken to be packed: a hope, so that no better share of the
-/// pieces among the faces goes untried.
-const HOPED_DENSITY: f64 = 0.93;
+/// pieces among the faces goes untried. It falls through a search, to the second, so that it ends
+/// with faces that were tried.
+const HOPED_DENSITY: (f64, f64) = (0.92, 0.4);
 
 pub struct Faces {
     solid: &'static Solid,
@@ -59,24 +60,27 @@ type Table = HashMap<(u32, usize), (f64, Config)>;
 
 impl Faces {
     /// The side of a face of m sides that holds k pieces: the best known, or what is hoped for.
-    fn side(&self, table: &Table, m: u32, k: usize) -> f64 {
+    fn side(&self, table: &Table, hope: f64, m: u32, k: usize) -> f64 {
         match table.get(&(m, k)) {
             _ if k == 0 => 0.0,
             Some(t) => t.0,
             None => {
                 let r = container_inradius(m);
                 // a regular face of side 1 has the area m r / 2
-                (k as f64 * piece_area(self.n) / (HOPED_DENSITY * m as f64 * r / 2.0)).sqrt().max(piece_inradius(self.n) / r)
+                let hoped = (k as f64 * piece_area(self.n) / (hope * m as f64 * r / 2.0)).sqrt().max(piece_inradius(self.n) / r);
+                // nor does it take less than a packing of fewer pieces does
+                let fewer = (1..k).rev().find_map(|j| table.get(&(m, j))).map_or(0.0, |t| t.0 * 0.999);
+                hoped.max(fewer)
             }
         }
     }
 
     /// The least side at which the faces hold all pieces, and the pieces in each kind of face.
-    fn share(&self, table: &Table) -> (f64, Vec<usize>) {
+    fn share(&self, table: &Table, hope: f64) -> (f64, Vec<usize>) {
         let mut held = vec![0usize; self.kinds.len()];
         let mut side = 0.0f64;
         while self.kinds.iter().zip(&held).map(|(k, h)| k.1.len() * h).sum::<usize>() < self.p {
-            let next = |i: usize| self.side(table, self.kinds[i].0, held[i] + 1);
+            let next = |i: usize| self.side(table, hope, self.kinds[i].0, held[i] + 1);
             let i = (0..held.len()).min_by(|&a, &b| next(a).total_cmp(&next(b))).unwrap_or(0);
             side = side.max(next(i));
             held[i] += 1;
@@ -137,21 +141,33 @@ impl Faces {
         })
     }
 
+    pub fn folds(&self) -> bool {
+        self.folds
+    }
+
+    /// One batch for a face of the first kind, with its share of the pieces.
+    pub fn probe(&self, gpu: &Gpu, seed: u32) -> Option<()> {
+        let k = self.p.div_ceil(self.solid.f);
+        self.batch(gpu, &mut Table::new(), self.kinds[0].0, k, seed, &|| f64::INFINITY, &|| false, &mut 0).ok().map(|_| ())
+    }
+
     pub fn search(&self, gpu: &Gpu, inner: &dyn SpaceSearcher, space: &str, job: &AutoJob) -> Result<AutoResult, String> {
         let left = || job.deadline.saturating_duration_since(Instant::now()).as_secs_f64();
         let kept = if self.folds { (1.0 - FLAT_SHARE) * left() } else { 0.0 };
         let here = || (left() - kept).max(0.0);
         let stop = || job.should_stop() || here() <= 0.0;
+        let length = here().max(1e-3);
         let mut table = Table::new();
         let mut best = AutoResult { config: None, score: None, evaluations: 0, stopped: "time".into(), method: "surface nofold search".into() };
         for k in 0.. {
             if stop() {
                 break;
             }
-            let (side, held) = self.share(&table);
+            let hope = HOPED_DENSITY.1 + (HOPED_DENSITY.0 - HOPED_DENSITY.1) * (2.0 * here() / length).min(1.0);
+            let (side, held) = self.share(&table, hope);
             let used = || self.kinds.iter().zip(&held).map(|(kind, h)| (kind.0, *h)).filter(|u| u.1 > 0);
             // a face not tried yet, or the one that keeps the solid as large as it is
-            let next = used().find(|u| !table.contains_key(u)).or_else(|| used().max_by(|a, b| self.side(&table, a.0, a.1).total_cmp(&self.side(&table, b.0, b.1))));
+            let next = used().find(|u| !table.contains_key(u)).or_else(|| used().max_by(|a, b| self.side(&table, hope, a.0, a.1).total_cmp(&self.side(&table, hope, b.0, b.1))));
             if used().all(|u| table.contains_key(&u)) && best.score.map_or(true, |s| side < s * (1.0 - 1e-10)) {
                 if let Some(c) = self.config(&table, side, &held) {
                     (best.config, best.score) = (Some(c), Some(side * (1.0 + 1e-12)));
@@ -160,7 +176,7 @@ impl Faces {
             let Some((m, held)) = next else { break };
             self.batch(gpu, &mut table, m, held, mix_seed(job.seed, k), &here, &stop, &mut best.evaluations)?;
         }
-        let (side, held) = self.share(&table);
+        let (side, held) = self.share(&table, HOPED_DENSITY.1);
         if best.score.map_or(true, |s| side < s * (1.0 - 1e-10)) {
             if let Some(c) = self.config(&table, side, &held) {
                 (best.config, best.score) = (Some(c), Some(side * (1.0 + 1e-12)));
