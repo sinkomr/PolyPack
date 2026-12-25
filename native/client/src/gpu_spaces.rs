@@ -2,6 +2,7 @@
 //! solid, in 3 to 10 dimensions. The GPU proposes packings by the thousand; the kind's own search,
 //! which starts from the best of them with a short budget, polishes and checks them.
 
+use crate::gpu::PROBE_SECONDS;
 use crate::space_engine::{mix_seed, SpaceSearcher, Stream};
 use polypack_gpu::balls::{BallRun, BallStart, Room};
 use polypack_flat::shapes::Pose;
@@ -440,7 +441,7 @@ pub fn probe(gpu: &Gpu, id: &str, seed: u32) -> Option<f64> {
         f.probe(gpu, seed)?;
     } else {
         let (shapes, p) = Shapes::of(id)?;
-        let (runs, _) = shapes.batch(gpu, p, From::Random, 1.0, seed, &|| f64::INFINITY, &|| false).ok()?;
+        let (runs, _) = shapes.batch(gpu, p, From::Random, 1.0, seed, &|| PROBE_SECONDS, &|| false).ok()?;
         if runs == 0 {
             return None;
         }
@@ -449,6 +450,20 @@ pub fn probe(gpu: &Gpu, id: &str, seed: u32) -> Option<f64> {
 }
 
 impl GpuSpaces {
+    /// The share of a problem's time that a job on the GPU needs.
+    fn share(&self, id: &str) -> Option<f64> {
+        // a batch and its polish need seconds, not the second a job starts with
+        if crate::gpu_faces::of(id).is_some() {
+            return Some(0.95);
+        }
+        match Shapes::of(id)?.0 {
+            Shapes::Balls(_) => None,
+            Shapes::Solids(_) => Some(0.45),
+            Shapes::Polytopes(_) => Some(0.95),
+            Shapes::Curved(_) | Shapes::Sphere(_) | Shapes::Face(_) | Shapes::Torus(..) => Some(0.45),
+        }
+    }
+
     fn run(&self, space: &str, job: &AutoJob, shapes: &Shapes, p: usize) -> Result<AutoResult, String> {
         let stop = || job.should_stop();
         let left = || job.deadline.saturating_duration_since(Instant::now()).as_secs_f64();
@@ -457,7 +472,11 @@ impl GpuSpaces {
         let mut from = job.start.and_then(|c| shapes.read(c, p));
         let mut size = job.start.and_then(|c| ["s", "size", "rho"].iter().find_map(|k| c.get(*k))).and_then(Value::as_f64).unwrap_or(1.0);
         let fresh = from.is_none();
-        let mut score = f64::INFINITY;
+        if let (Shapes::Torus(_, shape), Some(x)) = (shapes, &from) {
+            size = if shape.is_some() { x[0] } else { (x[0] * x[2]).sqrt() };
+        }
+        // only what beats the packing given takes its place
+        let mut score = if from.is_some() { size } else { f64::INFINITY };
         let length = left();
         for k in 0.. {
             let seed = mix_seed(job.seed, k);
@@ -478,8 +497,8 @@ impl GpuSpaces {
             }
             // from a packing, most batches shake it and some only stir it; which noise helps differs
             let start = match &from {
-                _ if fresh && k == 0 => From::Lattices,
-                _ if fresh && k == 1 => From::Random,
+                _ if fresh && k == 0 && matches!(shapes, Shapes::Balls(_)) => From::Lattices,
+                _ if fresh && k < 2 => From::Random,
                 None => From::Random,
                 Some(x) if random.next() < 0.75 => From::Shaken(x),
                 Some(x) => From::Packing(x, 0.03 * 12f64.powf(random.next())),
@@ -582,17 +601,11 @@ impl Drop for Place<'_> {
 }
 
 impl SpaceSearcher for GpuSpaces {
-    fn job_share(&self, id: &str) -> Option<f64> {
-        // a batch and its polish need seconds, not the second a job starts with
-        if crate::gpu_faces::of(id).is_some() {
-            return Some(0.95);
+    fn job_share(&self, id: &str) -> Option<(f64, usize)> {
+        if !takes(&self.gpu, id) && !(crate::gpu_faces::of(id).is_some() && !self.gpu.lost()) {
+            return None;
         }
-        match Shapes::of(id)?.0 {
-            Shapes::Balls(_) => None,
-            Shapes::Solids(_) => Some(0.45),
-            Shapes::Polytopes(_) => Some(0.95),
-            Shapes::Curved(_) | Shapes::Sphere(_) | Shapes::Face(_) | Shapes::Torus(..) => Some(0.45),
-        }
+        self.share(id).map(|s| (s, if self.only { usize::MAX } else { AT_ONCE }))
     }
 
     fn search(&self, space: &str, job: &AutoJob) -> Result<AutoResult, String> {

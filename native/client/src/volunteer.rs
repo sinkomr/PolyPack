@@ -222,7 +222,13 @@ impl Shared {
 
     /// With --gpu-only, whether a problem of another kind has no search on the GPU.
     pub(crate) fn gpu_passes_over(&self, id: &str) -> bool {
-        self.o.gpu_only && self.gpu.as_ref().is_some_and(|g| !g.takes_space(id))
+        let Some(g) = self.gpu.as_ref().filter(|g| self.o.gpu_only && !g.takes_space(id)) else { return false };
+        if g.takes_space("balls/ballinball/3") {
+            self.skip_until.lock().unwrap().insert(id.to_string(), i64::MAX);
+        } else {
+            self.request_stop("The GPU was lost, and --gpu-only leaves nothing else to search with");
+        }
+        true
     }
 
     /// The seconds to search a problem for; its id is "flat/N/M/P" or another kind's.
@@ -378,9 +384,9 @@ pub fn run(o: Options) -> i32 {
     };
     let mut o = o;
     let pace = gpu.as_ref().filter(|_| o.gpu_only && !o.minutes_given).and_then(|g| {
-        let kept = if o.calibrate { None } else { crate::pace::Pace::read(&state.read_gpu(), g.as_ref()) };
+        let kept = if o.calibrate { None } else { crate::pace::Pace::read(&state.read_gpu(), g.as_ref(), o.dimensions.is_none()) };
         kept.or_else(|| {
-            log(&format!("Measuring how fast {} is, to choose the time for each problem (once, about a minute)", g.name()));
+            log(&format!("Measuring how fast {} is, to choose the time for each problem (once, about a minute; longer if it is slow)", g.name()));
             let made = crate::pace::Pace::measure(g.as_ref(), o.dimensions.is_none(), o.cores, &|| stop.load(Ordering::Relaxed))?;
             if let Err(e) = state.write_gpu(&made.json()) {
                 log(&format!("could not save what was measured: {e}"));

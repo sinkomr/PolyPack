@@ -32,6 +32,9 @@ pub trait Hardener: Spaces + Send + Sync {
     fn harden(&self, problem: Problem, params: &Params, start: Option<&Config>, shake: bool, seed: u32, seconds: &dyn Fn() -> f64, stop: &dyn Fn() -> bool) -> Result<Vec<Config>, String>;
 }
 
+/// The longest a batch is measured for: on a slow GPU it has fewer runs then, as in a search.
+pub const PROBE_SECONDS: f64 = 8.0;
+
 /// Whether this GPU, given the kinds' own searches, has a search of its own for some of them.
 pub trait Spaces {
     fn spaces(&self, inner: Arc<dyn SpaceSearcher>, only: bool) -> Arc<dyn SpaceSearcher>;
@@ -190,7 +193,7 @@ pub fn open(which: &str) -> Result<Arc<dyn Hardener>, String> {
             if let Some(flat) = id.strip_prefix("flat/") {
                 let q: Vec<u32> = flat.split('/').filter_map(|x| x.parse().ok()).collect();
                 let problem = Problem::new(*q.first()?, *q.get(1)?, *q.get(2)? as usize);
-                let ends = self.0.harden(problem, &Params::default(), polypack_gpu::Start::Random, seed, &|| f64::INFINITY, &|| false).ok()?;
+                let ends = self.0.harden(problem, &Params::default(), polypack_gpu::Start::Random, seed, &|| PROBE_SECONDS, &|| false).ok()?;
                 return (!ends.is_empty()).then(|| t.elapsed().as_secs_f64());
             }
             #[cfg(feature = "real-search")]

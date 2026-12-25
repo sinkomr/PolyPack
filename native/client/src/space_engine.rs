@@ -32,8 +32,9 @@ use std::time::{Duration, Instant};
 /// Runs one job of a space ("surface", "sphere" or "torus"); `job.id` says which problem.
 pub trait SpaceSearcher: Send + Sync {
     fn search(&self, space: &str, job: &AutoJob) -> Result<AutoResult, String>;
-    /// The share of a problem's time its jobs get, when it is not the engine's to grow.
-    fn job_share(&self, _id: &str) -> Option<f64> {
+    /// The share of a problem's time that some of its jobs need from the start, and how many of them at
+    /// once; the others' time is the engine's to grow.
+    fn job_share(&self, _id: &str) -> Option<(f64, usize)> {
         None
     }
 }
@@ -174,6 +175,8 @@ struct KindState {
 }
 
 struct Flight {
+    /// Has the time its searcher asked for (`job_share`).
+    long: bool,
     kind: Kind,
     level: i32,
     started_at: f64,
@@ -193,8 +196,9 @@ pub fn search_space_problem(
     let mut random = Stream::new(mix_seed(input.seed, 0xfffffffe));
     let t0 = (input.now)();
     let elapsed = || (input.now)() - t0;
-    let share = searcher.job_share(input.id);
-    let base = share.map_or(BASE_MAX_SECONDS, |_| f64::INFINITY).min(BASE_MIN_SECONDS.max(max_seconds * share.unwrap_or(BASE_SHARE)));
+    let (share, long_lanes) = searcher.job_share(input.id).unwrap_or((0.0, 0));
+    let base = BASE_MAX_SECONDS.min(BASE_MIN_SECONDS.max(max_seconds * BASE_SHARE));
+    let long = max_seconds * share;
     let cap = base.max(max_seconds * CAP_SHARE);
     let known = input.known.filter(|k| k.score.is_finite() && k.score > 0.0);
     let mut kinds = [KindState::default(); 2];
@@ -235,7 +239,7 @@ pub fn search_space_problem(
                 }
                 let t = elapsed();
                 let available = max_seconds - t;
-                if available < base.min(BASE_MAX_SECONDS) / 2.0 {
+                if available < base / 2.0 {
                     stopped = "time";
                     break;
                 }
@@ -246,13 +250,14 @@ pub fn search_space_problem(
                 let start: Option<Value> = best.as_ref().map(|b| b.config.clone()).or_else(|| known.map(|k| k.config.clone()));
                 let kind = if start.is_none() || (jobs > 0 && random.next() < FRESH_SHARE) { Kind::Fresh } else { Kind::Iterate };
                 let st = kinds[kind as usize];
-                let seconds = cap.min(base * 2f64.powi(st.level)).min(available);
+                let needs = flights.values().filter(|f| f.long).count() < long_lanes;
+                let seconds = if needs { long } else { cap.min(base * 2f64.powi(st.level)) }.min(available);
                 let rate = if st.seconds >= 1.0 { Some(st.evaluations / st.seconds) } else { None };
                 let evals = rate.map(|r| MIN_EVALUATIONS.max((r * seconds * EVALUATION_FILL).floor() as u64));
                 let seed = mix_seed(input.seed, jobs as u32);
                 let id = jobs;
                 jobs += 1;
-                flights.insert(id, Flight { kind, level: st.level, started_at: elapsed(), seconds, evals, seed });
+                flights.insert(id, Flight { long: needs, kind, level: st.level, started_at: elapsed(), seconds, evals, seed });
                 let tx = tx.clone();
                 let start = if kind == Kind::Iterate { start } else { None };
                 let deadline = Instant::now() + Duration::from_secs_f64(seconds);
@@ -339,7 +344,7 @@ pub fn search_space_problem(
                 st.evaluations += r.evaluations as f64;
                 st.seconds += (t - flight.started_at).max(0.0);
             }
-            if flight.level == st.level {
+            if flight.level == st.level && !flight.long {
                 st.misses += 1;
                 if improved || st.misses >= MISSES_PER_LEVEL {
                     if base * 2f64.powi(st.level) < cap {

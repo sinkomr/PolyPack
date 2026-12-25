@@ -130,6 +130,10 @@ fn bench(args: &[String]) -> i32 {
         }
         i += 2;
     }
+    if gpu_only && device.is_none() {
+        eprintln!("bench: --gpu-only needs --gpu");
+        return 2;
+    }
     if let Some(id) = id {
         return bench_space(&id, seconds, seed, lanes, device, gpu_only, from);
     }

@@ -4,7 +4,7 @@
 //! the time of so many batches (`batches`). What was measured is kept in the state directory
 //! (gpu.json) for as long as the GPU and the client's version are the same.
 
-use crate::gpu::Hardener;
+use crate::gpu::{Hardener, PROBE_SECONDS};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -60,6 +60,9 @@ fn size(id: &str) -> (String, f64) {
         let d = parts.next().unwrap_or("4");
         // balls run in the shader of the three-dimensional ones
         if parts.next() == Some("ball") { "balls".to_string() } else { format!("{kind}/{d}") }
+    } else if kind == "balls" && !parts.next().unwrap_or("").starts_with("ballin") {
+        // solids in a ball
+        "polyhedra".to_string()
     } else {
         kind.to_string()
     };
@@ -72,11 +75,13 @@ impl Pace {
     }
 
     /// What a former start measured, when it was this client on this GPU.
-    pub fn read(v: &Value, gpu: &dyn Hardener) -> Option<Pace> {
+    /// Kinds it did not measure are no use to a client that draws them.
+    pub fn read(v: &Value, gpu: &dyn Hardener, flat_only: bool) -> Option<Pace> {
         let made_by = v.get("made_by")?.as_str()?.to_string();
         let batch: BTreeMap<String, f64> = v.get("batch")?.as_object()?.iter().filter_map(|(k, s)| Some((k.clone(), s.as_f64().filter(|s| *s > 0.0)?))).collect();
         let parallel = v.get("parallel")?.as_u64()? as usize;
-        (made_by == Self::maker(gpu) && parallel > 0 && !batch.is_empty()).then_some(Pace { made_by, parallel, batch })
+        let whole = batch.keys().any(|k| k.starts_with("flat/")) && (flat_only || batch.keys().any(|k| !k.starts_with("flat/")));
+        (made_by == Self::maker(gpu) && parallel > 0 && whole).then_some(Pace { made_by, parallel, batch })
     }
 
     pub fn json(&self) -> Value {
@@ -90,9 +95,7 @@ impl Pace {
             if stop() {
                 return None;
             }
-            if let Some(s) = gpu.probe(id, 1) {
-                batch.insert(id.to_string(), s);
-            }
+            batch.insert(id.to_string(), gpu.probe(id, 1).unwrap_or(PROBE_SECONDS));
         }
         let (mut parallel, mut most) = (1, 0.0);
         for n in AT_ONCE.into_iter().filter(|n| *n <= threads) {

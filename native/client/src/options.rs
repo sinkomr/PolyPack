@@ -468,6 +468,9 @@ pub fn parse_options(argv: &[String], machine: &Machine) -> Result<Parsed, Optio
     if gpu_only && gpu.is_none() {
         return Err(OptionError("--gpu-only needs --gpu".into()));
     }
+    if gpu_only && only_dimensions && dimensions.as_ref().is_some_and(|d| d.iter().all(|s| s.as_str() == "boundary")) {
+        return Err(OptionError("--gpu-only passes over boundary problems, which leaves none to search".into()));
+    }
     let calibrate = flag("calibrate");
     if calibrate && !gpu_only {
         return Err(OptionError("--calibrate needs --gpu-only".into()));

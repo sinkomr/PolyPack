@@ -58,6 +58,20 @@ pub fn of(id: &str) -> Option<Faces> {
 /// The best packing known of k pieces in a face of m sides, in the face's frame, and its side.
 type Table = HashMap<(u32, usize), (f64, Config)>;
 
+/// Keep a face's packing, moved to the face's frame, when it is the smallest of as many pieces.
+fn keep(table: &mut Table, c: Config) -> bool {
+    let (m, k) = (c.m, c.pieces.len());
+    let (a, b) = (enclose(c.n, &c.pieces, m, c.phi), auto_orient(c.n, &c.pieces, m, c.phi));
+    let at = if b.size < a.size { b } else { a };
+    if table.get(&(m, k)).is_some_and(|t| at.size >= t.0 * (1.0 - 1e-9)) {
+        return false;
+    }
+    let (s, co) = (-at.phi).sin_cos();
+    let pieces = c.pieces.iter().map(|q| (q.x - at.cx, q.y - at.cy, q.theta)).map(|(x, y, t)| Pose::new(co * x - s * y, s * x + co * y, t - at.phi)).collect();
+    table.insert((m, k), (at.size, Config { n: c.n, m, pieces, phi: 0.0 }));
+    true
+}
+
 impl Faces {
     /// The side of a face of m sides that holds k pieces: the best known, or what is hoped for.
     fn side(&self, table: &Table, hope: f64, m: u32, k: usize) -> f64 {
@@ -111,17 +125,26 @@ impl Faces {
                 RunOptions { method: Method::Polish, params: Value::Null, start: Some(c), budget: Budget { evals: Some(400), time_s: Some(1.0) }, seed, final_polish: false, control: &control, clock: ClockKind::Wall },
             );
             let Some(c) = r.best.filter(|_| r.valid && r.strict) else { continue };
-            let (a, b) = (enclose(c.n, &c.pieces, m, c.phi), auto_orient(c.n, &c.pieces, m, c.phi));
-            let at = if b.size < a.size { b } else { a };
-            if table.get(&(m, k)).is_some_and(|t| at.size >= t.0 * (1.0 - 1e-9)) {
-                continue;
-            }
-            let (s, co) = (-at.phi).sin_cos();
-            let pieces = c.pieces.iter().map(|q| (q.x - at.cx, q.y - at.cy, q.theta)).map(|(x, y, t)| Pose::new(co * x - s * y, s * x + co * y, t - at.phi)).collect();
-            table.insert((m, k), (at.size, Config { n: c.n, m, pieces, phi: 0.0 }));
-            better = true;
+            better |= keep(table, c);
         }
         Ok(better)
+    }
+
+    /// The faces of a packing of the kind, as packings to start from.
+    fn faces_of(&self, start: Option<&Value>) -> Table {
+        let mut table = Table::new();
+        let mut faces: HashMap<usize, Vec<Pose>> = HashMap::new();
+        for q in start.and_then(|c| c.get("pieces")).and_then(Value::as_array).filter(|_| !self.folds).into_iter().flatten() {
+            let number = |k: &str| q.get(k).and_then(Value::as_f64).filter(|v| v.is_finite());
+            let (Some(f), Some(x), Some(y), Some(t)) = (number("face"), number("x"), number("y"), number("theta")) else { return Table::new() };
+            faces.entry(f as usize).or_default().push(Pose::new(x, y, t));
+        }
+        for (f, pieces) in faces {
+            if let Some(&m) = self.solid.sides.get(f) {
+                keep(&mut table, Config { n: self.n, m: m as u32, pieces, phi: 0.0 });
+            }
+        }
+        table
     }
 
     /// The configuration of a share whose packings are all known; None when the check refuses it.
@@ -148,7 +171,7 @@ impl Faces {
     /// One batch for a face of the first kind, with its share of the pieces.
     pub fn probe(&self, gpu: &Gpu, seed: u32) -> Option<()> {
         let k = self.p.div_ceil(self.solid.f);
-        self.batch(gpu, &mut Table::new(), self.kinds[0].0, k, seed, &|| f64::INFINITY, &|| false, &mut 0).ok().map(|_| ())
+        self.batch(gpu, &mut Table::new(), self.kinds[0].0, k, seed, &|| crate::gpu::PROBE_SECONDS, &|| false, &mut 0).ok().map(|_| ())
     }
 
     pub fn search(&self, gpu: &Gpu, inner: &dyn SpaceSearcher, space: &str, job: &AutoJob) -> Result<AutoResult, String> {
@@ -157,7 +180,7 @@ impl Faces {
         let here = || (left() - kept).max(0.0);
         let stop = || job.should_stop() || here() <= 0.0;
         let length = here().max(1e-3);
-        let mut table = Table::new();
+        let mut table = self.faces_of(job.start);
         let mut best = AutoResult { config: None, score: None, evaluations: 0, stopped: "time".into(), method: "surface nofold search".into() };
         for k in 0.. {
             if stop() {
