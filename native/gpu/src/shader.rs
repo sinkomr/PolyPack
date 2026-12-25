@@ -35,8 +35,8 @@ pub fn layout(p: usize, limits: &Limits) -> Option<Shape> {
     let fits = (1..=GROUP.min(most) / p).min_by(|&a, &b| waste(a).total_cmp(&waste(b)));
     let replicas = fits.unwrap_or(1);
     let pieces = replicas * p;
-    // two poses of 16 bytes per piece and six counters per replica; two neighbours to a word
-    let left = (limits.workgroup_memory as usize).checked_sub(32 * pieces + 24 * replicas)?;
+    // two poses of 16 bytes per piece and twelve counters per replica (torus.wgsl; the plane has six); two neighbours to a word
+    let left = (limits.workgroup_memory as usize).checked_sub(32 * pieces + 48 * replicas)?;
     let neighbours = (left / (2 * pieces)).min(NEIGHBOURS) & !1;
     (neighbours >= FEWEST_NEIGHBOURS).then_some(Shape { replicas, neighbours })
 }

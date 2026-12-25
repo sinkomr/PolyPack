@@ -16,7 +16,7 @@ use polypack_gpu::solids::{SolidRun, SolidStart, Solids};
 use polypack_gpu::Gpu;
 use polypack_spaceauto::{AutoJob, AutoResult};
 use serde_json::{json, Value};
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -464,8 +464,8 @@ impl GpuSpaces {
         }
     }
 
-    fn run(&self, space: &str, job: &AutoJob, shapes: &Shapes, p: usize) -> Result<AutoResult, String> {
-        let stop = || job.should_stop();
+    fn run(&self, space: &str, job: &AutoJob, shapes: &Shapes, p: usize, paused: &AtomicBool) -> Result<AutoResult, String> {
+        let stop = || job.should_stop() || paused.load(Ordering::Relaxed);
         let left = || job.deadline.saturating_duration_since(Instant::now()).as_secs_f64();
         let mut random = Stream::new(mix_seed(job.seed, 0x67_7075));
         let mut best = AutoResult { config: None, score: None, evaluations: 0, stopped: "time".into(), method: String::new() };
@@ -480,6 +480,9 @@ impl GpuSpaces {
         let length = left();
         for k in 0.. {
             let seed = mix_seed(job.seed, k);
+            if stop() {
+                break;
+            }
             if let (Shapes::Polytopes(_), Some(c), true) = (shapes, &best.config, left() < 0.25 * length) {
                 let last = AutoJob { id: job.id, start: Some(c), seed, max_evals: None, deadline: job.deadline, stop: job.stop };
                 // that search can panic (two faces of different sizes in contact): the GPU's result stands
@@ -492,7 +495,7 @@ impl GpuSpaces {
                 break;
             }
             // what is left at the end is too short for a batch and its polish
-            if stop() || (k > 0 && left() < LEAST_SECONDS) {
+            if k > 0 && left() < LEAST_SECONDS {
                 break;
             }
             // from a packing, most batches shake it and some only stir it; which noise helps differs
@@ -503,7 +506,13 @@ impl GpuSpaces {
                 Some(x) if random.next() < 0.75 => From::Shaken(x),
                 Some(x) => From::Packing(x, 0.03 * 12f64.powf(random.next())),
             };
-            let (runs, mut legal) = shapes.batch(&self.gpu, p, start, size, seed, &|| BATCH_SHARE * left(), &stop)?;
+            let (runs, mut legal) = match shapes.batch(&self.gpu, p, start, size, seed, &|| BATCH_SHARE * left(), &stop) {
+                Err(why) if best.config.is_some() => {
+                    crate::volunteer::log(&format!("The GPU failed: {why}"));
+                    break;
+                }
+                r => r?,
+            };
             best.evaluations += runs as u64;
             if k == 0 && runs == 0 && !stop() {
                 // too slow for the time there is: the CPU has the rest of it
@@ -591,7 +600,7 @@ impl GpuSpaces {
     }
 }
 
-/// A place among the jobs on the GPU, given back when dropped.
+/// A place among the jobs on the GPU (`keep_place`), given back when dropped.
 struct Place<'a>(&'a AtomicUsize);
 
 impl Drop for Place<'_> {
@@ -601,25 +610,31 @@ impl Drop for Place<'_> {
 }
 
 impl SpaceSearcher for GpuSpaces {
-    fn job_share(&self, id: &str) -> Option<(f64, usize)> {
-        if !takes(&self.gpu, id) && !(crate::gpu_faces::of(id).is_some() && !self.gpu.lost()) {
+    fn keep_place(&self, id: &str) -> Option<f64> {
+        if self.gpu.lost() || !(takes(&self.gpu, id) || crate::gpu_faces::of(id).is_some()) {
             return None;
         }
-        self.share(id).map(|s| (s, if self.only { usize::MAX } else { AT_ONCE }))
+        let most = if self.only { usize::MAX } else { AT_ONCE };
+        #[allow(deprecated)] // its new name, try_update, is not in older compilers
+        self.running.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| (n < most).then_some(n + 1)).ok()?;
+        Some(self.share(id).unwrap_or(0.0))
     }
 
     fn search(&self, space: &str, job: &AutoJob) -> Result<AutoResult, String> {
+        self.inner.search(space, job)
+    }
+
+    fn search_in_place(&self, space: &str, job: &AutoJob, paused: &AtomicBool) -> Result<AutoResult, String> {
         let place = Place(&self.running);
-        let before = self.running.fetch_add(1, Ordering::Relaxed);
-        if (before < AT_ONCE || self.only) && !self.gpu.lost() {
+        if !self.gpu.lost() {
             if let Some(faces) = crate::gpu_faces::of(job.id) {
-                match faces.search(&self.gpu, self.inner.as_ref(), space, job) {
+                match faces.search(&self.gpu, self.inner.as_ref(), space, job, paused) {
                     Err(why) => crate::volunteer::log(&format!("The GPU failed: {why}")),
                     r => return r,
                 }
             }
             if let Some((shapes, p)) = Shapes::of(job.id).filter(|(s, p)| s.fits(&self.gpu, *p)) {
-                let r = self.run(space, job, &shapes, p);
+                let r = self.run(space, job, &shapes, p, paused);
                 match r {
                     Err(why) => crate::volunteer::log(&format!("The GPU failed: {why}")),
                     r => return r,

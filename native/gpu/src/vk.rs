@@ -11,6 +11,9 @@ use std::time::Instant;
 const SUBMISSION_SECONDS: f64 = 0.025;
 /// A pace is trusted once measured over this long.
 const PACE_SECONDS: f64 = 0.1;
+/// Of a batch's seconds, how much longer it may take before it goes on with fewer workgroups: few
+/// workgroups are hardly faster than twice as many, and a batch cut again near its end is lost.
+const OVERRUN: f64 = 0.15;
 /// A submission that has not ended by now never will (nanoseconds).
 const FENCE_TIMEOUT: u64 = 30_000_000_000;
 
@@ -386,7 +389,7 @@ impl Device {
                 spent += took;
                 pace = (pace.0 + count, pace.1 + took);
                 if pace.1 >= PACE_SECONDS {
-                    let fit = fitting(workgroups, pace.1 / pace.0 as f64 * (steps - first) as f64, seconds - spent);
+                    let fit = fitting(workgroups, pace.1 / pace.0 as f64 * (steps - first) as f64, seconds - spent, OVERRUN * seconds);
                     if fit == 0 {
                         return Ok(0);
                     }
@@ -430,9 +433,10 @@ impl Device {
     }
 }
 
-/// How many of `workgroups` can go on when all of them need `needed` more seconds and `left` are.
-fn fitting(workgroups: u32, needed: f64, left: f64) -> u32 {
-    if needed <= left.max(0.0) {
+/// How many of `workgroups` can go on when all of them need `needed` more seconds and `left` are;
+/// all when they end at most `over` late.
+fn fitting(workgroups: u32, needed: f64, left: f64, over: f64) -> u32 {
+    if needed <= (left + over).max(0.0) {
         return workgroups;
     }
     (workgroups as f64 * left.max(0.0) / needed) as u32
@@ -490,12 +494,14 @@ mod tests {
 
     #[test]
     fn a_batch_shrinks_to_its_time_and_a_finished_one_stays() {
-        assert_eq!(fitting(64, 1.0, 2.0), 64);
-        assert_eq!(fitting(64, 4.0, 1.0), 16);
-        assert_eq!(fitting(64, 100.0, 1.0), 0);
-        assert_eq!(fitting(64, 1.0, -0.1), 0);
+        assert_eq!(fitting(64, 1.0, 2.0, 0.0), 64);
+        assert_eq!(fitting(64, 4.0, 1.0, 0.0), 16);
+        assert_eq!(fitting(64, 100.0, 1.0, 0.0), 0);
+        assert_eq!(fitting(64, 1.0, -0.1, 0.0), 0);
         // no step is left: late or not, every run has ended
-        assert_eq!(fitting(64, 0.0, -0.1), 64);
-        assert_eq!(fitting(64, 1.0, f64::INFINITY), 64);
+        assert_eq!(fitting(64, 0.0, -0.1, 0.0), 64);
+        assert_eq!(fitting(64, 1.0, f64::INFINITY, 0.0), 64);
+        // nearly done, a little late
+        assert_eq!((fitting(2, 0.1, -0.5, 1.0), fitting(2, 0.6, -0.5, 1.0)), (2, 0));
     }
 }

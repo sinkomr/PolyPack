@@ -8,7 +8,6 @@ use std::f64::consts::PI;
 const SOURCE: &str = include_str!("solids.wgsl");
 const PIECES_AT_ONCE: usize = 1 << 14;
 const GROUP: usize = 128;
-const NEIGHBOURS: usize = 40;
 const STEPS: [u32; 3] = [2500, 7500, 1500];
 const PRESSURE: f64 = 0.16;
 /// The softness kept to the end: the pieces are that much rounder than the solids, in units of
@@ -189,8 +188,8 @@ impl Gpu {
         };
         let size_rate = 0.02 / (p as f64 / 50.0).max(1.0);
         let constants = format!(
-            "const P = {p}u;\nconst G = {group}u;\nconst NV = {nv}u;\nconst F = {facets}u;\nconst K = {}u;\nconst CIRC: f32 = {:?};\nconst UNIT: f32 = {:?};\nconst INNER: f32 = {:?};\nconst SIZE_RATE: f32 = {:?};\nconst LEAST: f32 = {:?};\n",
-            NEIGHBOURS.min(p), circ as f32, unit as f32, (inner / unit) as f32, size_rate as f32, LEAST as f32
+            "const P = {p}u;\nconst G = {group}u;\nconst NV = {nv}u;\nconst F = {facets}u;\nconst CIRC: f32 = {:?};\nconst UNIT: f32 = {:?};\nconst INNER: f32 = {:?};\nconst SIZE_RATE: f32 = {:?};\nconst LEAST: f32 = {:?};\n",
+            circ as f32, unit as f32, (inner / unit) as f32, size_rate as f32, LEAST as f32
         );
         let ended = self.run_shader("solids", &constants, SOURCE, &mut state, (replicas / group) as u32, compress + morph + settle, seconds, &push, stop)?;
         let mut ends: Vec<(f64, Vec<Pose>)> = state[head..head + ended as usize * group * stride]

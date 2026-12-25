@@ -15,6 +15,7 @@ use polypack_surface::solids::{get_solid, is_solid_name, Solid};
 use polypack_surface::validate::{validate_nofold, SurfaceConfig, ValidateOptions};
 use serde_json::{json, Value};
 use std::collections::HashMap;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Instant;
 
 /// Of a job with folds, the share spent without them.
@@ -171,14 +172,16 @@ impl Faces {
     /// One batch for a face of the first kind, with its share of the pieces.
     pub fn probe(&self, gpu: &Gpu, seed: u32) -> Option<()> {
         let k = self.p.div_ceil(self.solid.f);
-        self.batch(gpu, &mut Table::new(), self.kinds[0].0, k, seed, &|| crate::gpu::PROBE_SECONDS, &|| false, &mut 0).ok().map(|_| ())
+        let mut runs = 0;
+        self.batch(gpu, &mut Table::new(), self.kinds[0].0, k, seed, &|| crate::gpu::PROBE_SECONDS, &|| false, &mut runs).ok()?;
+        (runs > 0).then_some(())
     }
 
-    pub fn search(&self, gpu: &Gpu, inner: &dyn SpaceSearcher, space: &str, job: &AutoJob) -> Result<AutoResult, String> {
+    pub fn search(&self, gpu: &Gpu, inner: &dyn SpaceSearcher, space: &str, job: &AutoJob, paused: &AtomicBool) -> Result<AutoResult, String> {
         let left = || job.deadline.saturating_duration_since(Instant::now()).as_secs_f64();
         let kept = if self.folds { (1.0 - FLAT_SHARE) * left() } else { 0.0 };
         let here = || (left() - kept).max(0.0);
-        let stop = || job.should_stop() || here() <= 0.0;
+        let stop = || job.should_stop() || here() <= 0.0 || paused.load(Ordering::Relaxed);
         let length = here().max(1e-3);
         let mut table = self.faces_of(job.start);
         let mut best = AutoResult { config: None, score: None, evaluations: 0, stopped: "time".into(), method: "surface nofold search".into() };
@@ -197,7 +200,21 @@ impl Faces {
                 }
             }
             let Some((m, held)) = next else { break };
-            self.batch(gpu, &mut table, m, held, mix_seed(job.seed, k), &here, &stop, &mut best.evaluations)?;
+            let before = best.evaluations;
+            if let Err(why) = self.batch(gpu, &mut table, m, held, mix_seed(job.seed, k), &here, &stop, &mut best.evaluations) {
+                if best.evaluations == 0 && !self.folds {
+                    return Err(why);
+                }
+                crate::volunteer::log(&format!("The GPU failed: {why}"));
+                break;
+            }
+            if best.evaluations == before && !stop() {
+                // too slow for the time there is: the CPU has all of it when no run has ended
+                if before == 0 && !self.folds {
+                    return inner.search(space, job);
+                }
+                break;
+            }
         }
         let (side, held) = self.share(&table, HOPED_DENSITY.1);
         if best.score.map_or(true, |s| side < s * (1.0 - 1e-10)) {
@@ -205,7 +222,7 @@ impl Faces {
                 (best.config, best.score) = (Some(c), Some(side * (1.0 + 1e-12)));
             }
         }
-        if self.folds {
+        if self.folds && !paused.load(Ordering::Relaxed) {
             // the smaller of this and the start given
             let given = job.start.and_then(|c| c.get("s")).and_then(Value::as_f64);
             let mine = best.score.filter(|s| given.map_or(true, |g| *s < g)).and(best.config.clone());
@@ -216,7 +233,7 @@ impl Faces {
                 (best.config, best.score, best.method) = (r.config, r.score, r.method);
             }
         }
-        if job.stop.load(std::sync::atomic::Ordering::Relaxed) {
+        if job.stop.load(Ordering::Relaxed) {
             best.stopped = "stop".into();
         }
         Ok(best)

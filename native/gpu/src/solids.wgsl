@@ -5,8 +5,7 @@
 // their cores by GJK, from the direction found the step before (which is all there is to go by
 // while two cores overlap); a little softness is kept to the end, so that the cores stay apart.
 //
-// Written by solids.rs: P, G, NV (vertices), F (container facets; 0: a ball), K (most neighbours),
-// CIRC (circumradius), UNIT and INNER as in balls.wgsl, SIZE_RATE, LEAST (the last softness)
+// Written by solids.rs: P, G, NV (vertices), F (container facets; 0: a ball), CIRC (circumradius), UNIT and INNER as in balls.wgsl, SIZE_RATE, LEAST (the last softness)
 
 const PI = 3.14159265358979;
 const POSE_RATE = 0.04;
@@ -21,6 +20,7 @@ const PAIRS = PIECE * P + 2u;
 const STRIDE = PAIRS + P * P;
 // before the replicas: the vertices, then the facets with their offsets
 const REPLICAS = 4u * (NV + F);
+const WORDS = (P + 31u) / 32u;
 
 struct Run {
     first: u32,
@@ -257,16 +257,20 @@ fn main(@builtin(local_invocation_index) local: u32, @builtin(workgroup_id) grou
         let old = half * G * P + g * P;
         let reach = 2.0 * (k * CIRC + soft);
 
-        var others: array<u32, K>;
-        var count = 0u;
-        for (var j = 0u; j < P && count < K; j++) {
+        // the pieces within reach, a bit each: long solids may have most of the others there
+        var others = array<u32, WORDS>();
+        for (var j = 0u; j < P; j++) {
             let d = place[old + j].xyz - c;
-            if j != i && dot(d, d) < reach * reach { others[count] = j; count++; }
+            if j != i && dot(d, d) < reach * reach { others[j / 32u] |= 1u << (j % 32u); }
         }
         var pull = vec3f(0.0);
         var twist = vec3f(0.0);
-        for (var n = 0u; n < count; n++) {
-            let j = others[n];
+        var word = 0u;
+        loop {
+            while word < WORDS && others[word] == 0u { word++; }
+            if word == WORDS { break; }
+            let j = 32u * word + firstTrailingBit(others[word]);
+            others[word] &= others[word] - 1u;
             let d = place[old + j].xyz - c;
             if ball {
                 let l = max(length(d), 1e-6);

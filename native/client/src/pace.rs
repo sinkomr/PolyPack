@@ -5,9 +5,10 @@
 //! (gpu.json) for as long as the GPU and the client's version are the same.
 
 use crate::gpu::{Hardener, PROBE_SECONDS};
+use polypack_flat::shapes::Problem;
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
 /// The problems measured: some sizes of every kind the GPU has a shader for.
@@ -95,35 +96,42 @@ impl Pace {
             if stop() {
                 return None;
             }
-            batch.insert(id.to_string(), gpu.probe(id, 1).unwrap_or(PROBE_SECONDS));
+            if let Some(s) = gpu.probe(id, 1) {
+                batch.insert(id.to_string(), s);
+            }
         }
         let (mut parallel, mut most) = (1, 0.0);
         for n in AT_ONCE.into_iter().filter(|n| *n <= threads) {
-            let done = AtomicUsize::new(0);
+            // the work done, in seconds of the GPU alone: every number of threads gets the same mix
+            let done = Mutex::new(0.0);
             let t = Instant::now();
             let end = t + Duration::from_secs_f64(TRY_SECONDS);
             std::thread::scope(|s| {
                 for k in 0..n {
-                    let (done, id) = (&done, MEASURED[1 + k % 3]);
+                    let (done, batch) = (&done, &batch);
                     s.spawn(move || {
-                        let mut seed = 10 * k as u32;
-                        while Instant::now() < end && gpu.probe(id, seed).is_some() {
-                            done.fetch_add(1, Ordering::Relaxed);
-                            seed += 1;
+                        for i in k.. {
+                            let id = MEASURED[1 + i % 3];
+                            let Some(work) = batch.get(id) else { break };
+                            if Instant::now() >= end || gpu.probe(id, i as u32).is_none() {
+                                break;
+                            }
+                            *done.lock().unwrap() += work;
                         }
                     });
                 }
             });
-            let rate = done.into_inner() as f64 / t.elapsed().as_secs_f64();
+            let rate = done.into_inner().unwrap() / t.elapsed().as_secs_f64();
             if rate > most * WORTH {
                 (parallel, most) = (n, rate);
             }
         }
         // [CALC] these batches keep a GPU busy that searches leave waiting: their ends are polished, and
-        // the server asked, in between. Where one of them does on an RX 6800, four searches at once
+        // the server asked, in between. Where two of them do on an RX 6800, four searches at once
         // took a quarter more leads an hour than two, and eight no more than four.
-        let parallel = (parallel * 4).min(MOST_AT_ONCE).clamp(1, threads.max(1));
-        (!batch.is_empty() && !stop()).then_some(Pace { made_by: Self::maker(gpu), parallel, batch })
+        let parallel = (parallel * 2).clamp(4, MOST_AT_ONCE).min(threads.max(1));
+        // a GPU lost on the way has measured nothing worth keeping
+        (!batch.is_empty() && !stop() && gpu.takes(&Problem::new(7, 9, 20))).then_some(Pace { made_by: Self::maker(gpu), parallel, batch })
     }
 
     /// The seconds to search a problem for, `parallel` of them taking turns at the GPU.
@@ -136,12 +144,12 @@ impl Pace {
         // the measured problem most like it: of the nearest dimension, then the nearest number of pieces
         let dimension = |k: &str| k.strip_prefix("ndim/").and_then(|k| k.split('/').next()).and_then(|d| d.parse::<f64>().ok()).unwrap_or(0.0);
         let far = |k: &str| (dimension(k) - dimension(id)).abs() * 10.0 + (size(k).1.max(1.0) / p.max(1.0)).ln().abs();
-        let batch = self.batch.iter().filter(|b| same(b.0)).min_by(|a, b| far(a.0).total_cmp(&far(b.0))).map_or(1.0, |b| *b.1);
+        let batch = self.batch.iter().filter(|b| same(b.0)).min_by(|a, b| far(a.0).total_cmp(&far(b.0))).map_or(PROBE_SECONDS, |b| *b.1);
         (batches(kind.split('/').next().unwrap_or("")) * batch * parallel as f64).clamp(LEAST_SECONDS, MOST_SECONDS)
     }
 
     /// What was found, for the log.
-    pub fn describe(&self) -> String {
+    pub fn describe(&self, parallel: usize) -> String {
         let mut kinds: Vec<String> = Vec::new();
         for id in self.batch.keys() {
             let kind = id.split('/').next().unwrap_or("").to_string();
@@ -150,10 +158,10 @@ impl Pace {
             }
         }
         let span = |kind: &String| {
-            let all: Vec<f64> = self.batch.keys().filter(|k| k.starts_with(kind.as_str())).map(|k| self.seconds(k, self.parallel)).collect();
+            let all: Vec<f64> = self.batch.keys().filter(|k| k.starts_with(kind.as_str())).map(|k| self.seconds(k, parallel)).collect();
             format!("{kind} {:.0} to {:.0} s", all.iter().cloned().fold(f64::INFINITY, f64::min), all.iter().cloned().fold(0.0, f64::max))
         };
-        format!("{} problems at once; {}", self.parallel, kinds.iter().map(span).collect::<Vec<_>>().join(", "))
+        format!("{parallel} problem(s) at once; {}", kinds.iter().map(span).collect::<Vec<_>>().join(", "))
     }
 }
 
@@ -170,5 +178,7 @@ mod tests {
         assert_eq!(pace.seconds("flat/3/3/30", 1), LEAST_SECONDS);
         assert_eq!(pace.seconds("ndim/9/cube/cube/12", 4), 192.0);
         assert_eq!(pace.seconds("ndim/4/cube/cube/5", 4), 32.0);
+        // a kind that could not be measured is taken to be slow
+        assert_eq!(pace.seconds("sphere/5/12", 1), 8.0 * PROBE_SECONDS);
     }
 }

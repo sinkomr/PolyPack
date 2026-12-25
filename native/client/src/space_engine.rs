@@ -20,22 +20,32 @@
 //! Not ported: the TypeScript start from a lattice for torus problems without a record (the Auto
 //! searches build their own start), and the generic methods (--space-method).
 //!
-//! A pause (battery power) holds back new jobs; jobs already running end at their deadline.
+//! Jobs on a GPU may need a share of the problem's time that a level would not give them
+//! (`keep_place`). One such job without an improvement does not end the search: it is most of what
+//! the problem's time allows, and the next one starts elsewhere.
+//!
+//! A pause (battery power) holds back new jobs and ends those on the GPU; jobs already running on
+//! the CPU end at their deadline.
 
 use polypack_spaceauto::{AutoJob, AutoResult};
 use serde_json::Value;
 use std::panic::{catch_unwind, AssertUnwindSafe};
-use std::sync::atomic::Ordering;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc;
 use std::time::{Duration, Instant};
 
 /// Runs one job of a space ("surface", "sphere" or "torus"); `job.id` says which problem.
 pub trait SpaceSearcher: Send + Sync {
     fn search(&self, space: &str, job: &AutoJob) -> Result<AutoResult, String>;
-    /// The share of a problem's time that some of its jobs need from the start, and how many of them at
-    /// once; the others' time is the engine's to grow.
-    fn job_share(&self, _id: &str) -> Option<(f64, usize)> {
+    /// Keep a place on the GPU for a job on this problem, when one is free: the share of the problem's
+    /// time such a job needs, or 0 when the engine is to choose its time as for any other. The place is
+    /// given back by `search_in_place`, which has to be called for the job.
+    fn keep_place(&self, _id: &str) -> Option<f64> {
         None
+    }
+    /// Run a job that has a place on the GPU; it ends early when `paused` is set.
+    fn search_in_place(&self, space: &str, job: &AutoJob, _paused: &AtomicBool) -> Result<AutoResult, String> {
+        self.search(space, job)
     }
 }
 
@@ -175,7 +185,7 @@ struct KindState {
 }
 
 struct Flight {
-    /// Has the time its searcher asked for (`job_share`).
+    /// Has the time its searcher asked for (`keep_place`).
     long: bool,
     kind: Kind,
     level: i32,
@@ -196,9 +206,7 @@ pub fn search_space_problem(
     let mut random = Stream::new(mix_seed(input.seed, 0xfffffffe));
     let t0 = (input.now)();
     let elapsed = || (input.now)() - t0;
-    let (share, long_lanes) = searcher.job_share(input.id).unwrap_or((0.0, 0));
     let base = BASE_MAX_SECONDS.min(BASE_MIN_SECONDS.max(max_seconds * BASE_SHARE));
-    let long = max_seconds * share;
     let cap = base.max(max_seconds * CAP_SHARE);
     let known = input.known.filter(|k| k.score.is_finite() && k.score > 0.0);
     let mut kinds = [KindState::default(); 2];
@@ -211,6 +219,8 @@ pub fn search_space_problem(
     let mut empties = 0u32;
     let mut evaluations = 0u64;
     let mut crashed = 0usize;
+    // long jobs that ended
+    let mut longs = 0usize;
     let mut flights: std::collections::HashMap<usize, Flight> = std::collections::HashMap::new();
     let mut stopped: &'static str = "time";
 
@@ -243,32 +253,36 @@ pub fn search_space_problem(
                     stopped = "time";
                     break;
                 }
-                if t - last_progress >= (max_seconds * STAGNATION_SHARE).max(t / 2.0) {
+                if longs != 1 && t - last_progress >= (max_seconds * STAGNATION_SHARE).max(t / 2.0) {
                     stopped = "stagnation";
                     break;
                 }
                 let start: Option<Value> = best.as_ref().map(|b| b.config.clone()).or_else(|| known.map(|k| k.config.clone()));
                 let kind = if start.is_none() || (jobs > 0 && random.next() < FRESH_SHARE) { Kind::Fresh } else { Kind::Iterate };
                 let st = kinds[kind as usize];
-                let needs = flights.values().filter(|f| f.long).count() < long_lanes;
-                let seconds = if needs { long } else { cap.min(base * 2f64.powi(st.level)) }.min(available);
+                let place = searcher.keep_place(input.id);
+                let long = place.filter(|share| *share > 0.0);
+                let seconds = long.map_or(cap.min(base * 2f64.powi(st.level)), |share| max_seconds * share).min(available);
                 let rate = if st.seconds >= 1.0 { Some(st.evaluations / st.seconds) } else { None };
                 let evals = rate.map(|r| MIN_EVALUATIONS.max((r * seconds * EVALUATION_FILL).floor() as u64));
                 let seed = mix_seed(input.seed, jobs as u32);
                 let id = jobs;
                 jobs += 1;
-                flights.insert(id, Flight { long: needs, kind, level: st.level, started_at: elapsed(), seconds, evals, seed });
+                flights.insert(id, Flight { long: long.is_some(), kind, level: st.level, started_at: elapsed(), seconds, evals, seed });
                 let tx = tx.clone();
                 let start = if kind == Kind::Iterate { start } else { None };
                 let deadline = Instant::now() + Duration::from_secs_f64(seconds);
                 let (space, pid, check, low) = (input.space, input.id, input.check, input.low_priority);
-                let stop = &control.aborted;
+                let (stop, paused) = (&control.aborted, &control.paused);
                 scope.spawn(move || {
                     if low {
                         crate::platform::lower_thread_priority();
                     }
                     let job = AutoJob { id: pid, start: start.as_ref(), seed, max_evals: evals, deadline, stop };
-                    let run = catch_unwind(AssertUnwindSafe(|| searcher.search(space, &job)));
+                    let run = catch_unwind(AssertUnwindSafe(|| match place {
+                        Some(_) => searcher.search_in_place(space, &job, paused),
+                        None => searcher.search(space, &job),
+                    }));
                     let done = match run {
                         Err(_) => Done {
                             id,
@@ -334,6 +348,7 @@ pub fn search_space_problem(
                 }
             }
             let st = &mut kinds[flight.kind as usize];
+            longs += usize::from(flight.long);
             failures = if r.failed { failures + 1 } else { 0 };
             empties = if !r.failed && !r.valid && r.evaluations == 0 { empties + 1 } else { 0 };
             if r.crashed {
@@ -441,6 +456,35 @@ pub mod tests {
         assert_eq!(out.stopped, "bound");
         assert_eq!(out.best.as_ref().map(|b| (b.score, b.kind)), Some((2.0, "iterate")));
         assert!(searcher.log.lock().unwrap()[0].1);
+    }
+
+    #[test]
+    fn one_long_job_without_an_improvement_does_not_end_the_search() {
+        /// Every job has a place and is no better than what is known.
+        struct Long(Mutex<Vec<f64>>);
+        impl SpaceSearcher for Long {
+            fn search(&self, _: &str, _: &AutoJob) -> Result<AutoResult, String> {
+                panic!("a job with a place runs there")
+            }
+            fn keep_place(&self, _: &str) -> Option<f64> {
+                Some(0.45)
+            }
+            fn search_in_place(&self, _: &str, job: &AutoJob, _: &AtomicBool) -> Result<AutoResult, String> {
+                let left = job.deadline.saturating_duration_since(Instant::now());
+                self.0.lock().unwrap().push(left.as_secs_f64());
+                std::thread::sleep(left);
+                Ok(AutoResult { config: Some(json!({ "s": 9.0 })), score: Some(9.0), evaluations: 100, stopped: "time".into(), method: "test auto".into() })
+            }
+        }
+        let known = Known { config: json!({ "s": 9.0 }), score: 9.0, source: "site" };
+        let begun = Instant::now();
+        let now = || begun.elapsed().as_secs_f64();
+        let input = SpaceSearchInput { space: "sphere", id: "sphere/5/12", known: Some(&known), bound: None, max_seconds: 2.0, lanes: 1, seed: 1, now: &now, check: &ok_check, low_priority: false };
+        let searcher = Long(Mutex::new(Vec::new()));
+        search_space_problem(&input, &searcher, &SpaceControl::default(), &mut |_, _| {});
+        let lengths = searcher.0.lock().unwrap();
+        assert_eq!(lengths.len(), 2, "{lengths:?}");
+        assert!(lengths.iter().all(|l| (0.8..=0.9).contains(l)), "{lengths:?}");
     }
 
     #[test]

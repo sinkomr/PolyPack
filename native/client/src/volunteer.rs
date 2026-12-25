@@ -383,7 +383,7 @@ pub fn run(o: Options) -> i32 {
         (_, s) => s,
     };
     let mut o = o;
-    let pace = gpu.as_ref().filter(|_| o.gpu_only && !o.minutes_given).and_then(|g| {
+    let pace = gpu.as_ref().filter(|_| o.gpu_only && (o.calibrate || !o.minutes_given || !o.parallel_given)).and_then(|g| {
         let kept = if o.calibrate { None } else { crate::pace::Pace::read(&state.read_gpu(), g.as_ref(), o.dimensions.is_none()) };
         kept.or_else(|| {
             log(&format!("Measuring how fast {} is, to choose the time for each problem (once, about a minute; longer if it is slow)", g.name()));
@@ -398,8 +398,9 @@ pub fn run(o: Options) -> i32 {
         if !o.parallel_given {
             o.parallel_problems = p.parallel.min(o.cores).max(1);
         }
-        log(&format!("Measured: {}", p.describe()));
+        log(&if o.minutes_given { format!("Measured: {} problem(s) at once", p.parallel) } else { format!("Measured: {}", p.describe(o.parallel_problems)) });
     }
+    let pace = pace.filter(|_| !o.minutes_given);
     let shared = Arc::new(Shared {
         clock: ActiveClock::new(),
         stop,

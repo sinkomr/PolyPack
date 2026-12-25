@@ -208,7 +208,7 @@ fn lattice_cuts(room: &Room, p: usize, count: usize, rng: &mut Rng) -> Vec<(f64,
     }
     (0..count)
         .filter_map(|n| {
-            let points = &lattices[if n % 4 == 3 { 1 } else { [0, 2][n % 2].min(lattices.len() - 1) }];
+            let points = &lattices[if n % 4 == 3 { 1 } else if n % 2 == 1 && lattices.len() > 2 { 2 } else { 0 }];
             let turn = if n % 5 < 2 { None } else { Some(rotation(d, rng)) };
             let shift: Vec<f64> = (0..d).map(|_| 0.5 * rng.signed()).collect();
             let mut cut: Vec<(f64, Vec<f64>)> = points
