@@ -10,14 +10,18 @@
 // The soft shapes: the gap of two pieces goes from that of their inscribed disks to that of the
 // polygons, in the share `hard`.
 //
-// Written by curved.rs: CURV, N, M, P, G, CSR, SNR (of the circumradius), CSI, SNI (of the
-// inradius), R1, I1, TMOST (largest container), CAP, SIZE_RATE
+// WHOLE: the pieces lie on a whole sphere, without a container, and the size is its radius. Then
+// CURV and the pieces' numbers change with it; places keep (a, b) per unit of the radius, so that
+// the pieces stay where they are on the sphere while it shrinks.
+//
+// Written by curved.rs: WHOLE, N, M, P, G, TMOST (largest container; the smallest sphere), CAP,
+// SIZE_RATE; and as constants, or as variables on a whole sphere: CURV, ROOT = sqrt |CURV|, CSR,
+// SNR, R1 (the circumradius with its curved cosine and sine), CSI, SNI, I1 (the inradius)
 
 const PI = 3.14159265358979;
 const STEP = 2.0 * PI / f32(max(N, 1u));
 const WALL_STEP = 2.0 * PI / f32(max(M, 1u));
 const NORMAL0 = PI / 2.0 + 0.5 * STEP;
-const ROOT = sqrt(abs(CURV));
 const MOMENTUM = 0.85;
 const POSE_RATE = 0.04;
 const TURN_CAP = 0.03;
@@ -139,7 +143,8 @@ fn main(@builtin(local_invocation_index) local: u32, @builtin(workgroup_id) grou
     var size_speed = state[tail + 1u];
     var half = 0u;
     var slot = 0u;
-    places[local] = g;
+    on_sphere(size);
+    places[local] = g * vec4f(1.0, vec2f(select(1.0, 1.0 / size, WHOLE)), 1.0);
     for (var k = i; k < 3u; k += P) { atomicStore(&forces[k * G + g_], 0u); }
     workgroupBarrier();
 
@@ -161,11 +166,13 @@ fn main(@builtin(local_invocation_index) local: u32, @builtin(workgroup_id) grou
         if N == 0u { hard = 0.0; }
         let old = half * G * P + g_ * P;
         let back = inverse(g);
+        let wide = vec4f(1.0, vec2f(select(1.0, size, WHOLE)), 1.0);
+        var force = 0.0;
         var pull = vec3f(0.0);
         let reach = sn(select(I1, R1, hard > 0.0));
         for (var j = 0u; j < P; j++) {
             if j == i { continue; }
-            let o = places[old + j];
+            let o = places[old + j] * wide;
             // the part of the relative place that says how far
             let near = vec2f(back.x * o.y + back.y * o.x + back.z * o.w - back.w * o.z, back.x * o.z + back.z * o.x - back.y * o.w + back.w * o.y);
             let s2 = dot(near, near);
@@ -185,15 +192,18 @@ fn main(@builtin(local_invocation_index) local: u32, @builtin(workgroup_id) grou
                 gap = mix(apart, one.gap, hard);
                 away = mix(away, select(one.b, one.a, lower), hard);
             }
-            if gap < 0.0 { pull += 2.0 * gap * away; }
+            if gap < 0.0 {
+                pull += 2.0 * gap * away;
+                // the sphere growing takes the two apart as far as they are; each counts a half
+                if WHOLE { force -= gap * (apart + 2.0 * I1) / size; }
+            }
         }
 
         // the walls, as lines in the piece's frame
-        var force = 0.0;
         let m = matrix(g);
         let far = way(g);
         let centred = 2.0 * asn(length(far));
-        if centred + select(I1, R1, hard > 0.0) > size {
+        if !WHOLE && centred + select(I1, R1, hard > 0.0) > size {
             let psi = atan2(far.y, far.x);
             if M == 0u {
                 let out = way(back);
@@ -259,13 +269,18 @@ fn main(@builtin(local_invocation_index) local: u32, @builtin(workgroup_id) grou
         g = mul(g, vec4f(1.0, 0.5 * by));
         g /= sqrt(max(g.x * g.x + g.w * g.w + CURV * dot(g.yz, g.yz), 1e-9));
         half = 1u - half;
-        places[half * G * P + local] = g;
+        places[half * G * P + local] = g * vec4f(1.0, vec2f(select(1.0, 1.0 / size, WHOLE)), 1.0);
         workgroupBarrier();
 
         let total = f32(atomicLoad(&forces[slot * G + g_])) / FORCE_ONE;
         size_speed = clamp(MOMENTUM * size_speed - SIZE_RATE * (pressure - total), -CAP, CAP);
         if step < run.hold { size_speed = 0.0; }
-        size = clamp(size + size_speed, 0.01, TMOST);
+        let before = size;
+        if WHOLE {
+            size = max(size + size_speed, TMOST);
+            g = vec4f(g.x, g.yz * (size / before), g.w);
+            on_sphere(size);
+        } else { size = clamp(size + size_speed, 0.01, TMOST); }
         if i == 0u { atomicStore(&forces[((slot + 2u) % 3u) * G + g_], 0u); }
         slot = (slot + 1u) % 3u;
     }

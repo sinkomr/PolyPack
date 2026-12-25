@@ -6,6 +6,17 @@ use polypack_flat::shapes::Pose;
 use std::f64::consts::PI;
 
 const SOURCE: &str = include_str!("curved.wgsl");
+const ON_SPHERE: &str = "
+// the sphere of radius r, and the pieces on it
+fn on_sphere(r: f32) {
+    set_curvature(1.0 / r);
+    if N == 0u { R1 = 0.5; I1 = 0.5; } else {
+        R1 = asn(sn(0.5) / sin(0.5 * STEP));
+        I1 = asn(sn(0.5) / cs(0.5) / tan(0.5 * STEP));
+    }
+    CSR = cs(R1); SNR = sn(R1); CSI = cs(I1); SNI = sn(I1);
+}
+";
 const PIECES_AT_ONCE: usize = 1 << 17;
 const GROUP: usize = 128;
 const STEPS: [u32; 3] = [2500, 7500, 1500];
@@ -23,6 +34,24 @@ pub struct Curved {
     pub inradius: f64,
     /// The apothem no container reaches (a hemisphere's, an ideal polygon's); infinite if there is none.
     pub most: f64,
+}
+
+/// Runs on a whole sphere: poses are unit quaternions (w, x, y, z), which take the piece about the
+/// north pole, its first vertex along y, to its place.
+#[derive(Clone, Copy, Debug)]
+pub enum SphereStart<'a> {
+    Random,
+    From(&'a [[f64; 4]], f64),
+    Shaken(&'a [[f64; 4]], f64),
+}
+
+/// The numbers of `Curved` on the sphere of radius r, for regular n-gons of side 1 or disks.
+fn on_sphere(n: u32, r: f64) -> (f64, f64) {
+    if n == 0 {
+        return (0.5, 0.5);
+    }
+    let (t, h) = (PI / n as f64, 0.5 / r);
+    (r * (h.sin() / t.sin()).min(1.0).asin(), r * (h.tan() / t.tan()).min(1.0).asin())
 }
 
 /// Poses are the kind's: the centre in exponential coordinates, and the angle there.
@@ -152,11 +181,11 @@ impl Gpu {
             vk::push_words(&[first, count, compress, morph, settle, mix_seed(seed, 0x6770_7500), ((PRESSURE * length * crowd) as f32).to_bits(), ((NOISE * length * run.noise) as f32).to_bits(), hold])
         };
         let constants = format!(
-            "const CURV: f32 = {:?};\nconst N = {}u;\nconst M = {}u;\nconst P = {p}u;\nconst G = {group}u;\nconst R1: f32 = {:?};\nconst I1: f32 = {:?};\nconst CSR: f32 = {:?};\nconst SNR: f32 = {:?};\nconst CSI: f32 = {:?};\nconst SNI: f32 = {:?};\nconst TMOST: f32 = {:?};\nconst CAP: f32 = {:?};\nconst SIZE_RATE: f32 = 0.02;\n",
-            k as f32, s.n, s.m, s.circumradius as f32, s.inradius as f32, cs(k, s.circumradius) as f32, sn(k, s.circumradius) as f32, cs(k, s.inradius) as f32, sn(k, s.inradius) as f32,
+            "const WHOLE = false;\nconst CURV: f32 = {:?};\nconst ROOT: f32 = {:?};\nconst N = {}u;\nconst M = {}u;\nconst P = {p}u;\nconst G = {group}u;\nconst R1: f32 = {:?};\nconst I1: f32 = {:?};\nconst CSR: f32 = {:?};\nconst SNR: f32 = {:?};\nconst CSI: f32 = {:?};\nconst SNI: f32 = {:?};\nconst TMOST: f32 = {:?};\nconst CAP: f32 = {:?};\nconst SIZE_RATE: f32 = 0.02;\n",
+            k as f32, k.abs().sqrt() as f32, s.n, s.m, s.circumradius as f32, s.inradius as f32, cs(k, s.circumradius) as f32, sn(k, s.circumradius) as f32, cs(k, s.inradius) as f32, sn(k, s.inradius) as f32,
             most.min(1e6) as f32, (0.05 * 2f64.sqrt() * s.circumradius) as f32
         );
-        let ended = self.run_shader("curved", &constants, SOURCE, &mut state, (replicas / group) as u32, compress + morph + settle, seconds, &push, stop)?;
+        let ended = self.run_shader("curved", &constants, &format!("{SOURCE}fn on_sphere(r: f32) {{}}\n"), &mut state, (replicas / group) as u32, compress + morph + settle, seconds, &push, stop)?;
         let mut ends: Vec<(f64, Vec<Pose>)> = state[..ended as usize * group * stride]
             .chunks_exact(stride)
             .filter(|r| r.iter().all(|v| v.is_finite() && v.abs() < 1e6))
@@ -165,6 +194,142 @@ impl Gpu {
         ends.sort_by(|a, b| a.0.total_cmp(&b.0));
         Ok(ends)
     }
+}
+
+impl Gpu {
+    /// Runs of p regular n-gons of side 1, or disks of diameter 1 (n = 0), on a whole sphere: the
+    /// spheres' radii and the poses, smallest first, overlaps not yet removed.
+    #[allow(clippy::too_many_arguments)]
+    pub fn pack_sphere(&self, n: u32, p: usize, start: SphereStart, noise: f64, long: f64, seed: u32, seconds: &dyn Fn() -> f64, stop: &dyn Fn() -> bool) -> Result<Vec<(f64, Vec<[f64; 4]>)>, String> {
+        let group = self.curved_group(p).ok_or("the problem is too large for this GPU")?;
+        let replicas = self.curved_replicas(p).unwrap_or(group);
+        let stride = 7 * p + 2;
+        let mut rng = Rng::new(seed);
+        // no polygon exists on a sphere of n / (2 pi)
+        let least = if n == 0 { 1.0 / PI } else { 1.002 * n as f64 / (2.0 * PI) };
+        let (from, shaken) = match start {
+            SphereStart::Random => (None, false),
+            SphereStart::From(x, r) => (Some((x, r)), false),
+            SphereStart::Shaken(x, r) => (Some((x, r)), true),
+        };
+        let (big, small) = on_sphere(n, 1e3);
+        let wide = (1.1 * least).max(small * (p as f64).sqrt());
+        let mut state = vec![0f32; replicas * stride];
+        let mut x: Vec<[f64; 4]> = Vec::with_capacity(p);
+        for r in state.chunks_exact_mut(stride) {
+            let mut size = wide;
+            x.clear();
+            match from {
+                None => x.extend((0..p).map(|_| any_turn(&mut rng))),
+                Some((poses, r)) => {
+                    x.extend_from_slice(poses);
+                    size = r;
+                    if shaken {
+                        size *= shake_sphere(&mut x, big / r, &mut rng);
+                    }
+                }
+            }
+            for (to, q) in r.chunks_exact_mut(7).zip(&x) {
+                // T(D, dir) takes the pole towards dir: a turn by D / r about (-dir.y, dir.x)
+                let g = [q[0], q[2] * size, -q[1] * size, q[3]];
+                to.iter_mut().zip(g).for_each(|(t, v)| *t = v as f32);
+            }
+            r[7 * p] = size as f32;
+        }
+        let [compress, morph, settle] = STEPS.map(|n| (n as f64 * long) as u32);
+        let compress = if from.is_some() { 0 } else { compress };
+        let hold = if shaken { morph } else { 0 };
+        let length = 2.0 * small;
+        let crowd = 1f64.max(p as f64 / CROWD_SPHERE);
+        let push = |first: u32, count: u32| {
+            vk::push_words(&[first, count, compress, morph, settle, mix_seed(seed, 0x6770_7500), ((PRESSURE * length * crowd) as f32).to_bits(), ((NOISE * length * noise) as f32).to_bits(), hold])
+        };
+        let constants = format!(
+            "const WHOLE = true;\nvar<private> CURV: f32;\nvar<private> ROOT: f32;\nvar<private> R1: f32;\nvar<private> I1: f32;\nvar<private> CSR: f32;\nvar<private> SNR: f32;\nvar<private> CSI: f32;\nvar<private> SNI: f32;\nfn set_curvature(root: f32) {{ ROOT = root; CURV = root * root; }}\nconst N = {n}u;\nconst M = 0u;\nconst P = {p}u;\nconst G = {group}u;\nconst TMOST: f32 = {:?};\nconst CAP: f32 = {:?};\nconst SIZE_RATE: f32 = {:?};\n",
+            least as f32, (0.05 * 2f64.sqrt() * big) as f32, (0.02 / (p as f64 / 50.0).max(1.0)) as f32
+        );
+        let ended = self.run_shader("sphere", &constants, &format!("{SOURCE}{ON_SPHERE}"), &mut state, (replicas / group) as u32, compress + morph + settle, seconds, &push, stop)?;
+        let mut ends: Vec<(f64, Vec<[f64; 4]>)> = state[..ended as usize * group * stride]
+            .chunks_exact(stride)
+            .filter(|r| r.iter().all(|v| v.is_finite() && v.abs() < 1e6))
+            .map(|r| {
+                let size = r[7 * p] as f64;
+                let turn = |q: &[f32]| {
+                    let g = [q[0] as f64, -q[2] as f64 / size, q[1] as f64 / size, q[3] as f64];
+                    let l = g.iter().map(|v| v * v).sum::<f64>().sqrt();
+                    g.map(|v| v / l)
+                };
+                (size, r[..7 * p].chunks_exact(7).map(turn).collect())
+            })
+            .collect();
+        ends.sort_by(|a, b| a.0.total_cmp(&b.0));
+        Ok(ends)
+    }
+}
+
+const CROWD_SPHERE: f64 = 10.0;
+
+fn normal(rng: &mut Rng) -> f64 {
+    (-2.0 * (1.0 - rng.next()).max(1e-300).ln()).sqrt() * (2.0 * PI * rng.next()).cos()
+}
+
+fn any_turn(rng: &mut Rng) -> [f64; 4] {
+    let q = [normal(rng), normal(rng), normal(rng), normal(rng)];
+    let l = q.iter().map(|v| v * v).sum::<f64>().sqrt().max(1e-9);
+    q.map(|v| v / l)
+}
+
+fn after(p: [f64; 4], q: [f64; 4]) -> [f64; 4] {
+    [
+        p[0] * q[0] - p[1] * q[1] - p[2] * q[2] - p[3] * q[3],
+        p[0] * q[1] + p[1] * q[0] + p[2] * q[3] - p[3] * q[2],
+        p[0] * q[2] - p[1] * q[3] + p[2] * q[0] + p[3] * q[1],
+        p[0] * q[3] + p[1] * q[2] - p[2] * q[1] + p[3] * q[0],
+    ]
+}
+
+/// One random move of pieces of angular circumradius `big` on the sphere (moves.rs has the
+/// plane's); the factor the sphere shrinks by.
+fn shake_sphere(x: &mut [[f64; 4]], big: f64, rng: &mut Rng) -> f64 {
+    let p = x.len();
+    let below = |rng: &mut Rng, n: usize| ((rng.next() * n as f64) as usize).min(n - 1);
+    let centre = |q: &[f64; 4]| [2.0 * (q[1] * q[3] + q[0] * q[2]), 2.0 * (q[2] * q[3] - q[0] * q[1]), 1.0 - 2.0 * (q[1] * q[1] + q[2] * q[2])];
+    let about = |axis: [f64; 3], angle: f64| {
+        let l = axis.iter().map(|v| v * v).sum::<f64>().sqrt().max(1e-9);
+        let (s, c) = (angle / 2.0).sin_cos();
+        [c, s * axis[0] / l, s * axis[1] / l, s * axis[2] / l]
+    };
+    let any = |rng: &mut Rng| [normal(rng), normal(rng), normal(rng)];
+    let o = centre(&x[below(rng, p)]);
+    let near = |q: &[f64; 4], reach: f64| centre(q).iter().zip(o).map(|(a, b)| a * b).sum::<f64>() > reach.min(PI).cos();
+    let nudge = |q: &mut [f64; 4], by: f64, turn: f64, rng: &mut Rng| {
+        *q = after(about(any(rng), by * rng.next()), *q);
+        *q = after(*q, about([0.0, 0.0, 1.0], turn * rng.signed()));
+    };
+    match below(rng, 5) {
+        0 => {
+            let by = big * 0.15 * 20f64.powf(rng.next());
+            for _ in 0..1 + below(rng, (p / 4).clamp(1, 12)) {
+                nudge(&mut x[below(rng, p)], by, 1.0, rng);
+            }
+        }
+        1 => {
+            let (reach, by) = (big * (2.0 + 4.0 * rng.next()), big * 0.15 * 8f64.powf(rng.next()));
+            x.iter_mut().filter(|q| near(q, reach)).for_each(|q| nudge(q, by, 0.5, rng));
+        }
+        2 => {
+            let (reach, t) = (big * (2.1 + 4.0 * rng.next()), about(o, 0.8 * rng.signed()));
+            x.iter_mut().filter(|q| near(q, reach)).for_each(|q| *q = after(t, *q));
+        }
+        3 => x[below(rng, p)] = any_turn(rng),
+        // one side of a great circle turns against the other
+        _ => {
+            let axis = any(rng);
+            let t = about(axis, 2.0 * big * rng.signed());
+            x.iter_mut().filter(|q| centre(q).iter().zip(axis).map(|(a, b)| a * b).sum::<f64>() > 0.0).for_each(|q| *q = after(t, *q));
+        }
+    }
+    1.0 - 1e-4 * 100f64.powf(rng.next())
 }
 
 /// The pressure is shared by the pieces at the walls: it grows with the pieces beyond this many.

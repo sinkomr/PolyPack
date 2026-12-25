@@ -5,7 +5,10 @@
 use crate::space_engine::{mix_seed, SpaceSearcher, Stream};
 use polypack_gpu::balls::{BallRun, BallStart, Room};
 use polypack_flat::shapes::Pose;
-use polypack_gpu::curved::{Curved, CurvedRun, CurvedStart};
+use polypack_flat::methods::harden::{Params, Stages};
+use polypack_flat::shapes::Config;
+use polypack_gpu::curved::{Curved, CurvedRun, CurvedStart, SphereStart};
+use polypack_surface::nofold_planar::{self as nofold, NofoldProblem};
 use polypack_gpu::polytopes::{PolytopeRun, PolytopeStart, Polytopes, Shape};
 use polypack_gpu::solids::{SolidRun, SolidStart, Solids};
 use polypack_gpu::Gpu;
@@ -68,6 +71,10 @@ enum Shapes {
     Solids(Solids),
     Polytopes(Polytopes),
     Curved(Curved),
+    /// n-gons on a whole sphere; quaternions.
+    Sphere(u32),
+    /// Nothing across an edge of a Platonic solid: the fullest face's packing, in the plane.
+    Face(NofoldProblem),
 }
 
 /// Where a batch starts.
@@ -84,6 +91,8 @@ impl Shapes {
         balls_of(id).map(|(room, p)| (Shapes::Balls(room), p)).or_else(|| solids_of(id).map(|(s, p)| (Shapes::Solids(s), p)))
             .or_else(|| polytopes_of(id).map(|(s, p)| (Shapes::Polytopes(s), p)))
             .or_else(|| curved_of(id).map(|(s, p)| (Shapes::Curved(s), p)))
+            .or_else(|| polypack_sphere::auto::parse_id(id).filter(|q| q.1 > 2).map(|(n, p)| (Shapes::Sphere(n as u32), p)))
+            .or_else(|| nofold::parse_problem(id).ok().map(|f| (f.p, f)).map(|(p, f)| (Shapes::Face(f), p)))
     }
 
     fn width(&self) -> usize {
@@ -91,12 +100,25 @@ impl Shapes {
             Shapes::Balls(room) => room.d,
             Shapes::Solids(_) => 7,
             Shapes::Polytopes(s) => s.d + s.d * s.d,
-            Shapes::Curved(_) => 3,
+            Shapes::Curved(_) | Shapes::Face(_) => 3,
+            Shapes::Sphere(_) => 4,
         }
     }
 
     /// The packing of a configuration of the kind.
     fn read(&self, config: &Value, p: usize) -> Option<Vec<f64>> {
+        if let Shapes::Sphere(_) = self {
+            let c = polypack_sphere::auto::read_config(config, p)?;
+            return Some(c.pieces.iter().flat_map(|q| {
+                let l = q.q.iter().map(|v| v * v).sum::<f64>().sqrt().max(1e-300);
+                q.q.iter().map(move |v| v / l)
+            }).collect());
+        }
+        if let Shapes::Face(f) = self {
+            let start = nofold::read_space_config(f, config)?;
+            let (face, _) = nofold::face_problem(f, Some(&start)).known?;
+            return Some(face.pieces.iter().flat_map(|q| [q.x, q.y, q.theta]).collect());
+        }
         if let Shapes::Curved(_) = self {
             let list = config.get("pieces")?.as_array().filter(|l| l.len() == p)?;
             return list.iter().flat_map(|q| ["x", "y", "theta"].map(|k| q.get(k).and_then(Value::as_f64))).collect();
@@ -114,6 +136,14 @@ impl Shapes {
 
     /// The kind's configuration of a packing; None when a piece's rotation has no form there.
     fn write(&self, size: f64, x: &[f64]) -> Option<Value> {
+        if let Shapes::Sphere(_) = self {
+            let pieces: Vec<Value> = x.chunks_exact(4).map(|q| json!({ "q": q })).collect();
+            return Some(json!({ "rho": size, "pieces": pieces }));
+        }
+        if let Shapes::Face(f) = self {
+            let pieces = x.chunks_exact(3).map(|q| Pose::new(q[0], q[1], q[2])).collect();
+            return nofold::surface_from_face(f, &Config { n: f.n, m: f.m, pieces, phi: 0.0 }).map(|c| c.to_json());
+        }
         if let Shapes::Curved(_) = self {
             let pieces: Vec<Value> = x.chunks_exact(3).map(|q| json!({ "x": q[0], "y": q[1], "theta": q[2] })).collect();
             return Some(json!({ "size": size, "pieces": pieces }));
@@ -147,7 +177,8 @@ impl Shapes {
             Shapes::Balls(room) => gpu.ball_replicas(room, p).is_some(),
             Shapes::Solids(s) => gpu.solid_replicas(s, p).is_some(),
             Shapes::Polytopes(s) => gpu.polytope_replicas(s, p).is_some(),
-            Shapes::Curved(_) => gpu.curved_replicas(p).is_some(),
+            Shapes::Curved(_) | Shapes::Sphere(_) => gpu.curved_replicas(p).is_some(),
+            Shapes::Face(f) => gpu.replicas(&nofold::face_problem(f, None).problem).is_some(),
         }
     }
 
@@ -185,6 +216,43 @@ impl Shapes {
                 let ends = gpu.pack_solids(s, p, &SolidRun { start, noise, long: 0.5 }, seed, seconds, stop)?;
                 let runs = ends.len();
                 Ok((runs, ends.into_iter().take(LEGALISED).map(|e| (e.0, e.1.concat())).collect()))
+            }
+            Shapes::Sphere(n) => {
+                let turns = |x: &[f64]| x.chunks_exact(4).map(|q| [q[0], q[1], q[2], q[3]]).collect::<Vec<_>>();
+                let packing = match from {
+                    From::Packing(x, _) | From::Shaken(x) => turns(x),
+                    _ => Vec::new(),
+                };
+                let start = match from {
+                    From::Packing(..) => SphereStart::From(&packing, size),
+                    From::Shaken(_) => SphereStart::Shaken(&packing, size),
+                    _ => SphereStart::Random,
+                };
+                let ends = gpu.pack_sphere(*n, p, start, noise, 1.0, seed, seconds, stop)?;
+                Ok((ends.len(), ends.iter().take(LEGALISED).map(|e| (e.0, e.1.concat())).collect()))
+            }
+            Shapes::Face(f) => {
+                let face = nofold::face_problem(f, None).problem;
+                let packing = |x: &[f64]| Config { n: face.n, m: face.m, pieces: x.chunks_exact(3).map(|q| Pose::new(q[0], q[1], q[2])).collect(), phi: 0.0 };
+                let held = match from {
+                    From::Packing(x, _) | From::Shaken(x) => Some(packing(x)),
+                    _ => None,
+                };
+                // a start's fullest face may hold more than the least number: that is its problem then
+                let problem = held.as_ref().map_or(face, |c| polypack_flat::shapes::Problem { p: c.pieces.len(), ..face });
+                let start = match (&held, &from) {
+                    (Some(c), From::Shaken(_)) => polypack_gpu::Start::Shaken(c),
+                    (Some(c), _) => polypack_gpu::Start::From(c),
+                    _ => polypack_gpu::Start::Random,
+                };
+                let params = Params { path: if held.is_some() { "rigid" } else { "harden" }.into(), noise: 8.0 * noise, ..Params::default() };
+                let ends = gpu.harden(problem, &params, start, seed, seconds, stop)?;
+                let mut stages = Stages::new(problem);
+                let legal = ends.iter().take(LEGALISED).filter_map(|e| stages.legalise(&e.config)).map(|c| {
+                    let size = polypack_flat::enclose::enclose_fast(c.n, &c.pieces, c.m, 0.0).size;
+                    (size, c.pieces.iter().flat_map(|q| [q.x, q.y, q.theta]).collect())
+                });
+                Ok((ends.len(), legal.collect()))
             }
             Shapes::Curved(s) => {
                 use polypack_curved::shapes::{apothem_from_side, side_from_apothem};
@@ -285,7 +353,7 @@ impl GpuSpaces {
         let mut random = Stream::new(mix_seed(job.seed, 0x67_7075));
         let mut best = AutoResult { config: None, score: None, evaluations: 0, stopped: "time".into(), method: String::new() };
         let mut from = job.start.and_then(|c| shapes.read(c, p));
-        let mut size = job.start.and_then(|c| c.get("s").or(c.get("size"))).and_then(Value::as_f64).unwrap_or(1.0);
+        let mut size = job.start.and_then(|c| ["s", "size", "rho"].iter().find_map(|k| c.get(*k))).and_then(Value::as_f64).unwrap_or(1.0);
         let fresh = from.is_none();
         let mut score = f64::INFINITY;
         let length = left();
@@ -413,7 +481,7 @@ impl SpaceSearcher for GpuSpaces {
             Shapes::Balls(_) => None,
             Shapes::Solids(_) => Some(0.45),
             Shapes::Polytopes(_) => Some(0.95),
-            Shapes::Curved(_) => Some(0.45),
+            Shapes::Curved(_) | Shapes::Sphere(_) | Shapes::Face(_) => Some(0.45),
         }
     }
 
