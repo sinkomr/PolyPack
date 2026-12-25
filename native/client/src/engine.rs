@@ -23,7 +23,7 @@
 //!    `harden`. When the GPU fails or is too slow, its lanes and the `harden` arms go to the CPU.
 //! 8. Memory: each arm's share of the reward and each method's evaluation rate.
 
-use crate::gpu::{run_gpu_job, Hardener, NO_GPU};
+use crate::gpu::{run_gpu_job, Hardener, NO_GPU, TOO_SLOW};
 use crate::memory::{arm_credit, arm_prior, Memory};
 use polypack_flat::clock::ClockKind;
 use polypack_flat::methods::harden;
@@ -554,6 +554,8 @@ pub fn search(input: SearchInput, runner: &mut dyn Runner) -> SearchOutcome {
     let mut on_gpu = 0usize;
     // seconds of a full-length GPU batch, waiting for its turn included; none measured yet
     let mut gpu_batch = 0.0f64;
+    // GPU jobs in a row of which no run ended
+    let mut too_slow = 0u32;
     let mut best: Option<Candidate> = None;
     let mut fallback: Option<(Config, f64)> = None;
     let mut best_from_known = false;
@@ -733,7 +735,11 @@ pub fn search(input: SearchInput, runner: &mut dyn Runner) -> SearchOutcome {
                 }
             }
         }
-        if result.termination == NO_GPU {
+        if flight.job.gpu {
+            too_slow = if result.termination == TOO_SLOW { too_slow + 1 } else { 0 };
+        }
+        // with nothing else to search with, one such job is not enough: another program may have had the GPU
+        if result.termination == NO_GPU || too_slow >= if gpu_only { policy::ERROR_LIMIT } else { 1 } {
             gpu_lanes = 0;
         }
         if flight.job.gpu && result.score.is_some() {
@@ -873,7 +879,7 @@ mod tests {
             false
         }
         fn harden(&self, problem: Problem, params: &harden::Params, start: Option<&Config>, shake: bool, _: u32, _: &dyn Fn() -> f64, _: &dyn Fn() -> bool) -> Result<Vec<Config>, String> {
-            self.batches.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            let batch = self.batches.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
             assert_eq!(params.morph_steps % 7500, 0);
             // only a packing can be shaken
             assert!(start.is_some() || !shake);
@@ -881,6 +887,7 @@ mod tests {
             match self.fault {
                 "fails" => return Err("out of order".into()),
                 "slow" => return Ok(Vec::new()),
+                "busy" if batch < policy::ERROR_LIMIT as usize - 1 => return Ok(Vec::new()),
                 _ => {}
             }
             Ok(vec![start.cloned().unwrap_or_else(|| polypack_flat::methods::common::scatter(problem, || 0.5))])
@@ -938,6 +945,9 @@ mod tests {
         assert_eq!(seen.iter().filter(|(_, on_gpu, _)| !on_gpu).count(), 1);
         let (outcome, seen) = search_with(Arc::new(FakeGpu { fault: "slow", batches: Default::default(), shaken: Default::default() }), true);
         assert!(outcome.best.is_none() && seen.iter().all(|(_, on_gpu, _)| *on_gpu));
+        // one that another program kept busy for a while is not
+        let (outcome, _) = search_with(Arc::new(FakeGpu { fault: "busy", batches: Default::default(), shaken: Default::default() }), true);
+        assert!(outcome.best.is_some());
     }
 
     /// A GPU that keeps failing is given up, and the CPU hardens in its place.

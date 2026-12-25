@@ -13,6 +13,7 @@ pub mod polytopes;
 pub mod solids;
 pub mod torus;
 mod moves;
+mod queue;
 mod shader;
 mod vk;
 
@@ -40,6 +41,8 @@ struct Inner {
 /// An open GPU. Runs from several threads take turns, in the order they asked.
 pub struct Gpu {
     turns: Turns,
+    /// The same queue between this machine's processes.
+    machine: queue::Machine,
     inner: Mutex<Inner>,
     name: String,
     limits: vk::Limits,
@@ -109,7 +112,7 @@ impl Gpu {
     /// Open the machine's first GPU, or the first device whose name contains `wanted`.
     pub fn open(wanted: Option<&str>) -> Result<Gpu, String> {
         let device = vk::Device::open(wanted)?;
-        Ok(Gpu { turns: Turns::default(), name: device.name.clone(), limits: device.limits, lost: AtomicBool::new(false), inner: Mutex::new(Inner { device, pipelines: Vec::new() }) })
+        Ok(Gpu { turns: Turns::default(), machine: queue::Machine::open(&device.name), name: device.name.clone(), limits: device.limits, lost: AtomicBool::new(false), inner: Mutex::new(Inner { device, pipelines: Vec::new() }) })
     }
 
     pub fn name(&self) -> &str {
@@ -235,6 +238,7 @@ impl Gpu {
         stop: &dyn Fn() -> bool,
     ) -> Result<u32, String> {
         let Some(_turn) = self.turns.wait(stop) else { return Ok(0) };
+        let Some(_machine) = self.machine.wait(stop) else { return Ok(0) };
         let mut inner = self.inner.lock().map_err(|_| {
             // a run panicked: what it left behind is unknown
             self.lost.store(true, Ordering::Relaxed);

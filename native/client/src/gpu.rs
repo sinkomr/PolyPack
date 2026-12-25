@@ -56,8 +56,10 @@ const POLISH_EVALUATIONS: u64 = 40;
 const POLISH_SECONDS: f64 = 5.0;
 const POLISH_LEAST_SECONDS: f64 = 0.2;
 
-/// Termination of a job that shows the GPU to be of no use to its search: lost, or too slow.
+/// Termination of a job that shows the GPU to be of no use to its search: it was lost.
 pub const NO_GPU: &str = "no-gpu";
+/// Termination of a job no run of which ended in its time: the GPU is too slow, or others kept it busy.
+pub const TOO_SLOW: &str = "too-slow";
 
 /// The lanes a search gives to GPU jobs. A search on its own has two, so that the GPU works on one
 /// while the ends of the other are polished; several searches do that for each other.
@@ -106,7 +108,7 @@ pub fn run_gpu_job(job: Job, gpu: &dyn Hardener, control: &Control) -> JobResult
         }
     };
     if ends.is_empty() {
-        result.termination = if control.aborted() { "aborted" } else { NO_GPU }.into();
+        result.termination = if control.aborted() { "aborted" } else { TOO_SLOW }.into();
         return result;
     }
     let mut stages = Stages::new(job.problem);

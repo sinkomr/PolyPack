@@ -439,7 +439,10 @@ fn fitting(workgroups: u32, needed: f64, left: f64, over: f64) -> u32 {
     if needed <= (left + over).max(0.0) {
         return workgroups;
     }
-    (workgroups as f64 * left.max(0.0) / needed) as u32
+    // a pace is measured over a moment in which another program may have had the GPU: a cut goes no
+    // further than to a quarter, and the next one follows a new measurement
+    let fit = (workgroups as f64 * left.max(0.0) / needed) as u32;
+    if left > 0.0 { fit.max(workgroups / 4) } else { fit }
 }
 
 /// Bytes of push constants a shader takes (Vulkan guarantees 128).
@@ -496,7 +499,8 @@ mod tests {
     fn a_batch_shrinks_to_its_time_and_a_finished_one_stays() {
         assert_eq!(fitting(64, 1.0, 2.0, 0.0), 64);
         assert_eq!(fitting(64, 4.0, 1.0, 0.0), 16);
-        assert_eq!(fitting(64, 100.0, 1.0, 0.0), 0);
+        assert_eq!(fitting(64, 100.0, 1.0, 0.0), 16);
+        assert_eq!(fitting(1, 100.0, 1.0, 0.0), 0);
         assert_eq!(fitting(64, 1.0, -0.1, 0.0), 0);
         // no step is left: late or not, every run has ended
         assert_eq!(fitting(64, 0.0, -0.1, 0.0), 64);
