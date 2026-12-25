@@ -170,7 +170,9 @@ impl Shapes {
                     From::Shaken(x) => PolytopeStart::Shaken(x),
                     _ => PolytopeStart::Random,
                 };
-                let mut ends = gpu.pack_polytopes(s, p, &PolytopeRun { start, size, noise, long: 0.5 }, seed, seconds, stop)?;
+                // a step takes about the cube of the dimension
+                let long = 0.5 * (5.0 / s.d as f64).min(1.0).powi(2);
+                let mut ends = gpu.pack_polytopes(s, p, &PolytopeRun { start, size, noise, long }, seed, seconds, stop)?;
                 let runs = ends.len();
                 ends.truncate(2 * POLISHED);
                 let next = AtomicUsize::new(0);
