@@ -4,6 +4,8 @@
 
 use crate::space_engine::{mix_seed, SpaceSearcher, Stream};
 use polypack_gpu::balls::{BallRun, BallStart, Room};
+use polypack_flat::shapes::Pose;
+use polypack_gpu::curved::{Curved, CurvedRun, CurvedStart};
 use polypack_gpu::polytopes::{PolytopeRun, PolytopeStart, Polytopes, Shape};
 use polypack_gpu::solids::{SolidRun, SolidStart, Solids};
 use polypack_gpu::Gpu;
@@ -65,6 +67,7 @@ enum Shapes {
     Balls(Room),
     Solids(Solids),
     Polytopes(Polytopes),
+    Curved(Curved),
 }
 
 /// Where a batch starts.
@@ -80,6 +83,7 @@ impl Shapes {
     fn of(id: &str) -> Option<(Shapes, usize)> {
         balls_of(id).map(|(room, p)| (Shapes::Balls(room), p)).or_else(|| solids_of(id).map(|(s, p)| (Shapes::Solids(s), p)))
             .or_else(|| polytopes_of(id).map(|(s, p)| (Shapes::Polytopes(s), p)))
+            .or_else(|| curved_of(id).map(|(s, p)| (Shapes::Curved(s), p)))
     }
 
     fn width(&self) -> usize {
@@ -87,11 +91,16 @@ impl Shapes {
             Shapes::Balls(room) => room.d,
             Shapes::Solids(_) => 7,
             Shapes::Polytopes(s) => s.d + s.d * s.d,
+            Shapes::Curved(_) => 3,
         }
     }
 
     /// The packing of a configuration of the kind.
     fn read(&self, config: &Value, p: usize) -> Option<Vec<f64>> {
+        if let Shapes::Curved(_) = self {
+            let list = config.get("pieces")?.as_array().filter(|l| l.len() == p)?;
+            return list.iter().flat_map(|q| ["x", "y", "theta"].map(|k| q.get(k).and_then(Value::as_f64))).collect();
+        }
         let Shapes::Polytopes(s) = self else { return numbers(config, self.width(), p) };
         let list = config.get("pieces")?.as_array().filter(|l| l.len() == p)?;
         let mut x = Vec::with_capacity(p * self.width());
@@ -105,12 +114,24 @@ impl Shapes {
 
     /// The kind's configuration of a packing; None when a piece's rotation has no form there.
     fn write(&self, size: f64, x: &[f64]) -> Option<Value> {
+        if let Shapes::Curved(_) = self {
+            let pieces: Vec<Value> = x.chunks_exact(3).map(|q| json!({ "x": q[0], "y": q[1], "theta": q[2] })).collect();
+            return Some(json!({ "size": size, "pieces": pieces }));
+        }
         let pieces = x.chunks_exact(self.width());
         let pieces: Vec<Vec<f64>> = match self {
             Shapes::Polytopes(s) => pieces.map(|q| polypack_ndim::pose::pose_of_matrix(&q[..s.d], &q[s.d..], s.d).ok()).collect::<Option<_>>()?,
             _ => pieces.map(<[f64]>::to_vec).collect(),
         };
         Some(json!({ "s": size, "pieces": pieces }))
+    }
+
+    /// A budget in the evaluations of the kind's search: at constant curvature one is a whole descent.
+    fn effort(&self, evaluations: u64) -> u64 {
+        match self {
+            Shapes::Curved(_) => 1 + evaluations / 20_000,
+            _ => evaluations,
+        }
     }
 
     /// How far (relative) polishing brings an end below the size it has.
@@ -126,6 +147,7 @@ impl Shapes {
             Shapes::Balls(room) => gpu.ball_replicas(room, p).is_some(),
             Shapes::Solids(s) => gpu.solid_replicas(s, p).is_some(),
             Shapes::Polytopes(s) => gpu.polytope_replicas(s, p).is_some(),
+            Shapes::Curved(_) => gpu.curved_replicas(p).is_some(),
         }
     }
 
@@ -163,6 +185,23 @@ impl Shapes {
                 let ends = gpu.pack_solids(s, p, &SolidRun { start, noise, long: 0.5 }, seed, seconds, stop)?;
                 let runs = ends.len();
                 Ok((runs, ends.into_iter().take(LEGALISED).map(|e| (e.0, e.1.concat())).collect()))
+            }
+            Shapes::Curved(s) => {
+                use polypack_curved::shapes::{apothem_from_side, side_from_apothem};
+                let poses = |x: &[f64]| x.chunks_exact(3).map(|q| Pose::new(q[0], q[1], q[2])).collect::<Vec<_>>();
+                let apothem = apothem_from_side(s.m, s.curvature, size);
+                let packing = match from {
+                    From::Packing(x, _) | From::Shaken(x) => poses(x),
+                    _ => Vec::new(),
+                };
+                let start = match from {
+                    From::Packing(..) => CurvedStart::From(&packing, apothem),
+                    From::Shaken(_) => CurvedStart::Shaken(&packing, apothem),
+                    _ => CurvedStart::Random,
+                };
+                let ends = gpu.pack_curved(s, p, &CurvedRun { start, noise, long: 1.0 }, seed, seconds, stop)?;
+                let flat = |e: &(f64, Vec<Pose>)| (side_from_apothem(s.m, s.curvature, e.0), e.1.iter().flat_map(|q| [q.x, q.y, q.theta]).collect());
+                Ok((ends.len(), ends.iter().take(LEGALISED).map(flat).collect()))
             }
             Shapes::Polytopes(s) => {
                 let start = match from {
@@ -225,6 +264,14 @@ fn polytopes_of(id: &str) -> Option<(Polytopes, usize)> {
     Some((Polytopes { d, shape, inradius: piece.inradius, circumradius: piece.circumradius, facets }, n.p as usize))
 }
 
+/// A problem at constant curvature.
+fn curved_of(id: &str) -> Option<(Curved, usize)> {
+    let c = polypack_curved::auto::parse_id(id)?;
+    let g = polypack_curved::shapes::piece_geometry(c.n, c.k)?;
+    let most = polypack_curved::shapes::max_apothem(c.m, c.k);
+    Some((Curved { curvature: c.k, n: c.n, m: c.m, circumradius: g.r, inradius: g.rho, most }, c.p as usize))
+}
+
 fn numbers(config: &Value, width: usize, p: usize) -> Option<Vec<f64>> {
     let list = config.get("pieces")?.as_array().filter(|l| l.len() == p)?;
     let x: Vec<f64> = list.iter().filter_map(|q| q.as_array()).flatten().filter_map(Value::as_f64).collect();
@@ -238,7 +285,7 @@ impl GpuSpaces {
         let mut random = Stream::new(mix_seed(job.seed, 0x67_7075));
         let mut best = AutoResult { config: None, score: None, evaluations: 0, stopped: "time".into(), method: String::new() };
         let mut from = job.start.and_then(|c| shapes.read(c, p));
-        let mut size = job.start.and_then(|c| c.get("s")).and_then(Value::as_f64).unwrap_or(1.0);
+        let mut size = job.start.and_then(|c| c.get("s").or(c.get("size"))).and_then(Value::as_f64).unwrap_or(1.0);
         let fresh = from.is_none();
         let mut score = f64::INFINITY;
         let length = left();
@@ -309,7 +356,7 @@ impl GpuSpaces {
                 let mut done = Vec::new();
                 while let Some((size, x)) = legal.get(next.fetch_add(1, Ordering::Relaxed)) {
                     if let Some(start) = shapes.write(*size, x) {
-                        done.push(polish(&start, POLISH_EVALUATIONS));
+                        done.push(polish(&start, shapes.effort(POLISH_EVALUATIONS)));
                     }
                 }
                 done
@@ -339,7 +386,7 @@ impl GpuSpaces {
             }
             if better {
                 if let Some(c) = best.config.clone() {
-                    keep(polish(&c, DEEP_EVALUATIONS)?, &mut best);
+                    keep(polish(&c, shapes.effort(DEEP_EVALUATIONS))?, &mut best);
                 }
             }
         }
@@ -366,6 +413,7 @@ impl SpaceSearcher for GpuSpaces {
             Shapes::Balls(_) => None,
             Shapes::Solids(_) => Some(0.45),
             Shapes::Polytopes(_) => Some(0.95),
+            Shapes::Curved(_) => Some(0.45),
         }
     }
 

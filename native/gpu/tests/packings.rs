@@ -1,6 +1,7 @@
 //! Balls and solids on the GPU against known packings. Like dynamics.rs, it says so and passes without one.
 
 use polypack_gpu::balls::{BallRun, BallStart, Room};
+use polypack_gpu::curved::{Curved, CurvedRun, CurvedStart};
 use polypack_gpu::polytopes::{PolytopeRun, PolytopeStart, Polytopes, Shape};
 use polypack_gpu::solids::{SolidRun, SolidStart, Solids};
 use polypack_gpu::Gpu;
@@ -43,6 +44,19 @@ fn known_packings_are_found() {
     let ends = gpu.pack_polytopes(&tesseracts, 2, &run, 5, &|| 30.0, &|| false).unwrap();
     let best = ends.iter().take(16).filter_map(|e| tesseracts.legalise(&e.1)).map(|l| l.0).fold(f64::INFINITY, f64::min);
     assert!(best < 2.0 + 1e-3 && best > 1.7, "2 tesseracts: {best}");
+
+    // six triangles about a point fill a hexagon in the plane; at curvature -1 they need the disk of
+    // diameter 2 just as well, and four at curvature 1 a triangle of side 1.882764
+    for (curvature, m, p, circumradius, inradius, most, apothem) in
+        [(-1.0, 0, 6, 0.570_263, 0.263_669, f64::INFINITY, 1.0), (1.0, 3, 4, 0.586_704, 0.320_922, std::f64::consts::FRAC_PI_2, 0.0)]
+    {
+        let s = Curved { curvature, n: 3, m, circumradius, inradius, most };
+        let run = CurvedRun { start: CurvedStart::Random, noise: 1.0, long: 0.5 };
+        let ends = gpu.pack_curved(&s, p, &run, 5, &|| 30.0, &|| false).unwrap();
+        // the apothem h of a triangle of side a: sin h = tan(a / 2) / tan 60
+        let size = if m == 0 { apothem } else { ((1.882_764f64 / 2.0).tan() / 3f64.sqrt()).asin() };
+        assert!((ends[0].0 / size - 1.0).abs() < 1e-3, "curvature {curvature}: {}, not {size}", ends[0].0);
+    }
 }
 
 fn cube4() -> (Vec<f64>, Vec<f64>) {
